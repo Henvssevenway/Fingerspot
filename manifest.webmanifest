@@ -4,6 +4,7 @@
 "short_name": "ARCO DSP",
 "description": "Sistem monitoring kehadiran karyawan, rekap ketepatan waktu, keterlambatan, dan pengelolaan absensi Site PAMA BRCB. Created by H7W.",
 "lang": "id-ID",
+"dir": "ltr",
 "start_url": "/Fingerspot/",
 "scope": "/Fingerspot/",
 "display": "standalone",
@@ -37,6 +38,22 @@
 "sizes": "512x512",
 "type": "image/png",
 "purpose": "maskable"
+}
+],
+"screenshots": [
+{
+"src": "/Fingerspot/screenshot-desktop.png",
+"sizes": "1280x720",
+"type": "image/png",
+"form_factor": "wide",
+"label": "Dashboard ARCO DSP Desktop"
+},
+{
+"src": "/Fingerspot/screenshot-mobile.png",
+"sizes": "390x844",
+"type": "image/png",
+"form_factor": "narrow",
+"label": "Dashboard ARCO DSP Mobile"
 }
 ]
 }
