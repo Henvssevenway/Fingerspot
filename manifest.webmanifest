@@ -33,22 +33,8 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "screenshots": [
-    {
-      "src": "/Fingerspot/screenshot-desktop.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Dashboard ARCO DSP Desktop"
-    },
-    {
-      "src": "/Fingerspot/screenshot-mobile.png",
-      "sizes": "390x844",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Dashboard ARCO DSP Mobile"
-    }
   ]
 }
-```[cite: 2]
+```[cite: 2, 4]
+
+Setelah di-*commit* dan GitHub Pages selesai *deploy*, ulangi build di PWABuilder/Bubblewrap.
