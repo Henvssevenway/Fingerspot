@@ -2,24 +2,12 @@
   "id": "/Fingerspot/",
   "name": "ARCO DSP — Attendance Cloud PAMA BRCB",
   "short_name": "ARCO DSP",
-  "description": "Sistem monitoring kehadiran karyawan, rekap ketepatan waktu, keterlambatan, dan pengelolaan absensi Site PAMA BRCB. Created by H7W.",
-  "lang": "id-ID",
-  "dir": "ltr",
+  "description": "Sistem monitoring kehadiran karyawan dan absensi Site PAMA BRCB.",
   "start_url": "/Fingerspot/",
   "scope": "/Fingerspot/",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "any",
   "background_color": "#06111f",
   "theme_color": "#06111f",
-  "categories": [
-    "business",
-    "productivity"
-  ],
-  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/Fingerspot/arco-dsp-icon-192.png",
@@ -35,6 +23,3 @@
     }
   ]
 }
-```[cite: 2, 4]
-
-Setelah di-*commit* dan GitHub Pages selesai *deploy*, ulangi build di PWABuilder/Bubblewrap.
