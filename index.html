@@ -2614,18 +2614,13 @@
         // ============================================================
         // 14. INIT
         // ============================================================
-        const savedSession = sessionStorage.getItem("arco_dsp_session");
-        if (savedSession) {
-            try {
-                const parsed = JSON.parse(savedSession);
-                const valid = window.keypasses.find(k => k.code === parsed.code && k.active !== false);
-                if (valid) {
-                    window.currentUser = valid;
-                    document.getElementById('loginOverlay').classList.add('hidden');
-                    applyRolePermissions();
-                }
-            } catch (_) {}
-        }
+        // 14. INIT (SELALU MINTA KEYPASS SAAT HALAMAN DIBUKA)
+        // ============================================================
+        // Pastikan sesi lama dibersihkan agar layar login keypass selalu tampil pertama kali
+        sessionStorage.removeItem("arco_dsp_session");
+        window.currentUser = null;
+        document.getElementById('loginOverlay').classList.remove('hidden');
+
         refreshAllUI();
         syncFromCloud();
     </script>
