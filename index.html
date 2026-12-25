@@ -2,15 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#071b4b">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="ARCO DSP">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
-    <link rel="apple-touch-icon" href="./icons/arco-dsp-icon-192.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ARCO DSP | Attendance Cloud - PAMA BRCB</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -233,125 +225,290 @@
             animation: fpGlowPulse 3s ease-in-out infinite;
             will-change: box-shadow;
         }
+    
+        /* ==========================================================
+           ARCO DSP MOBILE COMMAND UI — CYBER / TERMINAL THEME
+           Desktop layout and existing business logic are preserved.
+           ========================================================== */
+        .arco-mobile-dock,
+        .arco-mobile-scrim,
+        .arco-mobile-sheet { display: none; }
 
-        /* =====================================================
-           ARCO DSP MOBILE APP NAVIGATION
-           ===================================================== */
-        #mobileAppDock, #mobileAppMenu { display: none; }
-        .mobile-dock-item {
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            padding: 5px 2px 4px;
-            border-radius: 16px;
-            color: #94a3b8;
-            font-size: 9px;
-            line-height: 1.1;
-            font-weight: 800;
-            letter-spacing: .01em;
-            transition: color .18s ease, transform .18s ease, background .18s ease;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .mobile-dock-item:active { transform: scale(.94); }
-        .mobile-dock-icon {
-            width: 34px;
-            height: 29px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 11px;
-            font-size: 20px;
-            transition: all .18s ease;
-        }
-        .mobile-dock-item.mobile-dock-active { color: #e0f2fe; }
-        .mobile-dock-item.mobile-dock-active .mobile-dock-icon {
-            color: #fff;
-            background: linear-gradient(135deg, #2563eb, #0891b2 62%, #0f766e);
-            box-shadow: 0 5px 16px rgba(6, 182, 212, .30), inset 0 1px 0 rgba(255,255,255,.28);
-        }
-        .mobile-menu-action {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            min-height: 68px;
-            padding: 12px;
-            border: 1px solid rgba(148,163,184,.22);
-            border-radius: 18px;
-            color: #e2e8f0;
-            text-align: left;
-            background: linear-gradient(145deg, rgba(30,41,59,.92), rgba(15,23,42,.96));
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
-            transition: transform .18s ease, border-color .18s ease, background .18s ease;
-        }
-        .mobile-menu-action:active { transform: scale(.97); }
-        .mobile-menu-action .menu-action-icon {
-            width: 42px;
-            height: 42px;
-            flex: 0 0 42px;
-            display: grid;
-            place-items: center;
-            border-radius: 14px;
-            color: #a5f3fc;
-            font-size: 22px;
-            background: linear-gradient(145deg, rgba(8,145,178,.28), rgba(79,70,229,.30));
-            border: 1px solid rgba(34,211,238,.20);
-        }
-        .mobile-menu-action.menu-action-active {
-            border-color: rgba(34,211,238,.65);
-            background: linear-gradient(145deg, rgba(8,47,73,.98), rgba(30,41,59,.98));
-        }
-        .mobile-app-sheet {
-            max-height: min(84vh, 690px);
-            overflow-y: auto;
-            padding-bottom: calc(18px + env(safe-area-inset-bottom));
-            border: 1px solid rgba(148,163,184,.20);
-            border-bottom: 0;
-            border-radius: 28px 28px 0 0;
-            background:
-                radial-gradient(circle at 92% 0%, rgba(8,145,178,.20), transparent 34%),
-                linear-gradient(155deg, #0f1b35 0%, #081329 55%, #07101f 100%);
-            box-shadow: 0 -22px 70px rgba(2,6,23,.42), inset 0 1px 0 rgba(255,255,255,.08);
-            animation: arcoSheetUp .24s cubic-bezier(.22,1,.36,1) both;
-        }
-        @keyframes arcoSheetUp {
-            from { opacity: 0; transform: translateY(28px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .mobile-app-menu-backdrop {
-            position: absolute;
-            inset: 0;
-            background: rgba(2,6,23,.68);
-            backdrop-filter: blur(7px);
-            -webkit-backdrop-filter: blur(7px);
-        }
         @media (max-width: 1023px) {
-            #mobileAppDock {
-                display: grid;
-                grid-template-columns: repeat(5, minmax(0, 1fr));
+            body.app-authenticated .arco-mobile-dock { display: flex; }
+            .arco-mobile-dock {
                 position: fixed;
-                z-index: 70;
-                inset-inline: 0;
-                bottom: 0;
-                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-                background: linear-gradient(115deg, rgba(7,19,43,.97), rgba(10,28,57,.97) 55%, rgba(7,35,51,.97));
-                border-top: 1px solid rgba(34,211,238,.24);
-                box-shadow: 0 -12px 34px rgba(2,6,23,.18), inset 0 1px 0 rgba(255,255,255,.06);
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
+                z-index: 85;
+                left: 12px;
+                right: 12px;
+                bottom: max(10px, env(safe-area-inset-bottom));
+                min-height: 68px;
+                align-items: center;
+                justify-content: space-around;
+                gap: 4px;
+                padding: 7px 8px;
+                border: 1px solid rgba(56, 189, 248, .26);
+                border-radius: 22px;
+                background: linear-gradient(145deg, rgba(7, 20, 35, .96), rgba(8, 28, 43, .94));
+                box-shadow: 0 16px 44px rgba(0, 0, 0, .42), 0 0 28px rgba(6, 182, 212, .12), inset 0 1px 0 rgba(255,255,255,.07);
+                -webkit-backdrop-filter: blur(22px);
+                backdrop-filter: blur(22px);
             }
-            .main-content { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-            #mobileAppMenu { display: block; position: fixed; inset: 0; z-index: 85; }
-            #mobileAppMenu.hidden { display: none; }
-            body { -webkit-tap-highlight-color: transparent; }
+            .arco-mobile-dock button {
+                position: relative;
+                display: flex;
+                flex: 1 1 0;
+                min-width: 0;
+                height: 52px;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                border: 1px solid transparent;
+                border-radius: 15px;
+                color: #89a8bd;
+                font: 600 9px/1.15 Inter, sans-serif;
+                letter-spacing: .04em;
+                transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .arco-mobile-dock button i { font-size: 21px; line-height: 1; }
+            .arco-mobile-dock button.is-active {
+                color: #67e8f9;
+                border-color: rgba(34,211,238,.26);
+                background: linear-gradient(145deg, rgba(8,145,178,.20), rgba(30,64,175,.16));
+                box-shadow: inset 0 0 18px rgba(34,211,238,.07), 0 0 16px rgba(34,211,238,.08);
+            }
+            .arco-mobile-dock button.is-active::before {
+                content: "";
+                position: absolute;
+                top: -1px;
+                left: 30%;
+                right: 30%;
+                height: 2px;
+                border-radius: 99px;
+                background: #67e8f9;
+                box-shadow: 0 0 9px #22d3ee;
+            }
+            .arco-mobile-dock button:active { transform: scale(.95); }
+
+            .arco-mobile-scrim {
+                position: fixed;
+                z-index: 88;
+                inset: 0;
+                display: block;
+                background: rgba(2, 8, 17, .60);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .22s ease;
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+            }
+            .arco-mobile-scrim.is-open { opacity: 1; pointer-events: auto; }
+            .arco-mobile-sheet {
+                position: fixed;
+                z-index: 89;
+                left: 10px;
+                right: 10px;
+                bottom: calc(86px + env(safe-area-inset-bottom));
+                display: block;
+                max-height: min(72vh, 620px);
+                overflow-y: auto;
+                padding: 10px 14px 16px;
+                border: 1px solid rgba(56,189,248,.28);
+                border-radius: 24px;
+                color: #d8edf9;
+                background: linear-gradient(160deg, rgba(10,27,44,.99), rgba(4,13,25,.99));
+                box-shadow: 0 24px 64px rgba(0,0,0,.52), 0 0 36px rgba(6,182,212,.12);
+                transform: translateY(18px) scale(.985);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: transform .22s ease, opacity .22s ease, visibility .22s ease;
+            }
+            .arco-mobile-sheet.is-open {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .arco-sheet-handle {
+                width: 42px;
+                height: 4px;
+                border-radius: 99px;
+                margin: 2px auto 13px;
+                background: rgba(148,163,184,.45);
+            }
+            .arco-sheet-title {
+                color: #ecfeff;
+                font: 800 15px/1.2 "Plus Jakarta Sans", Inter, sans-serif;
+                letter-spacing: -.02em;
+            }
+            .arco-sheet-kicker {
+                color: #67e8f9;
+                font: 700 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+                letter-spacing: .18em;
+                text-transform: uppercase;
+            }
+            .arco-sheet-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+                margin-top: 15px;
+            }
+            .arco-sheet-action {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                min-height: 58px;
+                padding: 10px 11px;
+                border: 1px solid rgba(71, 117, 145, .28);
+                border-radius: 15px;
+                background: linear-gradient(145deg, rgba(15,39,58,.88), rgba(8,24,40,.92));
+                color: #dceef8;
+                text-align: left;
+                font: 650 11px/1.2 Inter, sans-serif;
+                transition: border-color .18s ease, background .18s ease, transform .18s ease;
+            }
+            .arco-sheet-action:active { transform: scale(.97); }
+            .arco-sheet-action i {
+                display: grid;
+                place-items: center;
+                flex: 0 0 34px;
+                width: 34px;
+                height: 34px;
+                border: 1px solid rgba(34,211,238,.22);
+                border-radius: 11px;
+                color: #67e8f9;
+                background: rgba(8,145,178,.13);
+                font-size: 19px;
+            }
+            .arco-sheet-action small {
+                display: block;
+                margin-top: 3px;
+                color: #7f9eb2;
+                font: 500 9px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+            }
+            .arco-sheet-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                margin-top: 14px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(71,117,145,.22);
+            }
+            .arco-sheet-logout {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 10px 12px;
+                border: 1px solid rgba(251,113,133,.25);
+                border-radius: 12px;
+                color: #fda4af;
+                background: rgba(159,18,57,.12);
+                font: 700 10px Inter, sans-serif;
+            }
+            .arco-install-btn {
+                display: none;
+                align-items: center;
+                gap: 7px;
+                padding: 10px 12px;
+                border: 1px solid rgba(34,211,238,.3);
+                border-radius: 12px;
+                color: #a5f3fc;
+                background: rgba(8,145,178,.14);
+                font: 700 10px Inter, sans-serif;
+            }
+            body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+            .main-content { min-height: 100dvh; }
+            .main-content > header {
+                height: 68px !important;
+                padding-left: 13px !important;
+                padding-right: 13px !important;
+            }
+            .main-content > header button[onclick="toggleMobileSidebar()"] { display: none !important; }
+            #pageTitle { font-size: 13px !important; }
+            #activePeriodSelect { max-width: 130px !important; font-size: 10px !important; }
         }
-        @media (min-width: 1024px) {
-            #mobileAppDock, #mobileAppMenu { display: none !important; }
+
+        @media (max-width: 767px) {
+            html, body { background: #06111f !important; }
+            body { color: #d7e8f4; overscroll-behavior-x: none; }
+            ::-webkit-scrollbar { width: 3px; height: 3px; }
+            ::-webkit-scrollbar-track { background: #081727; }
+            ::-webkit-scrollbar-thumb { background: #164e63; border-radius: 99px; }
+            .main-content > header {
+                border-bottom-color: rgba(34,211,238,.22) !important;
+                box-shadow: 0 8px 24px rgba(0,0,0,.28), 0 1px 0 rgba(34,211,238,.12);
+            }
+            .main-content > main { padding: 12px !important; padding-bottom: 22px !important; }
+            .section-panel { gap: 14px !important; }
+            .section-panel .rounded-2xl.bg-white,
+            .section-panel .rounded-xl.bg-white,
+            .section-panel .bg-white.shadow-card {
+                background: linear-gradient(150deg, #0d1d2d, #091725) !important;
+                border-color: rgba(56,189,248,.17) !important;
+                box-shadow: 0 12px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.025) !important;
+                color: #d9eaf5 !important;
+            }
+            .section-panel .bg-slate-50 { background-color: #0a1928 !important; }
+            .section-panel .bg-slate-100 { background-color: #102235 !important; }
+             .section-panel [class*="border-slate-"],
+            .section-panel .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+                border-color: rgba(75,112,139,.26) !important;
+            }
+            .section-panel .text-slate-900,
+            .section-panel .text-slate-800,
+            .section-panel .text-slate-700 { color: #e1f1fa !important; }
+            .section-panel .text-slate-600,
+            .section-panel .text-slate-500 { color: #9bb5c8 !important; }
+            .section-panel .text-slate-400 { color: #7390a5 !important; }
+            .section-panel input:not([type="checkbox"]):not([type="radio"]),
+            .section-panel select,
+            .section-panel textarea {
+                color: #e1f7ff !important;
+                background-color: #071522 !important;
+                border-color: rgba(56,189,248,.25) !important;
+            }
+            .section-panel input::placeholder,
+            .section-panel textarea::placeholder { color: #668297 !important; }
+            .section-panel table { color: #d8eaf5; }
+            .section-panel thead { background: #102438 !important; color: #bfefff !important; }
+            .section-panel tbody tr { border-color: rgba(75,112,139,.24) !important; }
+            .section-panel .overflow-x-auto { scrollbar-color: #155e75 #081727; }
+            .section-panel .shadow-card { box-shadow: 0 10px 26px rgba(0,0,0,.2) !important; }
+            .section-panel .card-3d:hover { transform: none; }
+            #section-dashboard [class*="rounded-b-"] { border-radius: 0 0 22px 22px !important; }
+            .main-content > header #roleBadge { font-size: 8px !important; padding: 3px 7px !important; }
+             .main-content > header [class~="sm:inline-flex"] { display: none !important; }
+            .main-content > header [class~="md:flex"] { display: none !important; }
+            .arco-mobile-dock { left: 9px; right: 9px; bottom: max(8px, env(safe-area-inset-bottom)); }
+            .arco-mobile-sheet { left: 8px; right: 8px; }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            .arco-mobile-dock *, .arco-mobile-sheet, .arco-mobile-scrim {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+
     </style>
+
+    <!-- ARCO DSP Progressive Web App -->
+    <meta name="theme-color" content="#06111f">
+    <meta name="color-scheme" content="dark light">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ARCO DSP">
+    <meta name="application-name" content="ARCO DSP">
+    <meta name="description" content="ARCO DSP Attendance Cloud — Workforce Attendance Command, Site PAMA BRCB.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
+    <link rel="apple-touch-icon" href="./icons/arco-dsp-icon-192.png">
+
 </head>
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
 
@@ -534,7 +691,7 @@
             <div class="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-emerald-400/50 via-cyan-400/80 to-indigo-500/60 pointer-events-none"></div>
 
             <div class="relative flex items-center gap-3.5 min-w-0">
-                <button onclick="toggleMobileAppMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-cyan-300 hover:bg-slate-800 shadow-sm transition-colors" aria-label="Buka menu">
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-cyan-300 hover:bg-slate-800 shadow-sm transition-colors" aria-label="Buka menu">
                     <i class="ph-bold ph-list text-xl"></i>
                 </button>
                 <div class="truncate">
@@ -1305,98 +1462,67 @@
         </main>
     </div>
 
-    <!-- ======================================================= -->
-    <!-- MOBILE APP DOCK: DIRECT SECTION NAVIGATION             -->
-    <!-- ======================================================= -->
-    <nav id="mobileAppDock" aria-label="Navigasi utama aplikasi">
-        <button type="button" class="mobile-dock-item mobile-dock-active" data-mobile-section="dashboard"
-                onclick="switchSection('dashboard')" aria-label="Dashboard">
-            <span class="mobile-dock-icon"><i class="ph-duotone ph-house-line"></i></span>
-            <span>Beranda</span>
+
+    <!-- ARCO DSP MOBILE QUICK NAVIGATION -->
+    <nav class="arco-mobile-dock" id="arcoMobileDock" aria-label="Navigasi utama">
+        <button type="button" data-mobile-sec="dashboard" onclick="arcoMobileGo('dashboard')" class="is-active" aria-label="Dashboard">
+            <i class="ph-duotone ph-squares-four"></i><span>HOME</span>
         </button>
-        <button type="button" class="mobile-dock-item" data-mobile-section="punctuality"
-                onclick="switchSection('punctuality')" aria-label="Terlambat dan tepat waktu">
-            <span class="mobile-dock-icon"><i class="ph-duotone ph-clock-countdown"></i></span>
-            <span>Ketepatan</span>
+        <button type="button" data-mobile-sec="punctuality" onclick="arcoMobileGo('punctuality')" aria-label="Rekap ketepatan waktu">
+            <i class="ph-duotone ph-clock-countdown"></i><span>REKAP</span>
         </button>
-        <button type="button" class="mobile-dock-item" data-mobile-section="departments"
-                onclick="switchSection('departments')" aria-label="Indikator departemen">
-            <span class="mobile-dock-icon"><i class="ph-duotone ph-buildings"></i></span>
-            <span>Dept.</span>
+        <button type="button" data-mobile-sec="table" onclick="arcoMobileGo('table')" aria-label="Log kehadiran">
+            <i class="ph-duotone ph-list-bullets"></i><span>LOG</span>
         </button>
-        <button type="button" class="mobile-dock-item" data-mobile-section="table"
-                onclick="switchSection('table')" aria-label="Log kehadiran">
-            <span class="mobile-dock-icon"><i class="ph-duotone ph-table"></i></span>
-            <span>Log</span>
-        </button>
-        <button type="button" class="mobile-dock-item" id="mobileDockMenuButton"
-                onclick="toggleMobileAppMenu()" aria-label="Buka semua menu">
-            <span class="mobile-dock-icon"><i class="ph-duotone ph-squares-four"></i></span>
-            <span>Menu</span>
+        <button type="button" id="arcoMobileMenuToggle" onclick="arcoToggleMobileMenu()" aria-label="Buka menu lainnya" aria-expanded="false">
+            <i class="ph-bold ph-squares-four"></i><span>MENU</span>
         </button>
     </nav>
 
-    <!-- Full quick-menu sheet: sections open directly in the current app tab. -->
-    <div id="mobileAppMenu" class="hidden" aria-hidden="true">
-        <button type="button" class="mobile-app-menu-backdrop" onclick="closeMobileAppMenu()" aria-label="Tutup menu"></button>
-        <section class="mobile-app-sheet absolute inset-x-0 bottom-0 px-5 pt-3" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle">
-            <div class="mx-auto mb-4 h-1.5 w-11 rounded-full bg-slate-600/80"></div>
-            <div class="flex items-center justify-between gap-3 mb-5">
-                <div class="flex items-center gap-3 min-w-0">
-                    <img src="./icons/arco-dsp-icon-192.png" alt="ARCO DSP" class="w-12 h-12 rounded-2xl border border-cyan-300/30 shadow-lg shadow-cyan-950/40">
-                    <div class="min-w-0">
-                        <p class="text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300">ARCO DSP • APP MENU</p>
-                        <h2 id="mobileMenuTitle" class="font-display text-lg font-extrabold text-white leading-tight">Pusat Navigasi</h2>
-                        <p class="text-[10px] text-slate-400">Pilih menu untuk langsung membuka halaman.</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeMobileAppMenu()" class="w-10 h-10 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10" aria-label="Tutup menu">
-                    <i class="ph-bold ph-x text-xl"></i>
-                </button>
+    <div class="arco-mobile-scrim" id="arcoMobileScrim" onclick="arcoCloseMobileMenu()" aria-hidden="true"></div>
+    <section class="arco-mobile-sheet" id="arcoMobileSheet" role="dialog" aria-modal="true" aria-label="Menu ARCO DSP">
+        <div class="arco-sheet-handle"></div>
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <div class="arco-sheet-kicker">ARCO DSP // APP CONTROL</div>
+                <h2 class="arco-sheet-title mt-1">Pusat Navigasi</h2>
             </div>
-
-            <div class="mb-3 flex items-center justify-between">
-                <p class="text-[10px] font-bold uppercase tracking-[.16em] text-slate-400">Manajemen & Sistem</p>
-                <span class="text-[9px] font-mono text-emerald-300">TRI-CORE READY</span>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" id="mobile-menu-upload" data-menu-section="upload" class="mobile-menu-action" onclick="openMobileAppSection('upload')">
-                    <span class="menu-action-icon"><i class="ph-duotone ph-cloud-arrow-up"></i></span>
-                    <span class="min-w-0"><strong class="block text-xs text-white">Upload Data</strong><small class="block mt-1 text-[10px] text-slate-400">Impor absensi</small></span>
-                </button>
-                <button type="button" id="mobile-menu-raw" data-menu-section="raw" class="mobile-menu-action" onclick="openMobileAppSection('raw')">
-                    <span class="menu-action-icon"><i class="ph-duotone ph-database"></i></span>
-                    <span class="min-w-0"><strong class="block text-xs text-white">Data Mentah</strong><small class="block mt-1 text-[10px] text-slate-400">Raw vault</small></span>
-                </button>
-                <button type="button" id="mobile-menu-settings" data-menu-section="settings" class="mobile-menu-action" onclick="openMobileAppSection('settings')">
-                    <span class="menu-action-icon"><i class="ph-duotone ph-sliders-horizontal"></i></span>
-                    <span class="min-w-0"><strong class="block text-xs text-white">Pengaturan Jam</strong><small class="block mt-1 text-[10px] text-slate-400">Shift & toleransi</small></span>
-                </button>
-                <button type="button" id="mobile-menu-dev" data-menu-section="dev" class="mobile-menu-action" onclick="openMobileAppSection('dev')">
-                    <span class="menu-action-icon"><i class="ph-duotone ph-shield-check"></i></span>
-                    <span class="min-w-0"><strong class="block text-xs text-white">Developer</strong><small class="block mt-1 text-[10px] text-slate-400">Panel kontrol</small></span>
-                </button>
-            </div>
-
-            <button type="button" id="mobileInstallCard" class="mt-4 w-full rounded-2xl border border-cyan-300/25 bg-gradient-to-r from-cyan-950/80 to-indigo-950/80 p-3.5 text-left" onclick="installArcoDSP()">
-                <span class="flex items-center gap-3">
-                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-cyan-400/15 text-cyan-200"><i class="ph-bold ph-download-simple text-xl"></i></span>
-                    <span><strong class="block text-xs text-white">Pasang ARCO DSP</strong><small class="block text-[10px] text-slate-400">Tambahkan aplikasi ke layar utama perangkat.</small></span>
-                    <i class="ph-bold ph-caret-right ml-auto text-cyan-300"></i>
-                </span>
+            <button type="button" onclick="arcoCloseMobileMenu()" class="grid place-items-center w-9 h-9 rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-200" aria-label="Tutup menu">
+                <i class="ph-bold ph-x text-lg"></i>
             </button>
-
-            <div class="mt-4 grid grid-cols-2 gap-3">
-                <button type="button" onclick="closeMobileAppMenu(); logout();" class="flex items-center justify-center gap-2 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3 py-3 text-xs font-bold text-rose-200">
-                    <i class="ph-bold ph-sign-out text-base"></i> Keluar Akun
+        </div>
+        <div class="arco-sheet-grid">
+            <button type="button" class="arco-sheet-action" data-mobile-sec="departments" onclick="arcoMobileGo('departments')">
+                <i class="ph-duotone ph-buildings"></i><span>Indikator Departemen<small>DEPARTMENT / KPI</small></span>
+            </button>
+            <button type="button" class="arco-sheet-action" data-mobile-sec="upload" onclick="arcoMobileGo('upload')">
+                <i class="ph-duotone ph-cloud-arrow-up"></i><span>Upload Data<small>DATA INGESTION</small></span>
+            </button>
+            <button type="button" class="arco-sheet-action" data-mobile-sec="raw" onclick="arcoMobileGo('raw')">
+                <i class="ph-duotone ph-database"></i><span>Data Mentah<small>RAW VAULT</small></span>
+            </button>
+            <button type="button" class="arco-sheet-action" data-mobile-sec="settings" onclick="arcoMobileGo('settings')">
+                <i class="ph-duotone ph-sliders-horizontal"></i><span>Pengaturan Jam<small>SHIFT CONFIG</small></span>
+            </button>
+            <button type="button" class="arco-sheet-action" data-mobile-sec="dev" onclick="arcoMobileGo('dev')">
+                <i class="ph-duotone ph-shield-check"></i><span>Panel Developer<small>DEV CONSOLE</small></span>
+            </button>
+        </div>
+        <div class="arco-sheet-footer">
+            <div class="min-w-0">
+                <div class="arco-sheet-kicker">TRI-CORE STORAGE</div>
+                <div class="text-[10px] text-slate-400 mt-1 font-mono">LOCAL / FIREBASE / GAS</div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" id="arcoInstallButton" class="arco-install-btn" onclick="arcoInstallApp()">
+                    <i class="ph-bold ph-download-simple"></i> INSTALL
                 </button>
-                <button type="button" onclick="closeMobileAppMenu(); toggleMobileSidebar();" class="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-xs font-bold text-slate-200">
-                    <i class="ph-bold ph-list text-base"></i> Navigasi Lengkap
+                <button type="button" class="arco-sheet-logout" onclick="arcoCloseMobileMenu(); logout();">
+                    <i class="ph-bold ph-power"></i> KELUAR
                 </button>
             </div>
-            <p class="mt-4 text-center text-[9px] font-mono tracking-wider text-slate-500">ARCO DSP • ATTENDANCE CLOUD • H7W</p>
-        </section>
-    </div>
+        </div>
+    </section>
 
     <!-- Modal Detail Keterlambatan Departemen -->
     <div id="deptDetailModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
@@ -1854,10 +1980,6 @@
             document.getElementById('nav-raw')?.classList.toggle('hidden', !canUpload);
             document.getElementById('nav-settings')?.classList.toggle('hidden', !canSettings);
             document.getElementById('nav-dev')?.classList.toggle('hidden', !isDev);
-            document.getElementById('mobile-menu-upload')?.classList.toggle('hidden', !canUpload);
-            document.getElementById('mobile-menu-raw')?.classList.toggle('hidden', !canUpload);
-            document.getElementById('mobile-menu-settings')?.classList.toggle('hidden', !canSettings);
-            document.getElementById('mobile-menu-dev')?.classList.toggle('hidden', !isDev);
 
             if (isDev) {
                 startDevAccessLogListener();
@@ -1866,6 +1988,9 @@
             }
 
             switchSection('dashboard');
+        }
+
+            if (window.currentUser?.role) renderCharts(recs, onTime, late);
         }
 
         function refreshAllUI() {
@@ -3172,15 +3297,6 @@
             document.getElementById(`section-${sec}`)?.classList.remove('hidden');
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             document.getElementById(`nav-${sec}`)?.classList.add('active');
-            document.querySelectorAll('[data-mobile-section]').forEach(el => {
-                const active = el.dataset.mobileSection === sec;
-                el.classList.toggle('mobile-dock-active', active);
-                el.setAttribute('aria-current', active ? 'page' : 'false');
-            });
-            document.querySelectorAll('[data-menu-section]').forEach(el => {
-                el.classList.toggle('menu-action-active', el.dataset.menuSection === sec);
-            });
-            window.closeMobileAppMenu();
             const titles = {
                 dashboard: 'Dashboard Kehadiran ARCO DSP',
                 punctuality: 'Rekap Karyawan Terlambat & Tepat Waktu',
@@ -3233,7 +3349,131 @@
         loadCloudData();
     </script>
 
-    <!-- PWA + Mobile App Menu Controller -->
-    <script src="./mobile-app-menu.js"></script>
+    <script>
+    /* ARCO DSP PWA BOOTSTRAP + MOBILE NAV */
+    (() => {
+        const $ = (id) => document.getElementById(id);
+        let installPromptEvent = null;
+
+        function authenticated() {
+            const overlay = $('loginOverlay');
+            const signedIn = !!overlay && overlay.classList.contains('hidden');
+            document.body.classList.toggle('app-authenticated', signedIn);
+            if (!signedIn) closeMenu();
+            refreshMenuPermissions();
+        }
+
+        function refreshMenuPermissions() {
+            document.querySelectorAll('[data-mobile-sec]').forEach((btn) => {
+                const sec = btn.getAttribute('data-mobile-sec');
+                const desktopNav = $('nav-' + sec);
+                const isRestricted = !!desktopNav && desktopNav.classList.contains('hidden');
+                btn.classList.toggle('hidden', isRestricted);
+            });
+        }
+
+        function setActive(sec) {
+            document.querySelectorAll('#arcoMobileDock [data-mobile-sec]').forEach((btn) => {
+                const active = btn.getAttribute('data-mobile-sec') === sec;
+                btn.classList.toggle('is-active', active);
+                if (active) btn.setAttribute('aria-current', 'page');
+                else btn.removeAttribute('aria-current');
+            });
+        }
+
+        function openMenu() {
+            $('arcoMobileSheet')?.classList.add('is-open');
+            $('arcoMobileScrim')?.classList.add('is-open');
+            $('arcoMobileMenuToggle')?.classList.add('is-active');
+            $('arcoMobileMenuToggle')?.setAttribute('aria-expanded', 'true');
+            refreshMenuPermissions();
+        }
+        function closeMenu() {
+            $('arcoMobileSheet')?.classList.remove('is-open');
+            $('arcoMobileScrim')?.classList.remove('is-open');
+            $('arcoMobileMenuToggle')?.classList.remove('is-active');
+            $('arcoMobileMenuToggle')?.setAttribute('aria-expanded', 'false');
+        }
+
+        window.arcoToggleMobileMenu = function() {
+            if ($('arcoMobileSheet')?.classList.contains('is-open')) closeMenu();
+            else openMenu();
+        };
+        window.arcoCloseMobileMenu = closeMenu;
+        window.arcoMobileGo = function(sec) {
+            const nav = $('nav-' + sec);
+            if (nav?.classList.contains('hidden')) {
+                closeMenu();
+                if (typeof window.showToast === 'function') window.showToast('Menu tidak tersedia untuk role ini.', true);
+                return;
+            }
+            if (typeof window.switchSection === 'function') window.switchSection(sec);
+            closeMenu();
+            setActive(sec);
+        };
+        window.arcoInstallApp = async function() {
+            if (!installPromptEvent) return;
+            installPromptEvent.prompt();
+            try { await installPromptEvent.userChoice; } catch (_) {}
+            installPromptEvent = null;
+            const btn = $('arcoInstallButton');
+            if (btn) btn.style.display = 'none';
+        };
+
+        // Wrap the original section router without replacing its role checks or rendering.
+        const wrapRouter = () => {
+            if (typeof window.switchSection !== 'function' || window.switchSection.__arcoWrapped) return false;
+            const original = window.switchSection;
+            const wrapped = function(sec) {
+                const result = original.apply(this, arguments);
+                setActive(sec);
+                closeMenu();
+                return result;
+            };
+            wrapped.__arcoWrapped = true;
+            window.switchSection = wrapped;
+            return true;
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            wrapRouter();
+            authenticated();
+
+            const login = $('loginOverlay');
+            if (login && 'MutationObserver' in window) {
+                new MutationObserver(authenticated).observe(login, { attributes: true, attributeFilter: ['class'] });
+            }
+            const navRoot = $('sidebar');
+            if (navRoot && 'MutationObserver' in window) {
+                new MutationObserver(refreshMenuPermissions).observe(navRoot, {
+                    subtree: true, attributes: true, attributeFilter: ['class']
+                });
+            }
+
+            // PWA service worker: relative registration supports GitHub Pages project URLs.
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.warn('[ARCO DSP] Service worker registration failed:', err);
+                });
+            }
+        });
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            installPromptEvent = event;
+            const btn = $('arcoInstallButton');
+            if (btn) btn.style.display = 'inline-flex';
+        });
+        window.addEventListener('appinstalled', () => {
+            installPromptEvent = null;
+            const btn = $('arcoInstallButton');
+            if (btn) btn.style.display = 'none';
+        });
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeMenu();
+        });
+    })();
+    </script>
+
 </body>
 </html>
