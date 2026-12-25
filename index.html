@@ -66,6 +66,7 @@
             min-height: 100vh;
         }
 
+        /* Auto-hide Sidebar transitions (GPU-friendly) */
         .sidebar {
             width: 272px;
             transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, box-shadow 0.25s ease;
@@ -239,15 +240,225 @@
         .mobile-quick-menu { display: none; }
 
         @media (max-width: 1023px) {
-            :root {
-                color-scheme: dark;
-                --arco-bg: #06111d;
-                --arco-panel: rgba(9, 24, 38, .94);
-                --arco-panel-2: rgba(12, 31, 47, .96);
-                --arco-line: rgba(34, 211, 238, .18);
-                --arco-cyan: #67e8f9;
-                --arco-green: #6ee7b7;
+            body {
+                min-height: 100dvh;
+                background-color: #f8fafc;
+                color: #0f172a;
+                padding-bottom: calc(92px + env(safe-area-inset-bottom));
+                overscroll-behavior-y: contain;
             }
+            #sidebar { display: none !important; }
+            #mobileBackdrop { display: none !important; }
+            .main-content {
+                position: relative;
+                z-index: 1;
+                width: 100%;
+                min-height: 100dvh;
+                margin-left: 0 !important;
+            }
+            header.glass-header {
+                height: 66px !important;
+                min-height: 66px;
+                padding: 8px 13px !important;
+                gap: 8px;
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+            header.glass-header > button,
+            header.glass-header button[onclick="toggleMobileSidebar()"] { display: none !important; }
+            header.glass-header #pageTitle {
+                font-size: 14px !important;
+                line-height: 1.2;
+                max-width: min(52vw, 260px);
+                margin-top: 3px !important;
+            }
+            header.glass-header #activePeriodSelect {
+                max-width: 124px !important;
+                padding: 8px 23px 8px 29px !important;
+                font-size: 10px !important;
+            }
+            main.flex-1 {
+                padding: 13px 12px calc(112px + env(safe-area-inset-bottom)) !important;
+                gap: 16px !important;
+                max-width: 100% !important;
+            }
+            .section-panel { gap: 15px !important; }
+            .section-panel > * { min-width: 0; }
+
+            #section-dashboard > div:first-child {
+                margin: -13px -12px 0 !important;
+                border-radius: 0 0 22px 22px !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+            }
+            #section-dashboard > div:first-child > div:first-of-type {
+                padding: 18px 15px 14px !important;
+                gap: 14px !important;
+            }
+            #section-dashboard > div:first-child h3 {
+                font-size: 17px !important;
+                line-height: 1.28;
+            }
+            #section-dashboard > div:first-child .fp-glow-box {
+                width: 48px !important;
+                height: 48px !important;
+                border-radius: 15px !important;
+            }
+            #section-dashboard > div:first-child .fp-glow-box i { font-size: 29px !important; }
+            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 {
+                padding: 0 15px 15px !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 7px !important;
+            }
+            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div {
+                border-radius: 12px !important;
+                min-width: 0;
+            }
+            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div > div {
+                padding: 8px !important;
+                border-radius: 11px !important;
+            }
+            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div .w-9.h-9 {
+                width: 27px !important;
+                height: 27px !important;
+                border-radius: 9px !important;
+            }
+            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div p:last-child { font-size: 10px !important; }
+
+            .main-content main .overflow-x-auto {
+                max-width: 100%;
+                scrollbar-width: thin;
+            }
+            .main-content main .rounded-2xl,
+            .main-content main .rounded-3xl { border-radius: 17px; }
+            .main-content main .card-3d:hover { transform: none; }
+            #toastBox {
+                left: 12px !important;
+                right: 12px !important;
+                bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+                justify-content: center;
+                z-index: 125 !important;
+            }
+
+            #section-dashboard [class*="xl:grid-cols-4"] {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 10px !important;
+            }
+            #section-dashboard [class*="xl:grid-cols-4"] > div {
+                padding: 13px !important;
+                min-width: 0;
+            }
+            #section-dashboard [class*="xl:grid-cols-4"] h3 { font-size: 25px !important; }
+            #section-dashboard [class*="xl:grid-cols-4"] .w-10.h-10 {
+                width: 32px !important;
+                height: 32px !important;
+                border-radius: 10px !important;
+            }
+
+            .mobile-bottom-nav {
+                display: grid !important;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                position: fixed;
+                z-index: 85;
+                left: 10px;
+                right: 10px;
+                bottom: calc(8px + env(safe-area-inset-bottom));
+                min-height: 65px;
+                padding: 7px 6px calc(7px + env(safe-area-inset-bottom) * .08);
+                border: 1px solid #cbd5e1;
+                border-radius: 21px;
+                background: rgba(255, 255, 255, .96);
+                box-shadow: 0 14px 32px -14px rgba(15, 23, 42, .22);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+            .mobile-tab-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                min-width: 0;
+                border: 0;
+                border-radius: 14px;
+                color: #64748b;
+                background: transparent;
+                font: 700 9px/1.1 Inter, sans-serif;
+                letter-spacing: .035em;
+                transition: color .18s ease, background .18s ease, transform .18s ease;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mobile-tab-btn i { font-size: 21px; line-height: 1; }
+            .mobile-tab-btn.active {
+                color: #3730a3;
+                background: #eef2ff;
+            }
+            .mobile-tab-btn.active i { color: #4338ca !important; }
+            .mobile-tab-btn:active { transform: scale(.94); }
+            .mobile-nav-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 89;
+                background: rgba(15, 23, 42, .45);
+                backdrop-filter: blur(4px);
+                -webkit-backdrop-filter: blur(4px);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .22s ease;
+            }
+            .mobile-quick-menu {
+                display: block;
+                position: fixed;
+                z-index: 95;
+                left: 10px;
+                right: 10px;
+                bottom: calc(82px + env(safe-area-inset-bottom));
+                max-height: min(72dvh, 570px);
+                overflow-y: auto;
+                padding: 17px;
+                border: 1px solid #e2e8f0;
+                border-radius: 23px;
+                color: #0f172a;
+                background: #ffffff;
+                box-shadow: 0 24px 60px -20px rgba(15, 23, 42, .35);
+                transform: translateY(14px) scale(.985);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .22s ease, transform .22s cubic-bezier(.2,.8,.2,1);
+            }
+            body.mobile-menu-open .mobile-nav-backdrop { opacity: 1; pointer-events: auto; }
+            body.mobile-menu-open .mobile-quick-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+            .mobile-menu-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                padding-bottom: 13px;
+                margin-bottom: 13px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .mobile-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .mobile-menu-link {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 58px;
+                padding: 11px;
+                border-radius: 15px;
+                border: 1px solid #e2e8f0;
+                background: #f8fafc;
+                color: #0f172a;
+                text-align: left;
+                font: 700 11px/1.25 Inter, sans-serif;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mobile-menu-link i { color: #4f46e5; font-size: 21px; flex: 0 0 auto; }
+            .mobile-menu-link:active { background: #eef2ff; transform: scale(.985); }
+            .mobile-menu-link small { display: block; color: #64748b; font-size: 9px; font-weight: 500; margin-top: 3px; }
+            .mobile-menu-link.danger { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
+            .mobile-menu-link.danger i { color: #e11d48; }
+        }
             html { background: var(--arco-bg); }
             body {
                 min-height: 100dvh;
@@ -1368,10 +1579,10 @@
     <div id="mobileQuickMenu" class="mobile-quick-menu">
         <div class="mobile-menu-heading">
             <div>
-                <p class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">ARCO DSP Mobile</p>
-                <h4 class="font-display font-bold text-base text-white">Menu Lainnya</h4>
+                <p class="text-[10px] font-mono uppercase tracking-widest text-brand-600">ARCO DSP Mobile</p>
+                <h4 class="font-display font-bold text-base text-slate-900">Menu Lainnya</h4>
             </div>
-            <button onclick="toggleMobileQuickMenu(false)" class="w-8 h-8 rounded-xl bg-white/10 text-cyan-200 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+            <button onclick="toggleMobileQuickMenu(false)" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
         </div>
         <div class="mobile-menu-grid">
             <button class="mobile-menu-link" onclick="switchSection('upload'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-upload-simple"></i><span>Upload Data<small>Excel / CSV</small></span></button>
@@ -1434,37 +1645,8 @@
         import { initializeFirestore, setLogLevel, collection, getDocs, doc, setDoc, deleteDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // ============================================================
-        // 1. DEFAULT KEYPASS (SELALU ADA WALAU DI-DEPLOY DI GITHUB)
+        // LIVE HEADER CLOCK
         // ============================================================
-        const DEFAULT_KEYPASSES = [
-            { code: "ARCO-DEV-2026", label: "Developer Master (H7W)", role: "DEV", active: true, locked: true },
-            { code: "ARCO-ADMIN", label: "Admin Operasional", role: "ADMIN", active: true, locked: false },
-            { code: "ARCO-PIC", label: "PIC Monitoring", role: "PIC", active: true, locked: false }
-        ];
-
-        // Pastikan keypass default selalu ter-merge dengan daftar tersimpan
-        function mergeWithDefaultKeypasses(existingList) {
-            const list = Array.isArray(existingList) ? [...existingList] : [];
-            const map = new Map();
-            list.forEach(kp => {
-                if (kp && kp.code) map.set(String(kp.code).trim().toUpperCase(), { ...kp, code: String(kp.code).trim() });
-            });
-            DEFAULT_KEYPASSES.forEach(defKp => {
-                const key = defKp.code.toUpperCase();
-                if (!map.has(key)) {
-                    map.set(key, { ...defKp });
-                } else {
-                    // Pastikan DEV master tetap aktif & memiliki role DEV
-                    const cur = map.get(key);
-                    if (defKp.locked) {
-                        map.set(key, { ...cur, role: "DEV", active: true, locked: true });
-                    }
-                }
-            });
-            return Array.from(map.values());
-        }
-
-        // Live Header Clock
         function updateHeaderClock() {
             const clockEl = document.getElementById('headerLiveClock');
             const dateEl = document.getElementById('headerLiveDate');
@@ -1477,24 +1659,10 @@
         setInterval(updateHeaderClock, 1000);
 
         // ============================================================
-        // 2. TRI-CORE STORAGE (LOCAL CACHE + FIREBASE + DEFAULT)
+        // CORE 01: LOCAL STORAGE CACHE
         // ============================================================
         const TRICORE_CACHE_KEY = "arco_dsp_tricore_snapshot_v1";
         const KEYPASS_BACKUP_KEY = "arco_dsp_keypasses_backup_v1";
-
-        window.periodsData = {};
-        window.rawVaultData = [];
-        window.settings = {
-            toleransiMenit: 10,
-            deptShifts: {}
-        };
-        window.keypasses = mergeWithDefaultKeypasses([]);
-        window.accessLogs = [];
-        window.activePeriodId = "";
-        window.currentUser = null;
-        window.parsedUploadRows = [];
-        let dailyChartInstance = null;
-        let donutChartInstance = null;
 
         function saveLocalCore() {
             try {
@@ -1516,29 +1684,15 @@
         function loadLocalCore() {
             try {
                 const raw = localStorage.getItem(TRICORE_CACHE_KEY);
-                const snap = raw ? JSON.parse(raw) : null;
-                const kpBackupRaw = localStorage.getItem(KEYPASS_BACKUP_KEY);
-                const kpBackup = kpBackupRaw ? JSON.parse(kpBackupRaw) : [];
-
-                if (snap) {
-                    if (snap.periodsData) window.periodsData = snap.periodsData;
-                    if (Array.isArray(snap.rawVaultData)) window.rawVaultData = snap.rawVaultData;
-                    if (snap.settings) window.settings = snap.settings;
-                    if (Array.isArray(snap.accessLogs)) window.accessLogs = snap.accessLogs;
-                    window.keypasses = mergeWithDefaultKeypasses(snap.keypasses || kpBackup);
-                } else {
-                    window.keypasses = mergeWithDefaultKeypasses(kpBackup);
-                }
-                localStorage.setItem(KEYPASS_BACKUP_KEY, JSON.stringify(window.keypasses));
-            } catch (e) {
-                console.warn("Local core load fallback:", e);
-                window.keypasses = mergeWithDefaultKeypasses([]);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
             }
         }
 
-        loadLocalCore();
-
-        // Firebase Initialization
+        // ============================================================
+        // CORE 02: FIREBASE FIRESTORE
+        // ============================================================
         const firebaseConfig = {
             apiKey: "AIzaSyAZF_Jn2A1CQo7Ydt4EyUYwYh2z2oeuZvs",
             authDomain: "arco-dsp.firebaseapp.com",
@@ -1553,11 +1707,261 @@
         try {
             setLogLevel('silent');
             const app = initializeApp(firebaseConfig);
-            db = initializeFirestore(app, { experimentalForceLongPolling: true });
-            updateFbStatus(true, "Tri-Core Online");
-        } catch (err) {
-            console.warn("Firebase offline mode:", err);
-            updateFbStatus(false, "Local Core Mode");
+            db = initializeFirestore(app, {
+                experimentalForceLongPolling: true,
+                useFetchStreams: false
+            });
+        } catch (e) {
+            console.warn("Firebase init warning:", e);
+        }
+
+        // ============================================================
+        // CORE 03: GOOGLE APPS SCRIPT (SHEETS VAULT)
+        // ============================================================
+        const GAS_CONFIG = {
+            url: "https://script.google.com/macros/s/AKfycbyVpdz9hKCUz9VpvuiOub6yGOXdDKYYfXed-WJiC8E9QlgxBG_2J9Q5nCnQXWKZ4JdB/exec",
+            token: "ARCO_BRCB_2026_Henvssevenway"
+        };
+
+        async function pushToAppsScript(payload) {
+            if (!GAS_CONFIG.url) return { ok: false, skipped: true };
+            await fetch(GAS_CONFIG.url, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ ...payload, token: GAS_CONFIG.token })
+            });
+            return { ok: true };
+        }
+
+        // ============================================================
+        // DEFAULT KEYPASS, SCHEDULES & SAMPLE RECORDS
+        // ============================================================
+        const DEFAULT_KEYPASSES = [
+            { id: "kp_admin", code: "A1", role: "ADMIN", label: "Admin Utama", active: true, locked: false },
+            { id: "kp_pic", code: "PIC", role: "PIC", label: "PIC Kehadiran", active: true, locked: false },
+            { id: "kp_dev", code: "Henvssevenway123@@@", role: "DEV", label: "Developer Master", active: true, locked: true },
+            { id: "kp_arco_dev", code: "ARCO-DEV-2026", role: "DEV", label: "Developer Master (H7W)", active: true, locked: true }
+        ];
+
+        function mergeWithDefaultKeypasses(existingList) {
+            const list = Array.isArray(existingList) ? [...existingList] : [];
+            const map = new Map();
+            list.forEach(kp => {
+                if (kp && kp.code) map.set(String(kp.code).trim().toUpperCase(), { ...kp, code: String(kp.code).trim() });
+            });
+            DEFAULT_KEYPASSES.forEach(defKp => {
+                const key = defKp.code.toUpperCase();
+                if (!map.has(key)) {
+                    map.set(key, { ...defKp });
+                } else {
+                    const cur = map.get(key);
+                    if (defKp.locked) {
+                        map.set(key, { ...cur, role: "DEV", active: true, locked: true });
+                    }
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        const SAMPLE_RECORDS = [
+            { pin: "1001", nama: "Budi Santoso", dept: "Kitchen", date: "2026-12-01", scanIn: "06:52", scanOut: "15:10" },
+            { pin: "1002", nama: "Rina Wijaya", dept: "Laundry", date: "2026-12-01", scanIn: "07:18", scanOut: "15:05" },
+            { pin: "1003", nama: "Agus Pratama", dept: "Operation", date: "2026-12-01", scanIn: "06:58", scanOut: "16:05" },
+            { pin: "1004", nama: "Dedi Kurniawan", dept: "Driver", date: "2026-12-01", scanIn: "14:15", scanOut: "22:05" },
+            { pin: "1005", nama: "Siti Aminah", dept: "Waitress", date: "2026-12-01", scanIn: "06:55", scanOut: "15:02" },
+            { pin: "1006", nama: "Hendra Saputra", dept: "Packer", date: "2026-12-01", scanIn: "13:55", scanOut: "22:00" },
+            { pin: "1007", nama: "Lestari Putri", dept: "Laundry", date: "2026-12-01", scanIn: "", scanOut: "" },
+            { pin: "1001", nama: "Budi Santoso", dept: "Kitchen", date: "2026-12-02", scanIn: "14:04", scanOut: "22:12" },
+            { pin: "1002", nama: "Rina Wijaya", dept: "Laundry", date: "2026-12-02", scanIn: "06:54", scanOut: "15:04" },
+            { pin: "1003", nama: "Agus Pratama", dept: "Operation", date: "2026-12-02", scanIn: "07:16", scanOut: "16:11" }
+        ];
+
+        const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+        const DEFAULT_SCHEDULES = {
+            Laundry:   { shifts: [{ name: "Shift 1", in: "07:00", out: "15:00" }, { name: "Shift 2", in: "14:00", out: "22:00" }] },
+            Kitchen:   { shifts: [{ name: "Shift 1", in: "06:00", out: "14:00" }, { name: "Shift 2", in: "14:00", out: "22:00" }] },
+            Operation: { shifts: [{ name: "Shift 1", in: "07:00", out: "16:00" }] },
+            Packer:    { shifts: [{ name: "Shift 1", in: "06:00", out: "14:00" }, { name: "Shift 2", in: "14:00", out: "22:00" }] },
+            Waitress:  { shifts: [{ name: "Shift 1", in: "07:00", out: "15:00" }, { name: "Shift 2", in: "14:00", out: "22:00" }] },
+            Driver:    { shifts: [{ name: "Shift 1", in: "07:00", out: "15:00" }, { name: "Shift 2", in: "14:00", out: "22:00" }] }
+        };
+
+        window.periodsData = {};
+        window.rawVaultData = [];
+        window.settings = {
+            jamMasuk: "07:00",
+            toleransiMenit: 10,
+            schedules: JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)),
+            deptShifts: {}
+        };
+        window.keypasses = mergeWithDefaultKeypasses([]);
+        window.accessLogs = [];
+        window.activePeriodId = "";
+        window.currentUser = null;
+        window.parsedUploadRows = [];
+        let accessLogUnsubscribe = null;
+        let dailyChartInstance = null;
+        let donutChartInstance = null;
+
+        // Hydrate from local snapshot if present
+        const localSnap = loadLocalCore();
+        if (localSnap) {
+            if (localSnap.periodsData) window.periodsData = localSnap.periodsData;
+            if (Array.isArray(localSnap.rawVaultData)) window.rawVaultData = localSnap.rawVaultData;
+            if (localSnap.settings) window.settings = { ...window.settings, ...localSnap.settings };
+            if (Array.isArray(localSnap.accessLogs)) window.accessLogs = localSnap.accessLogs;
+            window.keypasses = mergeWithDefaultKeypasses(localSnap.keypasses);
+        }
+
+        // Seed sample period if completely empty
+        if (!Object.keys(window.periodsData).length) {
+            window.periodsData["2026-12"] = {
+                label: "Des 2026 (26 Nov 2026 - 25 Des 2026)",
+                rows: [...SAMPLE_RECORDS]
+            };
+        }
+
+        function getDeviceSummary() {
+            const ua = navigator.userAgent || '';
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+            let browser = 'Browser';
+            if (ua.includes('Edg')) browser = 'Edge';
+            else if (ua.includes('Chrome')) browser = 'Chrome';
+            else if (ua.includes('Firefox')) browser = 'Firefox';
+            else if (ua.includes('Safari')) browser = 'Safari';
+            return `${isMobile ? 'Mobile' : 'Desktop'} • ${browser}`;
+        }
+
+        async function recordAccessLog(userObj) {
+            const now = new Date();
+            const entry = {
+                id: "log_" + now.getTime() + "_" + Math.floor(Math.random() * 1000),
+                timestamp: now.getTime(),
+                tanggal: now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                jam: now.toLocaleTimeString('id-ID', { hour12: false }),
+                label: userObj.label || '-',
+                role: userObj.role || '-',
+                code: userObj.role === 'DEV' ? 'MASTER (Hidden)' : (userObj.code || '-'),
+                device: getDeviceSummary()
+            };
+
+            window.accessLogs = [entry, ...(window.accessLogs || [])].slice(0, 200);
+            saveLocalCore();
+
+            if (db) {
+                try {
+                    await setDoc(doc(db, "revo201b_access_logs", entry.id), entry);
+                } catch (_) {}
+            }
+            pushToAppsScript({ action: "access_log", entry }).catch(() => {});
+            if (window.currentUser?.role === 'DEV') renderAccessLogs();
+        }
+
+        function startDevAccessLogListener() {
+            if (!db || accessLogUnsubscribe) return;
+            try {
+                accessLogUnsubscribe = onSnapshot(
+                    collection(db, "revo201b_access_logs"),
+                    (snapshot) => {
+                        const list = [];
+                        snapshot.forEach(d => list.push(d.data()));
+                        list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                        window.accessLogs = list.slice(0, 200);
+                        saveLocalCore();
+                        if (window.currentUser?.role === 'DEV') renderAccessLogs();
+                    },
+                    (err) => {
+                        console.warn("Access log listener warning:", err);
+                    }
+                );
+            } catch (_) {}
+        }
+
+        function stopDevAccessLogListener() {
+            if (accessLogUnsubscribe) {
+                accessLogUnsubscribe();
+                accessLogUnsubscribe = null;
+            }
+        }
+
+        function renderAccessLogs() {
+            const tbody = document.getElementById('devAccessLogBody');
+            const badge = document.getElementById('accessLogCountBadge');
+            if (!tbody) return;
+            const list = window.accessLogs || [];
+            if (badge) badge.textContent = `${list.length} Akses`;
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Belum ada riwayat akses web.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(l => `
+                <tr class="hover:bg-indigo-50/40 transition-colors">
+                    <td class="px-4 py-2.5 text-slate-700 whitespace-nowrap">${l.tanggal || l.date || '-'}</td>
+                    <td class="px-4 py-2.5 font-bold text-brand-700 whitespace-nowrap num-tabular">${l.jam || l.time || '-'}</td>
+                    <td class="px-4 py-2.5 font-semibold text-slate-900">${l.label || '-'}</td>
+                    <td class="px-4 py-2.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${l.role === 'DEV' ? 'bg-slate-900 text-amber-300' : 'bg-indigo-50 text-brand-700'}">${l.role || '-'}</span>
+                    </td>
+                    <td class="px-4 py-2.5 text-slate-500">${l.code || '-'}</td>
+                    <td class="px-4 py-2.5 text-slate-500 whitespace-nowrap">${l.device || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        window.clearAccessLogs = async function() {
+            if (window.currentUser?.role !== 'DEV') return;
+            const oldLogs = [...(window.accessLogs || [])];
+            window.accessLogs = [];
+            saveLocalCore();
+            renderAccessLogs();
+            if (db) {
+                for (const l of oldLogs) {
+                    try { if (l.id) await deleteDoc(doc(db, "revo201b_access_logs", l.id)); } catch (_) {}
+                }
+            }
+            showToast("Seluruh log akses web telah dibersihkan.");
+        };
+
+        function toMinutes(timeStr) {
+            if (!timeStr || !String(timeStr).includes(':')) return null;
+            const [h, m] = String(timeStr).slice(0, 5).split(':').map(Number);
+            if (isNaN(h) || isNaN(m)) return null;
+            return h * 60 + m;
+        }
+
+        function evaluateShift(dept, scanIn) {
+            const scanMin = toMinutes(scanIn);
+            if (scanMin === null) return { shiftName: "-", isLate: false, lateMinutes: 0, limitTime: "07:00" };
+            const tol = Number(window.settings.toleransiMenit ?? 10);
+
+            const deptKey = Object.keys(window.settings.schedules || DEFAULT_SCHEDULES)
+                .find(k => k.toLowerCase() === String(dept || '').toLowerCase());
+            const shifts = deptKey
+                ? (window.settings.schedules[deptKey]?.shifts || DEFAULT_SCHEDULES.Operation.shifts)
+                : ((window.settings.deptShifts && window.settings.deptShifts[dept])
+                    ? window.settings.deptShifts[dept].map((s, i) => ({ name: s.name || `Shift ${i + 1}`, in: s.start || '07:00' }))
+                    : DEFAULT_SCHEDULES.Operation.shifts);
+
+            let bestShift = shifts[0];
+            let bestDiff = Infinity;
+            shifts.forEach(s => {
+                const sMin = toMinutes(s.in);
+                if (sMin === null) return;
+                let diff = Math.abs(scanMin - sMin);
+                if (diff > 720) diff = 1440 - diff;
+                if (diff < bestDiff) { bestDiff = diff; bestShift = s; }
+            });
+
+            const startMin = toMinutes(bestShift.in) ?? 420;
+            let rawDiff = scanMin - startMin;
+            if (rawDiff < -720) rawDiff += 1440;
+            const isLate = rawDiff > tol;
+            const lateMinutes = isLate ? rawDiff : 0;
+            return { shiftName: bestShift.name, isLate, lateMinutes, limitTime: bestShift.in };
         }
 
         function updateFbStatus(online, text) {
@@ -1571,9 +1975,11 @@
         }
 
         async function syncFromCloud() {
-            if (!db) return;
+            if (!db) {
+                updateFbStatus(false, "Local Core Mode");
+                return;
+            }
             try {
-                // 1. Keypasses
                 const kpSnap = await getDoc(doc(db, "arco_dsp_meta", "keypasses"));
                 if (kpSnap.exists() && Array.isArray(kpSnap.data().list)) {
                     window.keypasses = mergeWithDefaultKeypasses(kpSnap.data().list);
@@ -1582,25 +1988,21 @@
                     await setDoc(doc(db, "arco_dsp_meta", "keypasses"), { list: window.keypasses });
                 }
 
-                // 2. Settings
                 const setSnap = await getDoc(doc(db, "arco_dsp_meta", "settings"));
                 if (setSnap.exists()) {
-                    window.settings = { toleransiMenit: 10, deptShifts: {}, ...setSnap.data() };
+                    window.settings = { ...window.settings, ...setSnap.data() };
                 }
 
-                // 3. Access Logs
                 const logSnap = await getDoc(doc(db, "arco_dsp_meta", "access_logs"));
                 if (logSnap.exists() && Array.isArray(logSnap.data().list)) {
                     window.accessLogs = logSnap.data().list;
                 }
 
-                // 4. Periods Data
                 const periodsSnap = await getDocs(collection(db, "arco_dsp_periods"));
                 periodsSnap.forEach(d => {
                     window.periodsData[d.id] = d.data();
                 });
 
-                // 5. Raw Vault
                 const rawSnap = await getDoc(doc(db, "arco_dsp_meta", "raw_vault"));
                 if (rawSnap.exists() && Array.isArray(rawSnap.data().rows)) {
                     window.rawVaultData = rawSnap.data().rows;
@@ -1615,7 +2017,6 @@
             }
         }
 
-        // Realtime listener untuk Keypass agar perubahan dari DEV langsung berlaku
         if (db) {
             try {
                 onSnapshot(doc(db, "arco_dsp_meta", "keypasses"), (snap) => {
@@ -1629,15 +2030,13 @@
         }
 
         // ============================================================
-        // 3. HELPER TANGGAL, CUT-OFF (26-25) & SHIFT
+        // DATE, CUT-OFF (26-25) & HELPERS
         // ============================================================
-        const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-
         function getCutOffPeriodFromDate(dateStr) {
             const d = new Date(dateStr + "T00:00:00");
             if (isNaN(d.getTime())) return { id: "UNKNOWN", label: "Tidak Diketahui" };
             let year = d.getFullYear();
-            let month = d.getMonth(); // 0-11
+            let month = d.getMonth();
             if (d.getDate() >= 26) {
                 month += 1;
                 if (month > 11) { month = 0; year += 1; }
@@ -1645,7 +2044,7 @@
             const id = `${year}-${String(month + 1).padStart(2, '0')}`;
             const prevMonth = month === 0 ? 11 : month - 1;
             const prevYear = month === 0 ? year - 1 : year;
-            const label = `${MONTHS_ID[month]} ${year} (26 ${MONTHS_ID[prevMonth]} ${prevYear} - 25 ${MONTHS_ID[month]} ${year})`;
+            const label = `${MONTH_NAMES[month]} ${year} (26 ${MONTH_NAMES[prevMonth]} ${prevYear} - 25 ${MONTH_NAMES[month]} ${year})`;
             return { id, label };
         }
 
@@ -1663,38 +2062,6 @@
             return dates;
         }
 
-        function timeToMinutes(tStr) {
-            if (!tStr) return null;
-            const m = String(tStr).trim().match(/(\d{1,2}):(\d{2})/);
-            if (!m) return null;
-            return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
-        }
-
-        function evaluateShift(dept, scanIn) {
-            const scanMin = timeToMinutes(scanIn);
-            if (scanMin === null) return { shiftName: "-", isLate: false, lateMinutes: 0, limitTime: "07:00" };
-            const toleransi = parseInt(window.settings.toleransiMenit ?? 10, 10);
-            const shifts = (window.settings.deptShifts && window.settings.deptShifts[dept]) || [
-                { name: "Shift 1", start: "07:00" },
-                { name: "Shift 2", start: "19:00" }
-            ];
-            let bestShift = shifts[0];
-            let bestDiff = Infinity;
-            shifts.forEach(s => {
-                const sMin = timeToMinutes(s.start);
-                if (sMin === null) return;
-                let diff = Math.abs(scanMin - sMin);
-                if (diff > 720) diff = 1440 - diff;
-                if (diff < bestDiff) { bestDiff = diff; bestShift = s; }
-            });
-            const startMin = timeToMinutes(bestShift.start) ?? 420;
-            let rawDiff = scanMin - startMin;
-            if (rawDiff < -720) rawDiff += 1440;
-            const isLate = rawDiff > toleransi;
-            const lateMinutes = isLate ? rawDiff : 0;
-            return { shiftName: bestShift.name, isLate, lateMinutes, limitTime: bestShift.start };
-        }
-
         function getActivePeriodRows() {
             const p = window.periodsData[window.activePeriodId];
             return (p && Array.isArray(p.rows)) ? p.rows : [];
@@ -1707,7 +2074,7 @@
         }
 
         // ============================================================
-        // 4. TOAST & UI HELPERS
+        // TOAST & UI HELPERS
         // ============================================================
         let toastTimer = null;
         window.showToast = function (msg, type = "success") {
@@ -1716,13 +2083,9 @@
             const txt = document.getElementById('toastMessage');
             if (!box || !txt) return;
             txt.textContent = msg;
-            if (type === "error") {
-                icon.className = "ph-fill ph-x-circle text-rose-400 text-xl";
-            } else if (type === "warn") {
-                icon.className = "ph-fill ph-warning-circle text-amber-400 text-xl";
-            } else {
-                icon.className = "ph-fill ph-check-circle text-emerald-400 text-xl";
-            }
+            if (type === "error") icon.className = "ph-fill ph-x-circle text-rose-400 text-xl";
+            else if (type === "warn") icon.className = "ph-fill ph-warning-circle text-amber-400 text-xl";
+            else icon.className = "ph-fill ph-check-circle text-emerald-400 text-xl";
             box.classList.remove("translate-y-20", "opacity-0");
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => box.classList.add("translate-y-20", "opacity-0"), 2800);
@@ -1757,13 +2120,12 @@
         };
 
         // ============================================================
-        // 5. AUTHENTICATION & ACCESS LOG
+        // AUTHENTICATION & ACCESS LOG
         // ============================================================
         window.handleLogin = async function (e) {
             e.preventDefault();
             const val = document.getElementById('keypassInput').value.trim();
             const errEl = document.getElementById('loginError');
-            // Selalu pastikan default keypass ter-merge sebelum pengecekan
             window.keypasses = mergeWithDefaultKeypasses(window.keypasses);
             const found = window.keypasses.find(k => k.code === val && k.active !== false);
             if (!found) {
@@ -1775,21 +2137,8 @@
             document.getElementById('loginOverlay').classList.add('hidden');
             sessionStorage.setItem("arco_dsp_session", JSON.stringify(found));
 
-            // Catat Log Akses Realtime
-            const now = new Date();
-            const logEntry = {
-                tanggal: now.toLocaleDateString('id-ID'),
-                jam: now.toLocaleTimeString('id-ID', { hour12: false }),
-                label: found.label,
-                role: found.role,
-                code: found.code,
-                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop"
-            };
-            window.accessLogs = [logEntry, ...(window.accessLogs || [])].slice(0, 200);
-            saveLocalCore();
-            if (db) {
-                setDoc(doc(db, "arco_dsp_meta", "access_logs"), { list: window.accessLogs }).catch(() => {});
-            }
+            await recordAccessLog(found);
+            if (found.role === 'DEV') startDevAccessLogListener();
 
             applyRolePermissions();
             refreshAllUI();
@@ -1797,6 +2146,7 @@
         };
 
         window.logout = function () {
+            stopDevAccessLogListener();
             window.currentUser = null;
             sessionStorage.removeItem("arco_dsp_session");
             document.getElementById('keypassInput').value = '';
@@ -1863,7 +2213,7 @@
         };
 
         // ============================================================
-        // 6. PERIOD SELECTOR & REFRESH ALL UI
+        // PERIOD SELECTOR & REFRESH ALL UI
         // ============================================================
         function populatePeriodSelect() {
             const sel = document.getElementById('activePeriodSelect');
@@ -1918,7 +2268,7 @@
         }
 
         // ============================================================
-        // 7. DASHBOARD & CHARTS
+        // DASHBOARD & CHARTS
         // ============================================================
         function renderDashboard() {
             const rows = getActivePeriodRows();
@@ -1950,7 +2300,6 @@
             document.getElementById('kpiOnTimeBar').style.width = `${onTimePct}%`;
             document.getElementById('infoToleransi').textContent = `${window.settings.toleransiMenit ?? 10} mnt`;
 
-            // Daily Trend Chart
             const dates = Object.keys(dailyMap).sort();
             const trendCanvas = document.getElementById('dailyTrendChart');
             if (trendCanvas) {
@@ -1973,7 +2322,6 @@
                 });
             }
 
-            // Donut Chart
             const donutCanvas = document.getElementById('onTimeDonutChart');
             if (donutCanvas) {
                 if (donutChartInstance) donutChartInstance.destroy();
@@ -1998,7 +2346,7 @@
         }
 
         // ============================================================
-        // 8. PUNCTUALITY
+        // PUNCTUALITY
         // ============================================================
         window.renderPunctualitySection = function () {
             const rows = getActivePeriodRows();
@@ -2058,7 +2406,7 @@
         };
 
         // ============================================================
-        // 9. DEPARTMENTS & MODAL
+        // DEPARTMENTS & MODAL
         // ============================================================
         function renderDepartmentsSection() {
             const rows = getActivePeriodRows();
@@ -2069,12 +2417,8 @@
                 if (!map[d]) map[d] = { dept: d, hadir: 0, ontime: 0, late: 0, lateRows: [] };
                 const ev = evaluateShift(d, r.scanIn);
                 map[d].hadir++;
-                if (ev.isLate) {
-                    map[d].late++;
-                    map[d].lateRows.push({ ...r, ...ev });
-                } else {
-                    map[d].ontime++;
-                }
+                if (ev.isLate) { map[d].late++; map[d].lateRows.push({ ...r, ...ev }); }
+                else { map[d].ontime++; }
             });
             const grid = document.getElementById('departmentCardsGrid');
             const list = Object.values(map).sort((a, b) => a.dept.localeCompare(b.dept));
@@ -2130,7 +2474,7 @@
                         <td class="px-4 py-2.5 text-center font-mono font-bold">${r.scanIn}</td>
                         <td class="px-4 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">+${r.lateMinutes} mnt</span></td>
                     </tr>`).join('')
-                : `<tr><td colspan="5" class="px-4 py-8 text-center text-emerald-600 font-semibold">Tidak ada keterlambatan di departemen ini 🎉</td></tr>`;
+                : `<tr><td colspan="5" class="px-4 py-8 text-center text-emerald-600 font-semibold">Tidak ada keterlambatan di departemen ini</td></tr>`;
             const modal = document.getElementById('deptDetailModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -2143,7 +2487,7 @@
         };
 
         // ============================================================
-        // 10. TABLE MATRIX & EXPORT
+        // TABLE MATRIX & EXPORT
         // ============================================================
         window.resetTableFilters = function () {
             document.getElementById('tableSearch').value = '';
@@ -2298,12 +2642,12 @@
         };
 
         // ============================================================
-        // 11. EXCEL UPLOAD & RAW VAULT
+        // EXCEL UPLOAD & RAW VAULT
         // ============================================================
         window.downloadTemplateExcel = function () {
             const sample = [
-                { PIN: "1001", Nama: "Budi Santoso", Departemen: "PRODUKSI", Tanggal: "2026-12-25", "Scan Masuk": "06:55", "Scan Pulang": "19:02" },
-                { PIN: "1002", Nama: "Siti Aminah", Departemen: "HRGA", Tanggal: "2026-12-25", "Scan Masuk": "07:18", "Scan Pulang": "17:00" }
+                { PIN: "1001", Nama: "Budi Santoso", Departemen: "Kitchen", Tanggal: "2026-12-01", "Scan Masuk": "06:55", "Scan Pulang": "15:02" },
+                { PIN: "1002", Nama: "Rina Wijaya", Departemen: "Laundry", Tanggal: "2026-12-01", "Scan Masuk": "07:18", "Scan Pulang": "15:05" }
             ];
             const ws = XLSX.utils.json_to_sheet(sample);
             const wb = XLSX.utils.book_new();
@@ -2403,6 +2747,7 @@
                     console.warn("Cloud write warning:", e);
                 }
             }
+            pushToAppsScript({ action: "upload_batch", rows: window.parsedUploadRows }).catch(() => {});
 
             window.parsedUploadRows = [];
             document.getElementById('uploadPreviewBox').classList.add('hidden');
@@ -2449,21 +2794,25 @@
         };
 
         // ============================================================
-        // 12. SETTINGS
+        // SETTINGS
         // ============================================================
         function renderSettingsSection() {
             document.getElementById('setToleransi').value = window.settings.toleransiMenit ?? 10;
             const rows = getActivePeriodRows();
-            const depts = [...new Set([...rows.map(r => r.dept || 'UMUM'), ...Object.keys(window.settings.deptShifts || {})])].sort();
+            const depts = [...new Set([
+                ...rows.map(r => r.dept || 'UMUM'),
+                ...Object.keys(window.settings.schedules || {}),
+                ...Object.keys(window.settings.deptShifts || {})
+            ])].sort();
             const grid = document.getElementById('deptShiftSettingsGrid');
             if (!depts.length) {
                 grid.innerHTML = `<div class="col-span-full text-sm text-slate-400 py-6 text-center">Upload data terlebih dahulu untuk mengatur jam shift per departemen.</div>`;
                 return;
             }
             grid.innerHTML = depts.map(d => {
-                const shifts = (window.settings.deptShifts && window.settings.deptShifts[d]) || [
-                    { name: "Shift 1", start: "07:00" },
-                    { name: "Shift 2", start: "19:00" }
+                const shifts = window.settings.schedules?.[d]?.shifts || [
+                    { name: "Shift 1", in: "07:00" },
+                    { name: "Shift 2", in: "14:00" }
                 ];
                 return `
                     <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-3" data-dept="${d}">
@@ -2471,11 +2820,11 @@
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Shift 1 Masuk</label>
-                                <input type="time" data-shift="0" value="${shifts[0]?.start || '07:00'}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+                                <input type="time" data-shift="0" value="${shifts[0]?.in || '07:00'}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Shift 2 Masuk</label>
-                                <input type="time" data-shift="1" value="${shifts[1]?.start || '19:00'}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+                                <input type="time" data-shift="1" value="${shifts[1]?.in || '14:00'}" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
                             </div>
                         </div>
                     </div>`;
@@ -2485,15 +2834,17 @@
         window.saveSettings = async function (e) {
             e.preventDefault();
             window.settings.toleransiMenit = parseInt(document.getElementById('setToleransi').value, 10) || 0;
-            if (!window.settings.deptShifts) window.settings.deptShifts = {};
+            if (!window.settings.schedules) window.settings.schedules = {};
             document.querySelectorAll('#deptShiftSettingsGrid [data-dept]').forEach(card => {
                 const d = card.getAttribute('data-dept');
                 const s0 = card.querySelector('[data-shift="0"]').value || '07:00';
-                const s1 = card.querySelector('[data-shift="1"]').value || '19:00';
-                window.settings.deptShifts[d] = [
-                    { name: "Shift 1", start: s0 },
-                    { name: "Shift 2", start: s1 }
-                ];
+                const s1 = card.querySelector('[data-shift="1"]').value || '14:00';
+                window.settings.schedules[d] = {
+                    shifts: [
+                        { name: "Shift 1", in: s0 },
+                        { name: "Shift 2", in: s1 }
+                    ]
+                };
             });
             saveLocalCore();
             if (db) setDoc(doc(db, "arco_dsp_meta", "settings"), window.settings).catch(() => {});
@@ -2502,7 +2853,7 @@
         };
 
         // ============================================================
-        // 13. DEVELOPER PANEL (KEYPASS & LOG)
+        // DEVELOPER PANEL (KEYPASS & LOG)
         // ============================================================
         function renderDevSection() {
             renderKeypassTable();
@@ -2519,19 +2870,7 @@
                     </div>`).join('')
                 : `<p class="text-xs text-slate-400">Belum ada arsip periode.</p>`;
 
-            const logs = window.accessLogs || [];
-            document.getElementById('accessLogCountBadge').textContent = `${logs.length} Akses`;
-            document.getElementById('devAccessLogBody').innerHTML = logs.length
-                ? logs.map(l => `
-                    <tr>
-                        <td class="px-4 py-2">${l.tanggal}</td>
-                        <td class="px-4 py-2 font-bold text-brand-700">${l.jam}</td>
-                        <td class="px-4 py-2 font-semibold">${l.label}</td>
-                        <td class="px-4 py-2"><span class="px-2 py-0.5 rounded-full bg-slate-100 font-bold text-[10px]">${l.role}</span></td>
-                        <td class="px-4 py-2 text-slate-500">${l.code}</td>
-                        <td class="px-4 py-2">${l.device || '-'}</td>
-                    </tr>`).join('')
-                : `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada log akses.</td></tr>`;
+            renderAccessLogs();
         }
 
         function renderKeypassTable() {
@@ -2566,7 +2905,7 @@
             if (window.keypasses.some(k => k.code.toUpperCase() === code.toUpperCase())) {
                 return showToast("Kode keypass sudah ada!", "error");
             }
-            window.keypasses.push({ code, label, role, active: true, locked: false });
+            window.keypasses.push({ id: "kp_" + Date.now(), code, label, role, active: true, locked: false });
             saveLocalCore();
             if (db) await setDoc(doc(db, "arco_dsp_meta", "keypasses"), { list: window.keypasses }).catch(() => {});
             document.getElementById('newKpCode').value = '';
@@ -2603,20 +2942,9 @@
             showToast(`Periode ${id} dihapus.`);
         };
 
-        window.clearAccessLogs = function () {
-            window.accessLogs = [];
-            saveLocalCore();
-            if (db) setDoc(doc(db, "arco_dsp_meta", "access_logs"), { list: [] }).catch(() => {});
-            renderDevSection();
-            showToast("Log akses dibersihkan.");
-        };
-
         // ============================================================
-        // 14. INIT
+        // INIT (SELALU MINTA KEYPASS SAAT HALAMAN DIBUKA)
         // ============================================================
-        // 14. INIT (SELALU MINTA KEYPASS SAAT HALAMAN DIBUKA)
-        // ============================================================
-        // Pastikan sesi lama dibersihkan agar layar login keypass selalu tampil pertama kali
         sessionStorage.removeItem("arco_dsp_session");
         window.currentUser = null;
         document.getElementById('loginOverlay').classList.remove('hidden');
