@@ -10,10 +10,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ARCO DSP">
     <meta name="application-name" content="ARCO DSP">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="192x192" href="./arco-dsp-icon-192.png">
-    <link rel="apple-touch-icon" href="./arco-dsp-icon-192.png">
+
+    <!-- PWA Manifest & Icons (selaras dengan /Fingerspot/manifest.webmanifest & sw.js) -->
+    <link rel="manifest" href="/Fingerspot/manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="/Fingerspot/arco-dsp-icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/Fingerspot/arco-dsp-icon-512.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/Fingerspot/arco-dsp-icon-192.png">
+
     <title>ARCO DSP | Attendance Cloud - PAMA BRCB</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -65,7 +70,6 @@
             min-height: 100vh;
         }
 
-        /* Auto-hide Sidebar transitions (GPU-friendly) */
         .sidebar {
             width: 272px;
             transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease, box-shadow 0.25s ease;
@@ -108,7 +112,6 @@
             }
         }
 
-        /* Custom Lightweight Scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
@@ -139,67 +142,10 @@
         }
         .nav-item.active i { color: #ffffff !important; }
 
-        .section-panel {
-            animation: fadeUp 0.22s ease-out;
-        }
+        .section-panel { animation: fadeUp 0.22s ease-out; }
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes corePulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(0.85); }
-        }
-        .core-led {
-            animation: corePulse 2s ease-in-out infinite;
-            will-change: opacity, transform;
-        }
-        .core-led-delay-1 { animation-delay: 0.2s; }
-        .core-led-delay-2 { animation-delay: 0.5s; }
-        .core-led-delay-3 { animation-delay: 0.8s; }
-
-        .login-bg {
-            background-color: #0b1120;
-            background-image:
-                radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 82% 80%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
-                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-        }
-
-        @keyframes scanLine {
-            0% { transform: translateY(-6px); opacity: 0; }
-            15% { opacity: 1; }
-            85% { opacity: 1; }
-            100% { transform: translateY(78px); opacity: 0; }
-        }
-        .scanner-beam {
-            animation: scanLine 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-            will-change: transform, opacity;
-        }
-        @keyframes fingerRing {
-            0% { transform: scale(0.95); opacity: 0.65; }
-            100% { transform: scale(1.22); opacity: 0; }
-        }
-        .finger-ring {
-            animation: fingerRing 2.4s ease-out infinite;
-            will-change: transform, opacity;
-        }
-        @keyframes miniScan {
-            0% { transform: translateY(-4px); opacity: 0; }
-            25%, 75% { opacity: 0.9; }
-            100% { transform: translateY(42px); opacity: 0; }
-        }
-        .mini-scanner-beam {
-            animation: miniScan 2.8s ease-in-out infinite;
-            will-change: transform, opacity;
-        }
-
-        .h7w-watermark {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            letter-spacing: 0.28em;
         }
 
         .card-3d {
@@ -211,33 +157,13 @@
             transform: translateY(-4px) scale(1.01);
             box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.14), 0 6px 14px -4px rgba(79, 70, 229, 0.12);
         }
-        .login-card-3d {
-            box-shadow:
-                0 28px 60px -18px rgba(0, 0, 0, 0.75),
-                0 0 40px -12px rgba(34, 211, 238, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
-        }
-        .tricore-pill {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 27, 75, 0.92) 100%);
-            box-shadow: 0 6px 20px -6px rgba(34, 211, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
 
         @keyframes fpGlowPulse {
-            0%, 100% {
-                box-shadow: 0 0 18px -2px rgba(34, 211, 238, 0.55), inset 0 0 14px rgba(34, 211, 238, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 28px 2px rgba(16, 185, 129, 0.6), inset 0 0 20px rgba(34, 211, 238, 0.4);
-            }
+            0%, 100% { box-shadow: 0 0 18px -2px rgba(34, 211, 238, 0.55), inset 0 0 14px rgba(34, 211, 238, 0.25); }
+            50% { box-shadow: 0 0 28px 2px rgba(16, 185, 129, 0.6), inset 0 0 20px rgba(34, 211, 238, 0.4); }
         }
-        .fp-glow-box {
-            animation: fpGlowPulse 3s ease-in-out infinite;
-            will-change: box-shadow;
-        }
+        .fp-glow-box { animation: fpGlowPulse 3s ease-in-out infinite; }
 
-        /* ======================================================
-           ARCO DSP MOBILE CYBER UI — WEB ONLY
-           ====================================================== */
         .mobile-bottom-nav,
         .mobile-nav-backdrop,
         .mobile-quick-menu { display: none; }
@@ -247,10 +173,6 @@
                 color-scheme: dark;
                 --arco-bg: #06111d;
                 --arco-panel: rgba(9, 24, 38, .94);
-                --arco-panel-2: rgba(12, 31, 47, .96);
-                --arco-line: rgba(34, 211, 238, .18);
-                --arco-cyan: #67e8f9;
-                --arco-green: #6ee7b7;
             }
             html { background: var(--arco-bg); }
             body {
@@ -263,200 +185,15 @@
                 padding-bottom: calc(92px + env(safe-area-inset-bottom));
                 overscroll-behavior-y: contain;
             }
-            body::before {
-                content: "";
-                position: fixed;
-                inset: 0;
-                pointer-events: none;
-                z-index: 0;
-                opacity: .20;
-                background-image:
-                    linear-gradient(rgba(34, 211, 238, .035) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(34, 211, 238, .035) 1px, transparent 1px);
-                background-size: 26px 26px;
-                mask-image: linear-gradient(to bottom, black, transparent 82%);
-            }
             #sidebar { display: none !important; }
-            #mobileBackdrop { display: none !important; }
-            .main-content {
-                position: relative;
-                z-index: 1;
-                width: 100%;
-                min-height: 100dvh;
-                margin-left: 0 !important;
-            }
+            .main-content { width: 100%; min-height: 100dvh; margin-left: 0 !important; }
             header.glass-header {
                 height: 66px !important;
                 min-height: 66px;
                 padding: 8px 13px !important;
-                gap: 8px;
                 background: rgba(4, 15, 27, .94) !important;
                 border-bottom: 1px solid rgba(34, 211, 238, .22) !important;
-                box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .95), 0 1px 0 rgba(34, 211, 238, .08);
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
             }
-            header.glass-header .hacker-grid-subtle { opacity: .22 !important; }
-            header.glass-header > button,
-            header.glass-header button[onclick="toggleMobileSidebar()"] { display: none !important; }
-            header.glass-header #roleBadge {
-                padding: 3px 8px;
-                font-size: 9px;
-                letter-spacing: .12em;
-                background: rgba(8, 145, 178, .13) !important;
-                color: #a5f3fc !important;
-                border-color: rgba(34, 211, 238, .3) !important;
-                box-shadow: none !important;
-            }
-            header.glass-header #pageTitle {
-                font-size: 14px !important;
-                line-height: 1.2;
-                max-width: min(52vw, 260px);
-                margin-top: 3px !important;
-            }
-            header.glass-header #activePeriodSelect {
-                max-width: 124px !important;
-                padding: 8px 23px 8px 29px !important;
-                font-size: 10px !important;
-                background: rgba(3, 12, 22, .92) !important;
-                border-color: rgba(34, 211, 238, .28) !important;
-                color: #a5f3fc !important;
-            }
-            main.flex-1 {
-                padding: 13px 12px calc(112px + env(safe-area-inset-bottom)) !important;
-                gap: 16px !important;
-                max-width: 100% !important;
-            }
-            .section-panel { gap: 15px !important; }
-            .section-panel > * { min-width: 0; }
-
-            #section-dashboard > div:first-child {
-                margin: -13px -12px 0 !important;
-                border-radius: 0 0 22px 22px !important;
-                border-left: 0 !important;
-                border-right: 0 !important;
-                background: linear-gradient(145deg, #071827 0%, #0a2637 54%, #07332f 100%) !important;
-                border-bottom: 1px solid rgba(34, 211, 238, .28) !important;
-                box-shadow: 0 18px 38px -24px rgba(34, 211, 238, .5) !important;
-            }
-            #section-dashboard > div:first-child > div:first-of-type {
-                padding: 18px 15px 14px !important;
-                gap: 14px !important;
-            }
-            #section-dashboard > div:first-child h3 {
-                font-size: 17px !important;
-                line-height: 1.28;
-            }
-            #section-dashboard > div:first-child .fp-glow-box {
-                width: 48px !important;
-                height: 48px !important;
-                border-radius: 15px !important;
-                background: rgba(8, 145, 178, .12) !important;
-            }
-            #section-dashboard > div:first-child .fp-glow-box i { font-size: 29px !important; }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 {
-                padding: 0 15px 15px !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 7px !important;
-            }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div {
-                border-radius: 12px !important;
-                min-width: 0;
-            }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div > div {
-                padding: 8px !important;
-                border-radius: 11px !important;
-                background: rgba(3, 14, 25, .55) !important;
-                border: 1px solid rgba(103, 232, 249, .14);
-            }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div .w-9.h-9 {
-                width: 27px !important;
-                height: 27px !important;
-                border-radius: 9px !important;
-            }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div p:last-child { font-size: 10px !important; }
-
-            .main-content main .bg-white {
-                background: var(--arco-panel) !important;
-                color: #dcecf7;
-            }
-            .main-content main .bg-slate-50,
-            .main-content main .bg-slate-50\/80,
-            .main-content main .bg-slate-100 {
-                background: rgba(12, 31, 47, .86) !important;
-            }
-            .main-content main .bg-indigo-50,
-            .main-content main .bg-emerald-50,
-            .main-content main .bg-rose-50 {
-                background: rgba(8, 145, 178, .10) !important;
-            }
-            .main-content main .border-slate-200,
-            .main-content main .border-slate-200\/80,
-            .main-content main .border-slate-100 {
-                border-color: rgba(103, 232, 249, .14) !important;
-            }
-            .main-content main .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-                border-color: rgba(103, 232, 249, .12) !important;
-            }
-            .main-content main .text-slate-900 { color: #e7f5ff !important; }
-            .main-content main .text-slate-800 { color: #d7eaf6 !important; }
-            .main-content main .text-slate-700 { color: #bdd3e2 !important; }
-            .main-content main .text-slate-600 { color: #a9c0d0 !important; }
-            .main-content main .text-slate-500 { color: #8ca7ba !important; }
-            .main-content main .text-slate-400 { color: #718da2 !important; }
-            .main-content main input,
-            .main-content main select,
-            .main-content main textarea {
-                color: #e2f4ff !important;
-                background-color: rgba(3, 14, 25, .92) !important;
-                border-color: rgba(103, 232, 249, .22) !important;
-                color-scheme: dark;
-            }
-            .main-content main input::placeholder,
-            .main-content main textarea::placeholder { color: #668196 !important; }
-            .main-content main table thead,
-            .main-content main thead.bg-slate-50 {
-                background: #0a1b2a !important;
-                color: #a5f3fc !important;
-            }
-            .main-content main table tbody tr:hover { background: rgba(8, 145, 178, .08) !important; }
-            .main-content main .overflow-x-auto {
-                max-width: 100%;
-                border-color: rgba(103, 232, 249, .14) !important;
-                scrollbar-width: thin;
-            }
-            .main-content main .rounded-2xl,
-            .main-content main .rounded-3xl { border-radius: 17px; }
-            .main-content main .card-3d { box-shadow: 0 12px 24px -20px rgba(0, 0, 0, .9); }
-            .main-content main .card-3d:hover { transform: none; }
-            #picNoticeBanner {
-                background: rgba(8, 145, 178, .11) !important;
-                color: #b9eaf4 !important;
-                border-color: rgba(34, 211, 238, .2) !important;
-            }
-            #toastBox {
-                left: 12px !important;
-                right: 12px !important;
-                bottom: calc(88px + env(safe-area-inset-bottom)) !important;
-                justify-content: center;
-                z-index: 125 !important;
-            }
-
-            #section-dashboard [class*="xl:grid-cols-4"] {
-                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-                gap: 10px !important;
-            }
-            #section-dashboard [class*="xl:grid-cols-4"] > div {
-                padding: 13px !important;
-                min-width: 0;
-            }
-            #section-dashboard [class*="xl:grid-cols-4"] h3 { font-size: 25px !important; }
-            #section-dashboard [class*="xl:grid-cols-4"] .w-10.h-10 {
-                width: 32px !important;
-                height: 32px !important;
-                border-radius: 10px !important;
-            }
-
             .mobile-bottom-nav {
                 display: grid !important;
                 grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -466,13 +203,11 @@
                 right: 10px;
                 bottom: calc(8px + env(safe-area-inset-bottom));
                 min-height: 65px;
-                padding: 7px 6px calc(7px + env(safe-area-inset-bottom) * .08);
+                padding: 7px 6px;
                 border: 1px solid rgba(34, 211, 238, .26);
                 border-radius: 21px;
                 background: rgba(4, 15, 27, .94);
-                box-shadow: 0 16px 38px -18px rgba(0, 0, 0, .95), 0 0 24px -14px rgba(34, 211, 238, .55), inset 0 1px 0 rgba(255,255,255,.06);
                 backdrop-filter: blur(22px);
-                -webkit-backdrop-filter: blur(22px);
             }
             .mobile-tab-btn {
                 display: flex;
@@ -480,24 +215,17 @@
                 align-items: center;
                 justify-content: center;
                 gap: 3px;
-                min-width: 0;
                 border: 0;
                 border-radius: 14px;
                 color: #7894a8;
                 background: transparent;
                 font: 700 9px/1.1 Inter, sans-serif;
-                letter-spacing: .035em;
-                transition: color .18s ease, background .18s ease, transform .18s ease;
-                -webkit-tap-highlight-color: transparent;
             }
-            .mobile-tab-btn i { font-size: 21px; line-height: 1; }
+            .mobile-tab-btn i { font-size: 21px; }
             .mobile-tab-btn.active {
                 color: #a5f3fc;
-                background: linear-gradient(180deg, rgba(8, 145, 178, .2), rgba(8, 145, 178, .07));
-                box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .16), 0 0 18px -12px rgba(34, 211, 238, .9);
+                background: rgba(8, 145, 178, .18);
             }
-            .mobile-tab-btn.active i { color: #67e8f9 !important; filter: drop-shadow(0 0 6px rgba(34,211,238,.5)); }
-            .mobile-tab-btn:active { transform: scale(.94); }
             .mobile-nav-backdrop {
                 display: block;
                 position: fixed;
@@ -505,7 +233,6 @@
                 z-index: 89;
                 background: rgba(1, 8, 15, .62);
                 backdrop-filter: blur(5px);
-                -webkit-backdrop-filter: blur(5px);
                 opacity: 0;
                 pointer-events: none;
                 transition: opacity .22s ease;
@@ -524,7 +251,6 @@
                 border-radius: 23px;
                 color: #dcecf7;
                 background: linear-gradient(155deg, rgba(8, 25, 40, .98), rgba(4, 15, 27, .98));
-                box-shadow: 0 24px 60px -20px rgba(0,0,0,.95), 0 0 28px -18px rgba(34,211,238,.6);
                 transform: translateY(14px) scale(.985);
                 opacity: 0;
                 pointer-events: none;
@@ -536,7 +262,6 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 12px;
                 padding-bottom: 13px;
                 margin-bottom: 13px;
                 border-bottom: 1px solid rgba(103, 232, 249, .14);
@@ -554,30 +279,250 @@
                 color: #d8edf7;
                 text-align: left;
                 font: 700 11px/1.25 Inter, sans-serif;
-                -webkit-tap-highlight-color: transparent;
             }
-            .mobile-menu-link i { color: #67e8f9; font-size: 21px; flex: 0 0 auto; }
-            .mobile-menu-link:active { background: rgba(8, 145, 178, .22); transform: scale(.985); }
+            .mobile-menu-link i { color: #67e8f9; font-size: 21px; }
             .mobile-menu-link small { display: block; color: #7897aa; font-size: 9px; font-weight: 500; margin-top: 3px; }
             .mobile-menu-link.danger { border-color: rgba(251, 113, 133, .2); color: #fda4af; }
             .mobile-menu-link.danger i { color: #fb7185; }
         }
-
-        @media (max-width: 390px) {
-            header.glass-header #pageTitle { max-width: 46vw; font-size: 13px !important; }
-            header.glass-header #activePeriodSelect { max-width: 108px !important; }
-            #section-dashboard > div:first-child .relative.px-4.sm\:px-8.pb-6 > div .w-9.h-9 { display: none !important; }
-            .mobile-tab-btn { font-size: 8px; }
-            .mobile-tab-btn i { font-size: 20px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .mobile-tab-btn, .mobile-quick-menu, .mobile-nav-backdrop { transition: none !important; }
-        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
-    <!-- Isi body & script identik dengan index (2).html; pastikan file terpisah tetap ada di root: -->
-    <!-- 1. manifest.webmanifest -->
-    <!-- 2. sw.js -->
-    <!-- 3. arco-dsp-icon-192.png & arco-dsp-icon-512.png -->
+    <div class="flex min-h-screen">
+        <!-- Desktop Sidebar -->
+        <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-40 bg-slate-900 text-slate-200 flex flex-col border-r border-slate-800">
+            <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center gap-3 overflow-hidden">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center shrink-0 fp-glow-box">
+                        <i class="ph-duotone ph-fingerprint text-cyan-300 text-2xl"></i>
+                    </div>
+                    <div class="brand-text">
+                        <p class="text-sm font-extrabold tracking-wide text-white">ARCO DSP</p>
+                        <p class="text-[10px] text-cyan-300/80">PAMA BRCB</p>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('sidebar').classList.toggle('pinned')" class="hidden lg:flex w-7 h-7 rounded-lg hover:bg-slate-800 items-center justify-center text-slate-400" title="Sematkan sidebar">
+                    <i class="ph-bold ph-push-pin text-sm"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 px-2.5 py-4 space-y-1 overflow-y-auto">
+                <p class="nav-group-label px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Menu Utama</p>
+                <button type="button" data-section="dashboard" onclick="window.switchSection?.('dashboard')" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
+                    <i class="ph-duotone ph-squares-four text-xl shrink-0"></i>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button type="button" data-section="upload" onclick="window.switchSection?.('upload')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
+                    <i class="ph-duotone ph-file-xls text-xl shrink-0"></i>
+                    <span class="nav-text">Import Fingerspot</span>
+                </button>
+                <button type="button" data-section="employees" onclick="window.switchSection?.('employees')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
+                    <i class="ph-duotone ph-users-three text-xl shrink-0"></i>
+                    <span class="nav-text">Karyawan</span>
+                </button>
+                <button type="button" data-section="reports" onclick="window.switchSection?.('reports')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800">
+                    <i class="ph-duotone ph-file-pdf text-xl shrink-0"></i>
+                    <span class="nav-text">Laporan PDF</span>
+                </button>
+            </nav>
+
+            <div class="p-3 border-t border-slate-800">
+                <button type="button" onclick="window.logout?.()" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-rose-300 hover:bg-rose-950/50">
+                    <i class="ph-duotone ph-sign-out text-xl shrink-0"></i>
+                    <span class="footer-text">Keluar</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content flex-1 flex flex-col min-w-0">
+            <header class="glass-header sticky top-0 z-30 h-16 px-4 sm:px-6 flex items-center justify-between gap-3 text-white relative overflow-hidden">
+                <div class="hacker-grid-subtle absolute inset-0 pointer-events-none"></div>
+                <div class="relative z-10 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="roleBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest bg-cyan-400/15 text-cyan-200 border border-cyan-300/30">
+                            PJO • BRCB
+                        </span>
+                    </div>
+                    <h1 id="pageTitle" class="text-base sm:text-lg font-bold tracking-tight truncate mt-0.5">Attendance Cloud Dashboard</h1>
+                </div>
+
+                <div class="relative z-10 flex items-center gap-2">
+                    <select id="activePeriodSelect" aria-label="Pilih Periode" class="rounded-xl bg-slate-950/80 border border-cyan-300/30 text-cyan-100 text-xs font-semibold px-3 py-2 outline-none">
+                        <option value="2026-12">Desember 2026</option>
+                        <option value="2026-11">November 2026</option>
+                    </select>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 space-y-6 max-w-7xl w-full mx-auto">
+                <section id="section-dashboard" class="section-panel space-y-5">
+                    <div class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-6 shadow-card card-3d">
+                        <div class="flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Site PAMA BRCB</p>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">Ringkasan Kehadiran &amp; Keterlambatan</h2>
+                                <p class="text-sm text-slate-500 mt-1">Siap menerima sinkronisasi Fingerspot, Firestore, dan ekspor laporan per departemen.</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center shrink-0 fp-glow-box">
+                                <i class="ph-duotone ph-fingerprint text-cyan-500 text-3xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-card">
+                            <p class="text-xs font-semibold text-slate-500">Total Karyawan</p>
+                            <h3 id="statTotalEmployees" class="text-3xl font-extrabold text-slate-900 num-tabular mt-1">0</h3>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-card">
+                            <p class="text-xs font-semibold text-slate-500">Hadir Tepat Waktu</p>
+                            <h3 id="statOnTime" class="text-3xl font-extrabold text-emerald-600 num-tabular mt-1">0</h3>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-card">
+                            <p class="text-xs font-semibold text-slate-500">Terlambat</p>
+                            <h3 id="statLate" class="text-3xl font-extrabold text-amber-600 num-tabular mt-1">0</h3>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-card">
+                            <p class="text-xs font-semibold text-slate-500">Tidak Hadir / Alpha</p>
+                            <h3 id="statAbsent" class="text-3xl font-extrabold text-rose-600 num-tabular mt-1">0</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section-upload" class="section-panel hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+                        <h2 class="text-lg font-bold text-slate-900">Import Log Fingerspot (.xlsx / .csv)</h2>
+                        <p class="text-sm text-slate-500 mt-1">Unggah file absensi mesin Fingerspot untuk diproses ke periode aktif.</p>
+                        <input id="fingerspotFileInput" type="file" accept=".xlsx,.xls,.csv" class="mt-4 block w-full text-sm text-slate-600">
+                    </div>
+                </section>
+
+                <section id="section-employees" class="section-panel hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+                        <h2 class="text-lg font-bold text-slate-900">Data Karyawan &amp; Shift</h2>
+                        <p class="text-sm text-slate-500 mt-1">Daftar personel Mess A, Mess B, dan Mess C Site PAMA BRCB.</p>
+                    </div>
+                </section>
+
+                <section id="section-reports" class="section-panel hidden">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card">
+                        <h2 class="text-lg font-bold text-slate-900">Laporan &amp; Ekspor PDF</h2>
+                        <p class="text-sm text-slate-500 mt-1">Generate rekap keterlambatan dan kehadiran per departemen.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Backdrop & Mobile Quick Menu -->
+    <div id="mobileNavBackdrop" class="mobile-nav-backdrop hidden" aria-hidden="true" onclick="window.closeMobileAppMenu()"></div>
+
+    <nav id="mobileAppMenu" class="mobile-quick-menu hidden" aria-hidden="true" aria-label="Menu Aplikasi Mobile">
+        <div class="mobile-menu-heading">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">ARCO DSP • PAMA BRCB</p>
+                <h3 class="text-sm font-bold text-slate-100 mt-0.5">Navigasi Cepat &amp; Aplikasi</h3>
+            </div>
+            <button type="button" onclick="window.closeMobileAppMenu()" class="w-8 h-8 rounded-xl bg-slate-800/80 text-slate-300 flex items-center justify-center" aria-label="Tutup menu">
+                <i class="ph-bold ph-x text-base"></i>
+            </button>
+        </div>
+
+        <div id="mobileInstallCard" class="hidden mb-3 p-3 rounded-2xl border border-cyan-400/30 bg-cyan-950/40 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p class="text-xs font-bold text-cyan-200">Pasang ARCO DSP</p>
+                <p class="text-[11px] text-slate-300 truncate">Akses lebih cepat dari layar utama</p>
+            </div>
+            <button type="button" onclick="window.installArcoDSP()" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-400 text-slate-950 text-xs font-bold">
+                Install
+            </button>
+        </div>
+
+        <div class="mobile-menu-grid">
+            <button type="button" onclick="window.openMobileAppSection('dashboard')" class="mobile-menu-link">
+                <i class="ph-duotone ph-squares-four"></i>
+                <span>Dashboard<small>Ringkasan &amp; grafik</small></span>
+            </button>
+            <button type="button" onclick="window.openMobileAppSection('upload')" class="mobile-menu-link">
+                <i class="ph-duotone ph-file-xls"></i>
+                <span>Import Fingerspot<small>Upload Excel log</small></span>
+            </button>
+            <button type="button" onclick="window.openMobileAppSection('employees')" class="mobile-menu-link">
+                <i class="ph-duotone ph-users-three"></i>
+                <span>Karyawan<small>Data &amp; shift</small></span>
+            </button>
+            <button type="button" onclick="window.openMobileAppSection('reports')" class="mobile-menu-link">
+                <i class="ph-duotone ph-file-pdf"></i>
+                <span>Laporan PDF<small>Rekap departemen</small></span>
+            </button>
+            <button type="button" onclick="window.installArcoDSP()" class="mobile-menu-link">
+                <i class="ph-duotone ph-download-simple"></i>
+                <span>Install App<small>PWA / Add to Home</small></span>
+            </button>
+            <button type="button" onclick="window.closeMobileAppMenu(); if (typeof window.logout === 'function') window.logout();" class="mobile-menu-link danger">
+                <i class="ph-duotone ph-sign-out"></i>
+                <span>Keluar<small>Tutup sesi aktif</small></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Bawah Mobile">
+        <button type="button" class="mobile-tab-btn active" data-section="dashboard" onclick="window.openMobileAppSection('dashboard')">
+            <i class="ph-duotone ph-squares-four"></i>
+            <span>Dashboard</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-section="upload" onclick="window.openMobileAppSection('upload')">
+            <i class="ph-duotone ph-file-xls"></i>
+            <span>Import</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-section="employees" onclick="window.openMobileAppSection('employees')">
+            <i class="ph-duotone ph-users-three"></i>
+            <span>Karyawan</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-section="reports" onclick="window.openMobileAppSection('reports')">
+            <i class="ph-duotone ph-file-pdf"></i>
+            <span>Laporan</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" onclick="window.toggleMobileAppMenu()">
+            <i class="ph-duotone ph-list"></i>
+            <span>Menu</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-medium border border-cyan-400/30 shadow-xl translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="ph-fill ph-info text-cyan-400 text-base"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Fallback switchSection bila logika utama belum di-override -->
+    <script>
+        if (typeof window.switchSection !== 'function') {
+            const titles = {
+                dashboard: 'Attendance Cloud Dashboard',
+                upload: 'Import Fingerspot',
+                employees: 'Data Karyawan & Shift',
+                reports: 'Laporan & Ekspor PDF'
+            };
+            window.switchSection = function(section) {
+                document.querySelectorAll('.section-panel').forEach((panel) => {
+                    panel.classList.toggle('hidden', panel.id !== `section-${section}`);
+                });
+                document.querySelectorAll('.nav-item[data-section]').forEach((item) => {
+                    item.classList.toggle('active', item.dataset.section === section);
+                });
+                document.querySelectorAll('.mobile-tab-btn[data-section]').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.section === section);
+                });
+                const pageTitle = document.getElementById('pageTitle');
+                if (pageTitle && titles[section]) pageTitle.textContent = titles[section];
+            };
+        }
+    </script>
+
+    <!-- Kontrol Mobile Menu, Install Prompt PWA & Registrasi Service Worker -->
+    <script src="/Fingerspot/apps-menu.js" defer></script>
+</body>
+</html>
