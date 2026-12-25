@@ -1,24 +1,26 @@
 /* ARCO DSP PWA Service Worker
+ * Created by H7W
  * Same-origin shell caching only. Firebase, Google APIs, CDN scripts,
  * authentication requests, uploads and other cloud traffic remain network-managed.
  */
 const CACHE_PREFIX = 'arco-dsp-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v3`;
-const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-v1`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v4`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-v2`;
+
+// Path ikon sudah diperbarui langsung ke root (tanpa folder /icons/)
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/arco-dsp-icon-192.png',
-  './icons/arco-dsp-icon-512.png',
-  './icons/arco-dsp-icon-maskable-512.png'
+  './arco-dsp-icon-192.png',
+  './arco-dsp-icon-512.png',
+  './arco-dsp-icon-maskable-512.png'
 ];
 
+// Event Install: simpan app shell ke cache
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    // Cache the core document and manifest. Missing optional assets must not
-    // prevent the worker from installing; they are fetched on demand.
     await Promise.all(APP_SHELL.map(async (url) => {
       try {
         const response = await fetch(url, { cache: 'reload' });
@@ -31,16 +33,20 @@ self.addEventListener('install', (event) => {
   })());
 });
 
+// Event Activate: bersihkan cache versi lama
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys
-      .filter((key) => key.startsWith(CACHE_PREFIX) && ![SHELL_CACHE, RUNTIME_CACHE].includes(key))
-      .map((key) => caches.delete(key)));
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && ![SHELL_CACHE, RUNTIME_CACHE].includes(key))
+        .map((key) => caches.delete(key))
+    );
     await self.clients.claim();
   })());
 });
 
+// Event Fetch: network-first untuk HTML, cache-first untuk ikon lokal
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -48,7 +54,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigation: network-first so deployments and live app code stay fresh.
+  // Navigasi HTML: network-first agar pembaruan deploy selalu terambil
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
@@ -70,17 +76,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first only for local app icons; never intercept API/cloud traffic.
-  if (url.pathname.includes('/icons/')) {
+  // Cache-first khusus untuk ikon lokal ARCO DSP di root /Fingerspot/
+  if (url.pathname.endsWith('.png') && url.pathname.includes('arco-dsp-icon-')) {
     event.respondWith((async () => {
       const cached = await caches.match(request);
       if (cached) return cached;
-      const response = await fetch(request);
-      if (response && response.ok) {
-        const cache = await caches.open(RUNTIME_CACHE);
-        await cache.put(request, response.clone());
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(RUNTIME_CACHE);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        return Response.error();
       }
-      return response;
     })());
   }
 });
