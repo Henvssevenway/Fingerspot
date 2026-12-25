@@ -3,9 +3,13 @@
   "name": "ARCO DSP — Attendance Cloud PAMA BRCB",
   "short_name": "ARCO DSP",
   "description": "Sistem monitoring kehadiran karyawan dan absensi Site PAMA BRCB.",
-  "start_url": "/Fingerspot/",
+  "start_url": "/Fingerspot/?source=pwa",
   "scope": "/Fingerspot/",
   "display": "standalone",
+  "display_override": ["standalone", "window-controls-overlay"],
+  "orientation": "portrait",
+  "lang": "id",
+  "dir": "ltr",
   "background_color": "#06111f",
   "theme_color": "#06111f",
   "icons": [
@@ -19,7 +23,13 @@
       "src": "/Fingerspot/arco-dsp-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/Fingerspot/arco-dsp-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
