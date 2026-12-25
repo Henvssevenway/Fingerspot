@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "ARCO DSP | Attendance Cloud - PAMA BRCB",
+  "short_name": "ARCO DSP",
+  "description": "Workforce Attendance Command untuk Site PAMA BRCB.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071b4b",
+  "theme_color": "#071b4b",
+  "icons": [
+    {
+      "src": "./icons/arco-dsp-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/arco-dsp-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
