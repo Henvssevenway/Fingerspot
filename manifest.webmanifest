@@ -1,13 +1,16 @@
 {
   "id": "/Fingerspot/",
-  "name": "ARCO DSP — Attendance Cloud PAMA BRCB",
-  "short_name": "ARCO DSP",
-  "description": "Sistem monitoring kehadiran karyawan dan absensi Site PAMA BRCB.",
+  "name": "H7W Portal — Attendance Cloud PAMA BRCB",
+  "short_name": "H7W Portal",
+  "description": "Sistem monitoring kehadiran karyawan, rekap keterlambatan, dan pengelolaan absensi Site PAMA BRCB.",
   "start_url": "/Fingerspot/?source=pwa",
   "scope": "/Fingerspot/",
   "display": "standalone",
-  "display_override": ["standalone", "window-controls-overlay"],
-  "orientation": "portrait",
+  "display_override": [
+    "standalone",
+    "window-controls-overlay"
+  ],
+  "orientation": "any",
   "lang": "id",
   "dir": "ltr",
   "background_color": "#06111f",
