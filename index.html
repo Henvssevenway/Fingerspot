@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="H7W Portal — sistem terpadu monitoring kehadiran karyawan, HRD Command Center, SP, Cuti, dan 7 Departemen Site PAMA BRCB.">
     <meta name="theme-color" content="#06111f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ARCO DSP">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
     <title>H7W Portal | Attendance & HRD Command Center - PAMA BRCB</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -591,6 +598,10 @@
         </div>
 
         <div class="p-3 border-t border-slate-100 space-y-1.5 shrink-0">
+            <button id="btnInstallPWA" onclick="installPWA()" class="hidden w-full flex items-center px-3.5 py-2 rounded-xl bg-indigo-50 text-brand-700 hover:bg-indigo-100 transition-colors whitespace-nowrap overflow-hidden">
+                <i class="ph-duotone ph-download-simple text-xl flex-shrink-0 text-brand-600"></i>
+                <span class="nav-text ml-3.5 text-xs font-bold">Install Aplikasi</span>
+            </button>
             <button onclick="togglePinSidebar()" class="hidden lg:flex w-full items-center px-3.5 py-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap overflow-hidden">
                 <i class="ph-duotone ph-push-pin text-xl flex-shrink-0"></i>
                 <span class="nav-text ml-3.5 text-xs font-semibold">Sematkan Sidebar</span>
@@ -1227,6 +1238,7 @@
             <button class="mobile-menu-link" onclick="switchSection('settings'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-gear-six"></i><span>Pengaturan<small>Jam Shift</small></span></button>
             <button id="mobileDevMenuBtn" class="mobile-menu-link col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer<small>Keypass & Log Akses</small></span></button>
             <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>About Aplikasi<small>Created by H7W &bull; Triple Core Storage</small></span></button>
+            <button id="btnInstallPWAMobile" class="mobile-menu-link hidden col-span-2 !border-indigo-200 !bg-indigo-50 !text-brand-700" onclick="installPWA(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-download-simple"></i><span>Install Aplikasi (PWA)<small>Tambahkan ke layar utama perangkat</small></span></button>
             <button class="mobile-menu-link danger col-span-2" onclick="logout(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-sign-out"></i><span>Keluar / Ganti Akun<small>Kunci kembali dengan Keypass</small></span></button>
         </div>
     </div>
@@ -2302,6 +2314,47 @@
         renderEmployeesUI();
         refreshAllUI();
         if (window.lucide) lucide.createIcons();
+
+        // ==================== PWA REGISTRATION & INSTALL ====================
+        let deferredInstallPrompt = null;
+
+        function toggleInstallButtons(show) {
+            document.getElementById('btnInstallPWA')?.classList.toggle('hidden', !show);
+            document.getElementById('btnInstallPWAMobile')?.classList.toggle('hidden', !show);
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            toggleInstallButtons(true);
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            toggleInstallButtons(false);
+            showToast('ARCO DSP berhasil diinstall ke perangkat!');
+        });
+
+        window.installPWA = async () => {
+            if (!deferredInstallPrompt) {
+                showToast('Gunakan menu browser "Add to Home Screen" untuk install.', 'warn');
+                return;
+            }
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                toggleInstallButtons(false);
+            }
+            deferredInstallPrompt = null;
+        };
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then((reg) => console.log('[H7W PWA] Service Worker terdaftar:', reg.scope))
+                    .catch((err) => console.warn('[H7W PWA] Gagal daftar Service Worker:', err));
+            });
+        }
     </script>
 </body>
 </html>
