@@ -2,11 +2,13 @@
  * Cache hanya app shell. Jangan cache data absensi/API/auth yang bersifat privat.
  */
 const CACHE_PREFIX = "h7w-portal-";
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v1`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v2`;
 const APP_SHELL = [
   "/Fingerspot/",
   "/Fingerspot/index.html",
-  "/Fingerspot/manifest.webmanifest"
+  "/Fingerspot/manifest.webmanifest",
+  "/Fingerspot/arco-dsp-icon-192.png",
+  "/Fingerspot/arco-dsp-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
