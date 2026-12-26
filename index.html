@@ -115,6 +115,7 @@
             position: fixed;
             inset: 0;
             width: 100%;
+            perspective: none !important;
         }
         body.is-logged-out #sidebar,
         body.is-logged-out #mobileBackdrop,
@@ -133,16 +134,22 @@
         }
         #loginOverlay {
             position: fixed;
-            inset: 0;
-            width: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
             height: 100dvh;
+            min-height: 100vh;
             min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 1rem;
-            overflow: hidden;
-            touch-action: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            z-index: 9999;
         }
         #loginOverlay.hidden {
             display: none !important;
@@ -306,7 +313,7 @@
                 0 32px 72px -18px rgba(0, 0, 0, 0.82),
                 0 0 48px -12px rgba(34, 211, 238, 0.28),
                 inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            transform: translateZ(20px);
+            transform: none;
         }
         .tricore-pill {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(30, 27, 75, 0.94) 100%);
@@ -616,8 +623,8 @@
 <body class="is-logged-out antialiased selection:bg-brand-100 selection:text-brand-900">
 
     <!-- LOGIN OVERLAY (GERBANG UTAMA KEYPASS) -->
-    <div id="loginOverlay" class="login-bg fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-hidden">
-        <div class="login-card-3d relative w-full max-w-[400px] my-auto rounded-3xl p-[1px] bg-gradient-to-br from-indigo-400/50 via-white/15 to-cyan-400/50">
+    <div id="loginOverlay" class="login-bg fixed inset-0 z-[9999] flex items-center justify-center p-4">
+        <div class="login-card-3d relative w-full max-w-[400px] rounded-3xl p-[1px] bg-gradient-to-br from-indigo-400/50 via-white/15 to-cyan-400/50">
             <div class="relative bg-slate-900/95 rounded-[calc(1.5rem-1px)] p-6 sm:p-8 space-y-5 overflow-hidden">
                 <div class="absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
                 <div class="text-center space-y-4">
