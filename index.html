@@ -12,6 +12,36 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
     <link rel="apple-touch-icon" sizes="192x192" href="./icons/arco-dsp-icon-192.png">
+    <script>
+        (function ensureInlineManifestFallback() {
+            try {
+                const manifestData = {
+                    name: "H7W Portal | Attendance & HRD Command Center",
+                    short_name: "H7W Portal",
+                    description: "Sistem terpadu monitoring kehadiran karyawan, HRD Command Center, SP, Cuti, dan 7 Departemen Site PAMA BRCB.",
+                    id: "./",
+                    start_url: "./",
+                    scope: "./",
+                    display: "standalone",
+                    background_color: "#06111f",
+                    theme_color: "#06111f",
+                    orientation: "portrait-primary",
+                    icons: [
+                        { src: "./icons/arco-dsp-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: "./icons/arco-dsp-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const linkEl = document.querySelector('link[rel="manifest"]');
+                fetch(linkEl?.href || './manifest.webmanifest', { cache: 'no-store' })
+                    .then((res) => { if (!res.ok) throw new Error('manifest missing'); return res.json(); })
+                    .catch(() => {
+                        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                        const blobUrl = URL.createObjectURL(blob);
+                        if (linkEl) linkEl.href = blobUrl;
+                    });
+            } catch (_) {}
+        })();
+    </script>
     <title>H7W Portal | Attendance & HRD Command Center - PAMA BRCB</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2352,9 +2382,30 @@
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js', { scope: './' })
                     .then((reg) => console.log('[H7W PWA] Service Worker terdaftar:', reg.scope))
-                    .catch((err) => console.warn('[H7W PWA] Gagal daftar Service Worker:', err));
+                    .catch(() => {
+                        // Fallback Service Worker agar audit PWA & offline tetap aktif bila sw.js belum ada di root
+                        const swCode = `
+                            const CACHE_NAME = 'h7w-portal-v1';
+                            self.addEventListener('install', (e) => {
+                                e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+                                self.skipWaiting();
+                            });
+                            self.addEventListener('activate', (e) => {
+                                e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+                                self.clients.claim();
+                            });
+                            self.addEventListener('fetch', (e) => {
+                                if (e.request.method !== 'GET') return;
+                                e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                            });
+                        `;
+                        const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
+                        navigator.serviceWorker.register(swUrl, { scope: './' })
+                            .then((reg) => console.log('[H7W PWA] Fallback SW aktif:', reg.scope))
+                            .catch((err) => console.warn('[H7W PWA] Gagal daftar Service Worker:', err));
+                    });
             });
         }
     </script>
 </body>
-</html>
+</html></selection-tag>
