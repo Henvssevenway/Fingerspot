@@ -291,6 +291,125 @@
         .finger-ring { animation: fingerRing 2.6s ease-out infinite; }
         .finger-ring-delay { animation-delay: 1.3s; }
 
+        /* ==================== ELEGANT APP LOADING SPLASH SCREEN ==================== */
+        #appSplashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.16) 0%, transparent 40%),
+                #020617;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #appSplashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.04);
+        }
+        .splash-logo-stage {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .splash-glow-aura {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(37, 99, 235, 0.18) 55%, transparent 75%);
+            filter: blur(18px);
+            animation: splashAuraPulse 2.8s ease-in-out infinite;
+        }
+        @keyframes splashAuraPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+        .splash-orbit-outer {
+            position: absolute;
+            inset: -8px;
+            border-radius: 9999px;
+            border: 1.5px solid transparent;
+            border-top-color: rgba(56, 189, 248, 0.9);
+            border-right-color: rgba(56, 189, 248, 0.25);
+            animation: orbitSpin 2.4s linear infinite;
+        }
+        .splash-orbit-inner {
+            position: absolute;
+            inset: 2px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(96, 165, 250, 0.45);
+            animation: orbitSpin 9s linear infinite reverse;
+        }
+        .splash-logo-mask {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.95), rgba(37, 99, 235, 0.4), rgba(16, 185, 129, 0.85));
+            box-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.9), 0 0 36px -4px rgba(56, 189, 248, 0.55);
+            overflow: hidden;
+            animation: splashLogoFloat 3.6s ease-in-out infinite;
+        }
+        .splash-logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            overflow: hidden;
+            background: #06111f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .splash-logo-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            box-shadow: inset 0 0 18px 8px rgba(6, 17, 31, 0.65);
+            pointer-events: none;
+        }
+        .splash-logo-inner img {
+            width: 108%;
+            height: 108%;
+            object-fit: cover;
+            transform: scale(1.06);
+        }
+        @keyframes splashLogoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.02); }
+        }
+        .splash-progress-track {
+            width: 180px;
+            height: 3px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+            position: relative;
+        }
+        .splash-progress-bar {
+            position: absolute;
+            inset-y: 0;
+            left: 0;
+            width: 45%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
+            animation: splashShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes splashShimmer {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+
         @keyframes orbitSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -686,6 +805,46 @@
 </head>
 <body class="is-logged-out antialiased selection:bg-brand-100 selection:text-brand-900">
 
+    <!-- ELEGANT APP LOADING SPLASH SCREEN -->
+    <div id="appSplashScreen" role="status" aria-live="polite">
+        <div class="login-grid-overlay fixed inset-0 opacity-45"></div>
+        <div class="relative z-10 flex flex-col items-center text-center px-6">
+            <div class="splash-logo-stage">
+                <div class="splash-glow-aura"></div>
+                <div class="splash-orbit-outer"></div>
+                <div class="splash-orbit-inner"></div>
+                <div class="splash-logo-mask">
+                    <div class="splash-logo-inner">
+                        <img src="./arco-dsp-icon-192.png" alt="ARCO DSP" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <svg class="hidden w-14 h-14 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.5"/>
+                            <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.5"/>
+                            <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.78"/>
+                            <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38"/>
+                            <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                            <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                            <path d="M50 45c0 11-2 22-4 32"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-7 space-y-1.5">
+                <h1 class="font-display font-extrabold text-3xl text-white tracking-tight">
+                    ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span>
+                </h1>
+                <p class="text-[10px] font-mono tracking-[0.26em] uppercase text-sky-300/75">Four-Core Executive System</p>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-2.5">
+                <div class="splash-progress-track">
+                    <div class="splash-progress-bar"></div>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400 tracking-wider">Memuat modul &amp; sinkronisasi...</span>
+            </div>
+        </div>
+    </div>
+
     <!-- LOGIN OVERLAY (GERBANG UTAMA KEYPASS) -->
     <div id="loginOverlay" class="login-bg fixed inset-0 z-[9999] flex items-center justify-center p-4">
         <!-- Animated Grid Layer -->
@@ -872,6 +1031,14 @@
                 <i class="ph-duotone ph-download-simple text-xl flex-shrink-0 text-brand-600"></i>
                 <span class="nav-text ml-3.5 text-xs font-bold">Install Aplikasi</span>
             </button>
+            <button id="btnCheckUpdateSidebar" onclick="checkForAppUpdate(true)" class="w-full flex items-center px-3.5 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 transition-colors whitespace-nowrap overflow-hidden">
+                <i class="ph-duotone ph-arrows-clockwise text-xl flex-shrink-0 text-sky-600"></i>
+                <span class="nav-text ml-3.5 text-xs font-bold">Cek Pembaharuan</span>
+            </button>
+            <button id="btnEnableNotifSidebar" onclick="requestRealtimeNotificationPermission()" class="w-full flex items-center px-3.5 py-2 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors whitespace-nowrap overflow-hidden">
+                <i class="ph-duotone ph-bell-ringing text-xl flex-shrink-0 text-amber-600"></i>
+                <span class="nav-text ml-3.5 text-xs font-bold">Izin Notifikasi</span>
+            </button>
             <button onclick="togglePinSidebar()" class="hidden lg:flex w-full items-center px-3.5 py-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap overflow-hidden">
                 <i class="ph-duotone ph-push-pin text-xl flex-shrink-0"></i>
                 <span class="nav-text ml-3.5 text-xs font-semibold">Sematkan Sidebar</span>
@@ -923,6 +1090,18 @@
                     </div>
                 </div>
 
+                <!-- Tombol Izin Notifikasi Realtime -->
+                <button id="headerNotifBtn" onclick="requestRealtimeNotificationPermission()" class="relative p-2 rounded-xl bg-slate-950/90 border border-cyan-400/30 hover:bg-slate-900 text-amber-300 transition-colors" title="Aktifkan Notifikasi Realtime">
+                    <i id="headerNotifIcon" class="ph-duotone ph-bell-ringing text-xl"></i>
+                    <span id="headerNotifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-slate-950"></span>
+                </button>
+
+                <!-- Tombol Pengumuman Developer -->
+                <button id="headerAnnounceBtn" onclick="openAnnouncementsModal()" class="relative p-2 rounded-xl bg-slate-950/90 border border-cyan-400/30 hover:bg-slate-900 text-sky-300 transition-colors" title="Pengumuman Developer">
+                    <i class="ph-duotone ph-megaphone text-xl"></i>
+                    <span id="announcementBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-sky-500 text-white rounded-full flex items-center justify-center ring-2 ring-slate-950">0</span>
+                </button>
+
                 <button onclick="switchSection('hrd-inbox')" class="relative p-2 rounded-xl bg-slate-950/90 border border-cyan-400/30 hover:bg-slate-900 text-cyan-200 transition-colors" title="Kotak Masuk HRD">
                     <i class="ph-duotone ph-tray text-xl"></i>
                     <span id="inboxBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-rose-500 text-white rounded-full flex items-center justify-center ring-2 ring-slate-950">0</span>
@@ -939,6 +1118,48 @@
         </header>
 
         <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1560px] w-full mx-auto space-y-6">
+            <!-- BANNER PEMBAHARUAN APLIKASI (PWA UPDATE) -->
+            <div id="pwaUpdateBanner" class="hidden p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-sky-600 via-blue-700 to-indigo-700 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrows-clockwise text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-sm">Pembaharuan ARCO DSP Tersedia!</p>
+                        <p id="pwaUpdateSubtext" class="text-[11px] text-sky-100">Versi terbaru siap diterapkan untuk fitur &amp; stabilitas terbaik.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="document.getElementById('pwaUpdateBanner').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">Nanti</button>
+                    <button onclick="applyAppUpdate()" class="px-4 py-1.5 rounded-xl bg-white text-blue-700 hover:bg-sky-50 text-xs font-bold shadow-sm">Perbarui Sekarang</button>
+                </div>
+            </div>
+
+            <!-- BANNER PENGUMUMAN GLOBAL DEVELOPER -->
+            <div id="globalAnnouncementBanner" class="hidden p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-sky-400/40 text-white shadow-lg">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center shrink-0">
+                            <i class="ph-duotone ph-megaphone text-xl"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="globalAnnBadge" class="px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-200 text-[9px] font-mono font-bold uppercase tracking-wider">PENGUMUMAN</span>
+                                <span id="globalAnnTime" class="text-[10px] text-slate-400 font-mono">-</span>
+                            </div>
+                            <h4 id="globalAnnTitle" class="font-display font-bold text-sm text-white mt-0.5 truncate">-</h4>
+                            <p id="globalAnnMessage" class="text-xs text-slate-200 mt-0.5 leading-relaxed">-</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openAnnouncementsModal()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 text-[10px] font-bold">Semua</button>
+                        <button onclick="dismissGlobalAnnouncement()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200" title="Tandai Dibaca">
+                            <i class="ph-bold ph-x text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- ==================== MODUL ABSENSI ==================== -->
             <!-- SECTION 1: DASHBOARD UTAMA ABSENSI -->
             <section id="section-dashboard" class="section-panel space-y-6">
@@ -1148,8 +1369,96 @@
                 </div>
             </section>
 
-            <!-- SECTION 6: DEV -->
+            <!-- SECTION 6: DEV (SEMPURNA: MONITOR DEVICE, USER AKTIF, UNINSTALL, PENGUMUMAN & UPDATE) -->
             <section id="section-dev" class="section-panel hidden space-y-6">
+                <!-- Monitor Perangkat PWA & Pengguna Aktif -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="card-3d rounded-2xl p-4 bg-gradient-to-br from-slate-900 to-indigo-950 text-white border border-sky-400/30">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Device Terinstal (PWA)</p>
+                        <h4 id="devInstalledCount" class="font-display font-extrabold text-2xl sm:text-3xl mt-1 num-tabular">0</h4>
+                        <p class="text-[10px] text-slate-300 mt-0.5">Terdaftar di perangkat</p>
+                    </div>
+                    <div class="card-3d rounded-2xl p-4 bg-emerald-50 border border-emerald-200">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-emerald-700">Pengguna Online / Aktif</p>
+                        <h4 id="devActiveUsersCount" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-700 mt-1 num-tabular">0</h4>
+                        <p class="text-[10px] text-emerald-600 mt-0.5">Aktif dalam 24 jam</p>
+                    </div>
+                    <div class="card-3d rounded-2xl p-4 bg-blue-50 border border-blue-200">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-blue-700">Total Perangkat Terdata</p>
+                        <h4 id="devTotalDevicesCount" class="font-display font-extrabold text-2xl sm:text-3xl text-blue-700 mt-1 num-tabular">0</h4>
+                        <p class="text-[10px] text-blue-600 mt-0.5">PWA + Browser</p>
+                    </div>
+                    <div class="card-3d rounded-2xl p-4 bg-rose-50 border border-rose-200">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-rose-700">Indikasi Uninstall</p>
+                        <h4 id="devUninstalledCount" class="font-display font-extrabold text-2xl sm:text-3xl text-rose-600 mt-1 num-tabular">0</h4>
+                        <p class="text-[10px] text-rose-600 mt-0.5">Tidak aktif &gt; 7 hari</p>
+                    </div>
+                </div>
+
+                <!-- Broadcast Pengumuman Global Developer -->
+                <div class="luxury-card rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900 text-lg flex items-center gap-2">
+                                <i class="ph-duotone ph-megaphone text-sky-600 text-2xl"></i>
+                                Buat Pengumuman Global (Semua Pengguna)
+                            </h3>
+                            <p class="text-xs text-slate-500">Otomatis muncul di layar seluruh pengguna &amp; memicu notifikasi real-time.</p>
+                        </div>
+                        <button type="button" onclick="checkForAppUpdate(true)" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-1.5">
+                            <i class="ph-bold ph-arrows-clockwise"></i> Cek Update PWA
+                        </button>
+                    </div>
+                    <form onsubmit="publishDeveloperAnnouncement(event)" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input id="devAnnTitle" type="text" required placeholder="Judul Pengumuman..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                            <select id="devAnnType" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                                <option value="INFO">Informasi</option>
+                                <option value="UPDATE">Pembaharuan Sistem</option>
+                                <option value="PENTING">Penting / Urgent</option>
+                            </select>
+                        </div>
+                        <textarea id="devAnnMessage" rows="2" required placeholder="Tulis pesan pengumuman untuk seluruh pengguna aplikasi..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs"></textarea>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[10px] font-mono text-slate-500">Terkirim real-time ke Firestore &amp; Web Notification</span>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i class="ph-bold ph-paper-plane-tilt"></i> Kirim Pengumuman
+                            </button>
+                        </div>
+                    </form>
+                    <div id="devAnnouncementsList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                </div>
+
+                <!-- Monitoring Perangkat Terinstal & Deteksi Uninstall -->
+                <div class="luxury-card rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
+                                <i class="ph-duotone ph-devices text-indigo-600 text-xl"></i>
+                                Monitor Device Terinstal &amp; Status Uninstall
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Catatan: browser membatasi event uninstall langsung, sehingga status <strong>Indikasi Uninstall</strong> dideteksi otomatis jika perangkat tidak mengirim sinyal aktif &gt; 7 hari.</p>
+                        </div>
+                        <span id="devDeviceStatusNote" class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 font-mono text-[10px] font-bold">LIVE SYNC</span>
+                    </div>
+                    <div class="overflow-x-auto max-h-64 border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left text-xs font-mono">
+                            <thead class="bg-slate-100 text-slate-600 sticky top-0">
+                                <tr>
+                                    <th class="p-2.5">Device ID</th>
+                                    <th class="p-2.5">Platform</th>
+                                    <th class="p-2.5">Mode</th>
+                                    <th class="p-2.5">User Terakhir</th>
+                                    <th class="p-2.5">Notif</th>
+                                    <th class="p-2.5">Terakhir Aktif</th>
+                                    <th class="p-2.5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="devDevicesTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <div class="luxury-card rounded-2xl p-5 space-y-5">
                     <h3 class="font-display font-bold text-slate-900 text-lg">Panel Developer: Keypass dan Log Akses</h3>
                     <form onsubmit="addNewKeypass(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
@@ -1632,7 +1941,10 @@
             <button class="mobile-menu-link" onclick="switchSection('upload'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-upload-simple"></i><span>Upload Data<small>Excel / CSV</small></span></button>
             <button class="mobile-menu-link" onclick="switchSection('raw'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-database"></i><span>Data Mentah<small>Raw Vault</small></span></button>
             <button class="mobile-menu-link" onclick="switchSection('settings'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-gear-six"></i><span>Pengaturan<small>Jam Shift</small></span></button>
-            <button id="mobileDevMenuBtn" class="mobile-menu-link col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer<small>Keypass dan Log Akses</small></span></button>
+            <button id="mobileDevMenuBtn" class="mobile-menu-link col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer<small>Keypass, Pengumuman &amp; Device</small></span></button>
+            <button class="mobile-menu-link col-span-2" onclick="openAnnouncementsModal(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-megaphone"></i><span>Pengumuman Developer<small>Lihat semua pesan terbaru</small></span></button>
+            <button class="mobile-menu-link" onclick="requestRealtimeNotificationPermission(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-bell-ringing"></i><span>Notifikasi<small>Izin Realtime</small></span></button>
+            <button class="mobile-menu-link" onclick="checkForAppUpdate(true); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-arrows-clockwise"></i><span>Pembaharuan<small>Cek Versi Baru</small></span></button>
             <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi<small>ARCO DSP &bull; Four Core Storage</small></span></button>
             <button id="btnInstallPWAMobile" class="mobile-menu-link hidden col-span-2 !border-indigo-200 !bg-indigo-50 !text-brand-700" onclick="installPWA(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-download-simple"></i><span>Install Aplikasi (PWA)<small>Tambahkan ke layar utama perangkat</small></span></button>
             <button class="mobile-menu-link danger col-span-2" onclick="logout(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-sign-out"></i><span>Keluar / Ganti Akun<small>Kunci kembali dengan Keypass</small></span></button>
@@ -1647,6 +1959,21 @@
     </nav>
 
     <!-- MODALS -->
+    <div id="announcementsModal" class="fixed inset-0 z-[125] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                        <i class="ph-duotone ph-megaphone text-sky-300"></i> Pengumuman Developer
+                    </h3>
+                    <p class="text-xs text-sky-200">Informasi resmi &amp; pembaharuan untuk seluruh pengguna ARCO DSP</p>
+                </div>
+                <button onclick="closeModal('announcementsModal')" class="p-2 rounded-xl bg-white/15 text-white"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div id="announcementsModalBody" class="p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50/60"></div>
+        </div>
+    </div>
+
     <div id="deptDetailModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
         <div class="bg-white w-full max-w-4xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
             <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -2010,6 +2337,15 @@
         window.currentUser = null;
         window.parsedUploadRows = [];
 
+        // STATE BARU: Pengumuman Developer, Device Telemetry & SW Update
+        let announcements = [];
+        let trackedDevices = [];
+        let swRegistrationRef = null;
+        let lastSeenAnnouncementKey = "arco_dsp_last_seen_ann_id";
+        let initialPunishLoaded = false;
+        let initialCutiLoaded = false;
+        let initialAnnLoaded = false;
+
         let employees = [];
         let punishments = [];
         let cutis = [];
@@ -2077,6 +2413,236 @@
         window.closeModal = (id) => {
             const m = document.getElementById(id);
             if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        };
+
+        // ==================== REALTIME NOTIFICATION PERMISSION ====================
+        function syncNotifButtonUI() {
+            const dot = document.getElementById('headerNotifDot');
+            const icon = document.getElementById('headerNotifIcon');
+            const granted = ("Notification" in window) && Notification.permission === "granted";
+            if (dot) dot.classList.toggle('hidden', !granted);
+            if (icon) icon.className = granted ? "ph-duotone ph-bell text-xl text-emerald-300" : "ph-duotone ph-bell-ringing text-xl text-amber-300";
+        }
+        window.requestRealtimeNotificationPermission = async () => {
+            if (!("Notification" in window)) {
+                return showToast("Browser ini belum mendukung notifikasi sistem.", "warn");
+            }
+            if (Notification.permission === "granted") {
+                syncNotifButtonUI();
+                showRealtimeNotification("ARCO DSP", "Notifikasi real-time sudah aktif di perangkat ini.");
+                return showToast("Notifikasi real-time sudah aktif!");
+            }
+            try {
+                const perm = await Notification.requestPermission();
+                syncNotifButtonUI();
+                reportDeviceHeartbeat({ notifPermission: perm });
+                if (perm === "granted") {
+                    showToast("Izin notifikasi real-time berhasil diaktifkan!");
+                    showRealtimeNotification("ARCO DSP", "Anda akan menerima notifikasi real-time & pengumuman Developer.");
+                } else {
+                    showToast("Izin notifikasi ditolak di pengaturan browser.", "warn");
+                }
+            } catch (_) {
+                showToast("Gagal meminta izin notifikasi.", "error");
+            }
+        };
+        function showRealtimeNotification(title, body, tag = "arco-dsp-realtime") {
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            const opts = {
+                body,
+                icon: "./arco-dsp-icon-192.png",
+                badge: "./arco-dsp-icon-192.png",
+                tag,
+                renotify: true
+            };
+            if (swRegistrationRef && swRegistrationRef.showNotification) {
+                swRegistrationRef.showNotification(title, opts).catch(() => {});
+            } else {
+                try { new Notification(title, opts); } catch (_) {}
+            }
+        }
+        syncNotifButtonUI();
+
+        // ==================== DEVICE TELEMETRY (INSTALL & UNINSTALL MONITOR) ====================
+        const DEVICE_ID_KEY = "arco_dsp_device_id";
+        function getOrCreateDeviceId() {
+            let id = localStorage.getItem(DEVICE_ID_KEY);
+            if (!id) {
+                id = "DEV-" + Math.random().toString(36).slice(2, 8).toUpperCase() + "-" + Date.now().toString(36).toUpperCase();
+                localStorage.setItem(DEVICE_ID_KEY, id);
+            }
+            return id;
+        }
+        function isStandalonePWA() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+        function detectPlatformLabel() {
+            const ua = navigator.userAgent || "";
+            if (/android/i.test(ua)) return "Android";
+            if (/iphone|ipad|ipod/i.test(ua)) return "iOS";
+            if (/win/i.test(ua)) return "Windows";
+            if (/mac/i.test(ua)) return "macOS";
+            return "Web/Lainnya";
+        }
+        async function reportDeviceHeartbeat(extra = {}) {
+            if (!db) return;
+            const deviceId = getOrCreateDeviceId();
+            const isInstalled = extra.isInstalled ?? (isStandalonePWA() || localStorage.getItem("arco_dsp_pwa_installed") === "1");
+            const payload = {
+                deviceId,
+                platform: detectPlatformLabel(),
+                isInstalled: Boolean(isInstalled),
+                mode: isStandalonePWA() ? "PWA Standalone" : "Browser",
+                lastUserLabel: window.currentUser?.label || localStorage.getItem("arco_dsp_last_user") || "Tamu",
+                lastUserRole: window.currentUser?.role || "-",
+                notifPermission: ("Notification" in window) ? Notification.permission : "unsupported",
+                lastSeen: Date.now(),
+                lastSeenText: new Date().toLocaleString('id-ID'),
+                appVersion: "2026.12"
+            };
+            try {
+                await setDoc(doc(db, "arco_dsp_devices", deviceId), payload, { merge: true });
+            } catch (_) {}
+        }
+
+        // ==================== DEVELOPER ANNOUNCEMENTS ====================
+        function renderAnnouncementUI() {
+            const sorted = [...announcements].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            const latest = sorted[0];
+            const lastSeenId = localStorage.getItem(lastSeenAnnouncementKey) || "";
+            const unreadCount = sorted.filter(a => a.id !== lastSeenId && (a.createdAtMs || 0) > (Number(localStorage.getItem("arco_dsp_last_seen_ann_ts") || 0))).length;
+
+            const badge = document.getElementById('announcementBadge');
+            if (badge) {
+                badge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+                badge.classList.toggle('hidden', unreadCount === 0);
+            }
+
+            const banner = document.getElementById('globalAnnouncementBanner');
+            if (banner && latest && latest.id !== lastSeenId) {
+                document.getElementById('globalAnnBadge').textContent = latest.type || "PENGUMUMAN";
+                document.getElementById('globalAnnTitle').textContent = latest.title || "Pengumuman Developer";
+                document.getElementById('globalAnnMessage').textContent = latest.message || "";
+                document.getElementById('globalAnnTime').textContent = latest.createdAtText || "";
+                banner.classList.remove('hidden');
+            } else if (banner) {
+                banner.classList.add('hidden');
+            }
+
+            const modalBody = document.getElementById('announcementsModalBody');
+            if (modalBody) {
+                modalBody.innerHTML = sorted.length ? sorted.map(a => `
+                    <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase ${a.type === 'PENTING' ? 'bg-rose-100 text-rose-700' : a.type === 'UPDATE' ? 'bg-sky-100 text-sky-700' : 'bg-indigo-100 text-brand-700'}">${a.type || 'INFO'}</span>
+                            <span class="text-[10px] font-mono text-slate-400">${a.createdAtText || ''}</span>
+                        </div>
+                        <h4 class="font-display font-bold text-slate-900 text-sm">${a.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${a.message}</p>
+                        <p class="text-[10px] text-slate-400 pt-1">Oleh: <strong class="text-slate-600">${a.author || 'Developer'}</strong></p>
+                    </div>
+                `).join('') : `<p class="text-center py-8 text-slate-400 text-xs">Belum ada pengumuman dari Developer.</p>`;
+            }
+
+            const devList = document.getElementById('devAnnouncementsList');
+            if (devList) {
+                devList.innerHTML = sorted.slice(0, 10).map(a => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-900 text-sky-300 text-[9px] font-mono font-bold">${a.type || 'INFO'}</span>
+                                <b class="text-slate-900 truncate">${a.title}</b>
+                            </div>
+                            <p class="text-slate-600 text-[11px] mt-0.5">${a.message}</p>
+                            <span class="text-[9px] font-mono text-slate-400">${a.createdAtText || ''}</span>
+                        </div>
+                        <button type="button" onclick="deleteAnnouncement('${a.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[10px] font-bold shrink-0">Hapus</button>
+                    </div>
+                `).join('') || `<p class="text-xs text-slate-400 text-center py-2">Belum ada pengumuman aktif.</p>`;
+            }
+        }
+        window.openAnnouncementsModal = () => {
+            const sorted = [...announcements].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            if (sorted[0]) {
+                localStorage.setItem(lastSeenAnnouncementKey, sorted[0].id);
+                localStorage.setItem("arco_dsp_last_seen_ann_ts", String(sorted[0].createdAtMs || Date.now()));
+            }
+            renderAnnouncementUI();
+            document.getElementById('announcementsModal')?.classList.remove('hidden');
+            document.getElementById('announcementsModal')?.classList.add('flex');
+        };
+        window.dismissGlobalAnnouncement = () => {
+            const sorted = [...announcements].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            if (sorted[0]) {
+                localStorage.setItem(lastSeenAnnouncementKey, sorted[0].id);
+                localStorage.setItem("arco_dsp_last_seen_ann_ts", String(sorted[0].createdAtMs || Date.now()));
+            }
+            document.getElementById('globalAnnouncementBanner')?.classList.add('hidden');
+            renderAnnouncementUI();
+        };
+        window.publishDeveloperAnnouncement = async (e) => {
+            e.preventDefault();
+            if (window.currentUser?.role !== 'DEV') return showToast("Khusus Developer!", "error");
+            const title = document.getElementById('devAnnTitle').value.trim();
+            const message = document.getElementById('devAnnMessage').value.trim();
+            const type = document.getElementById('devAnnType').value;
+            if (!title || !message) return;
+            const now = Date.now();
+            const docData = {
+                title,
+                message,
+                type,
+                author: window.currentUser?.label || "Developer",
+                createdAtMs: now,
+                createdAtText: new Date(now).toLocaleString('id-ID')
+            };
+            if (db) {
+                await addDoc(collection(db, "arco_dsp_announcements"), docData);
+            } else {
+                announcements.unshift({ id: "local_" + now, ...docData });
+                renderAnnouncementUI();
+            }
+            document.getElementById('devAnnTitle').value = "";
+            document.getElementById('devAnnMessage').value = "";
+            showRealtimeNotification(`Pengumuman: ${title}`, message, "arco-ann-" + now);
+            showToast("Pengumuman terkirim ke seluruh pengguna!");
+        };
+        window.deleteAnnouncement = async (id) => {
+            if (window.currentUser?.role !== 'DEV') return;
+            if (db) {
+                await deleteDoc(doc(db, "arco_dsp_announcements", id)).catch(() => {});
+            } else {
+                announcements = announcements.filter(a => a.id !== id);
+                renderAnnouncementUI();
+            }
+            showToast("Pengumuman dihapus.");
+        };
+
+        // ==================== PWA UPDATE CHECK ====================
+        window.checkForAppUpdate = async (manual = false) => {
+            if (!swRegistrationRef) {
+                if (manual) showToast("Service Worker belum aktif atau sedang mode lokal.", "warn");
+                return;
+            }
+            try {
+                await swRegistrationRef.update();
+                if (swRegistrationRef.waiting) {
+                    document.getElementById('pwaUpdateBanner')?.classList.remove('hidden');
+                    showRealtimeNotification("Pembaharuan ARCO DSP", "Versi terbaru aplikasi siap diinstal.", "arco-update");
+                    showToast("Pembaharuan baru tersedia!");
+                } else if (manual) {
+                    showToast("Aplikasi sudah menggunakan versi terbaru.");
+                }
+            } catch (_) {
+                if (manual) showToast("Gagal memeriksa pembaharuan.", "error");
+            }
+        };
+        window.applyAppUpdate = () => {
+            if (swRegistrationRef && swRegistrationRef.waiting) {
+                swRegistrationRef.waiting.postMessage({ type: 'SKIP_WAITING' });
+            } else {
+                location.reload();
+            }
         };
 
         // NAVIGATION
@@ -2166,11 +2732,14 @@
             }
             document.getElementById('loginError').classList.add('hidden');
             window.currentUser = { ...found };
+            localStorage.setItem("arco_dsp_last_user", found.label);
             document.body.classList.remove('is-logged-out');
             document.getElementById('loginOverlay').classList.add('hidden');
             applyRolePermissions();
             refreshAllUI();
             recordAccessLog(found);
+            reportDeviceHeartbeat();
+            renderAnnouncementUI();
             showToast(`Selamat datang, ${found.label}`);
         };
         window.logout = function() {
@@ -2509,6 +3078,47 @@
             document.getElementById('keypassTableBody').innerHTML = window.keypasses.map((k, i) => `<tr><td class="p-3 font-mono font-bold">${k.code}</td><td class="p-3">${k.label}</td><td class="p-3">${k.role}</td><td class="p-3">${k.active !== false ? 'Aktif' : 'Nonaktif'}</td><td class="p-3 text-right">${k.locked ? 'Terkunci' : `<button onclick="toggleKeypassStatus(${i})" class="text-brand-600 font-bold mr-2">Toggle</button><button onclick="deleteKeypass(${i})" class="text-rose-600 font-bold">Hapus</button>`}</td></tr>`).join('');
             document.getElementById('accessLogCountBadge').textContent = `${window.accessLogs.length} Akses`;
             document.getElementById('devAccessLogBody').innerHTML = window.accessLogs.map(l => `<tr><td class="p-2">${l.tanggal}</td><td class="p-2 font-bold">${l.jam}</td><td class="p-2">${l.label}</td><td class="p-2">${l.role}</td></tr>`).join('');
+
+            // Render Device Telemetry & Uninstall Monitor
+            const now = Date.now();
+            const ONE_DAY = 24 * 60 * 60 * 1000;
+            const SEVEN_DAYS = 7 * ONE_DAY;
+            const installedDevices = trackedDevices.filter(d => d.isInstalled);
+            const activeDevices = trackedDevices.filter(d => (now - (d.lastSeen || 0)) <= ONE_DAY);
+            const uninstalledSuspects = trackedDevices.filter(d => d.isInstalled && (now - (d.lastSeen || 0)) > SEVEN_DAYS);
+
+            const elInst = document.getElementById('devInstalledCount');
+            const elAct = document.getElementById('devActiveUsersCount');
+            const elTot = document.getElementById('devTotalDevicesCount');
+            const elUn = document.getElementById('devUninstalledCount');
+            if (elInst) elInst.textContent = installedDevices.length;
+            if (elAct) elAct.textContent = activeDevices.length;
+            if (elTot) elTot.textContent = trackedDevices.length;
+            if (elUn) elUn.textContent = uninstalledSuspects.length;
+
+            const tbody = document.getElementById('devDevicesTableBody');
+            if (tbody) {
+                const sortedDev = [...trackedDevices].sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
+                tbody.innerHTML = sortedDev.length ? sortedDev.map(d => {
+                    const diff = now - (d.lastSeen || 0);
+                    const statusBadge = (d.isInstalled && diff > SEVEN_DAYS)
+                        ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold">Indikasi Uninstall</span>`
+                        : (diff <= ONE_DAY)
+                            ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">Aktif</span>`
+                            : `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">Idle</span>`;
+                    return `<tr>
+                        <td class="p-2.5 font-bold">${d.deviceId || '-'}</td>
+                        <td class="p-2.5">${d.platform || '-'}</td>
+                        <td class="p-2.5">${d.isInstalled ? '<span class="text-indigo-700 font-bold">PWA</span>' : 'Browser'}</td>
+                        <td class="p-2.5">${d.lastUserLabel || '-'}</td>
+                        <td class="p-2.5">${d.notifPermission === 'granted' ? '<span class="text-emerald-600 font-bold">ON</span>' : '<span class="text-slate-400">OFF</span>'}</td>
+                        <td class="p-2.5">${d.lastSeenText || '-'}</td>
+                        <td class="p-2.5">${statusBadge}</td>
+                    </tr>`;
+                }).join('') : `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada perangkat terdata.</td></tr>`;
+            }
+
+            renderAnnouncementUI();
         }
         window.addNewKeypass = async (e) => {
             e.preventDefault();
@@ -2564,297 +3174,437 @@
             const sp2 = punishments.filter(p => p.type === "SP 2" && p.endDate >= today);
             const sp3 = punishments.filter(p => p.type === "SP 3" && p.endDate >= today);
             const kons = punishments.filter(p => p.type === "Konseling" && p.endDate >= today);
-            const ct = cutis.filter(c => c.startDate <= today && c.endDate >= today);
+            const activeCuti = cutis.filter(c => c.startDate <= today && c.endDate >= today);
             const lang = getLanggananPunishmentList();
-            document.getElementById("count-sp1").textContent = sp1.length;
-            document.getElementById("count-sp2").textContent = sp2.length;
-            document.getElementById("count-sp3").textContent = sp3.length;
-            document.getElementById("count-konseling").textContent = kons.length;
-            document.getElementById("count-cuti").textContent = ct.length;
-            document.getElementById("stat-total-emp").textContent = employees.length || DEFAULT_EMPLOYEES.length;
-            document.getElementById("hero-total-emp").textContent = employees.length || DEFAULT_EMPLOYEES.length;
-            document.getElementById("stat-langganan").textContent = lang.length;
-            document.getElementById("langgananBanner").classList.toggle("hidden", !lang.length);
-            document.getElementById("langgananCountBadge").textContent = lang.length;
+            document.getElementById('count-sp1').textContent = sp1.length;
+            document.getElementById('count-sp2').textContent = sp2.length;
+            document.getElementById('count-sp3').textContent = sp3.length;
+            document.getElementById('count-konseling').textContent = kons.length;
+            document.getElementById('count-cuti').textContent = activeCuti.length;
+            document.getElementById('stat-total-emp').textContent = employees.length;
+            document.getElementById('hero-total-emp').textContent = employees.length;
+            document.getElementById('stat-langganan').textContent = lang.length;
+            const b = document.getElementById('langgananBanner');
+            b.classList.toggle('hidden', lang.length === 0);
+            document.getElementById('langgananCountBadge').textContent = lang.length;
 
-            document.getElementById("deptSummaryGrid").innerHTML = DEPARTMENTS.map(dept => {
-                const emps = employees.filter(e => e.dept === dept.name);
-                const ap = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === dept.name && p.endDate >= today);
-                const sp1Count = ap.filter(p => p.type === "SP 1").length;
-                const sp2Count = ap.filter(p => p.type === "SP 2").length;
-                const sp3Count = ap.filter(p => p.type === "SP 3").length;
-                const konsCount = ap.filter(p => p.type === "Konseling").length;
-                const hasAlert = ap.length > 0;
-                const badges = [
-                    sp1Count ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-mono font-bold text-[10px]">SP1:${sp1Count}</span>` : "",
-                    sp2Count ? `<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-mono font-bold text-[10px]">SP2:${sp2Count}</span>` : "",
-                    sp3Count ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-mono font-bold text-[10px]">SP3:${sp3Count}</span>` : "",
-                    konsCount ? `<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-mono font-bold text-[10px]">KON:${konsCount}</span>` : ""
-                ].filter(Boolean).join("");
-                const totalEmpCount = emps.length || DEFAULT_EMPLOYEES.filter(e => e.dept === dept.name).length;
+            const unread = notifications.filter(n => !n.isRead).length;
+            const ib = document.getElementById('inboxBadge');
+            ib.textContent = unread > 9 ? "9+" : unread;
+            ib.classList.toggle('hidden', unread === 0);
 
-                return `<div onclick="openDeptSummaryModal('${dept.name}')" onmousemove="handleDeptCardTilt(event, this)" onmouseleave="resetDeptCardTilt(this)"
-                    class="dept-3d-card ${hasAlert ? 'is-alert bg-gradient-to-br from-white via-rose-50/40 to-amber-50/30' : 'bg-gradient-to-br from-white via-slate-50/50 to-indigo-50/30'} rounded-2xl p-4 border border-slate-200/90 cursor-pointer">
-                    <div class="h-1.5 -mx-4 -mt-4 mb-3.5 bg-gradient-to-r ${dept.color}"></div>
-                    <div class="dept-3d-depth flex items-start justify-between gap-3">
+            document.getElementById('deptSummaryGrid').innerHTML = DEPARTMENTS.map(d => {
+                const emps = employees.filter(e => e.dept === d.name);
+                const dp = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === d.name && p.endDate >= today);
+                const sp3c = dp.filter(p => p.type === "SP 3").length;
+                const sp2c = dp.filter(p => p.type === "SP 2").length;
+                const sp1c = dp.filter(p => p.type === "SP 1").length;
+                const konsc = dp.filter(p => p.type === "Konseling").length;
+                const total = dp.length;
+                const alertLvl = sp3c > 0 ? "TINGGI (SP 3)" : sp2c > 0 ? "WASPADA (SP 2)" : sp1c > 0 ? "PANTAU (SP 1)" : konsc > 0 ? "BINAL (KONSELING)" : "AMAN";
+                const barCls = sp3c > 0 ? "from-rose-500 to-red-600" : sp2c > 0 ? "from-orange-500 to-amber-500" : sp1c > 0 ? "from-amber-400 to-yellow-500" : konsc > 0 ? "from-sky-500 to-cyan-500" : "from-emerald-500 to-teal-500";
+                const pct = emps.length ? Math.min(100, Math.round((total / emps.length) * 100)) : 0;
+                return `<div onclick="openDeptHRDModal('${d.name}')" onmousemove="handleDeptCardTilt(event, this)" onmouseleave="resetDeptCardTilt(this)"
+                    class="dept-3d-card ${sp3c > 0 || sp2c > 0 ? 'is-alert' : ''} cursor-pointer bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 select-none">
+                    <div class="h-1.5 -mx-4 sm:-mx-5 -mt-4 sm:-mt-5 mb-4 bg-gradient-to-r ${barCls}"></div>
+                    <div class="dept-3d-depth flex items-start justify-between gap-2.5">
                         <div class="flex items-center gap-3 min-w-0">
-                            <div class="dept-3d-icon w-11 h-11 rounded-xl bg-gradient-to-br ${dept.color} text-white flex items-center justify-center shrink-0">
-                                <i data-lucide="${dept.icon}" class="w-5 h-5"></i>
+                            <div class="dept-3d-icon w-11 h-11 rounded-2xl bg-gradient-to-br ${d.color} text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="${d.icon}" class="w-5 h-5"></i>
                             </div>
                             <div class="min-w-0">
-                                <h4 class="font-heading font-extrabold text-slate-900 text-xs sm:text-sm tracking-tight truncate">${dept.name}</h4>
-                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">${totalEmpCount} Karyawan</p>
+                                <h4 class="font-heading font-extrabold text-slate-900 text-xs sm:text-[13px] truncate">${d.name}</h4>
+                                <p class="text-[10px] font-semibold text-slate-500">${emps.length} Karyawan</p>
                             </div>
                         </div>
-                        <span class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold font-mono ${hasAlert ? 'bg-rose-600 text-white shadow-sm shadow-rose-500/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'}">
-                            ${ap.length} Sanksi
-                        </span>
+                        <span class="px-2 py-0.5 rounded-full text-[9px] font-bold whitespace-nowrap ${sp3c > 0 ? 'bg-rose-100 text-rose-700' : sp2c > 0 ? 'bg-orange-100 text-orange-700' : total > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${alertLvl}</span>
                     </div>
-                    <div class="dept-3d-depth mt-3.5 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${badges || `<span class="text-[10px] font-semibold text-emerald-600 flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Bersih / Aman</span>`}
-                        </div>
-                        <span class="text-[10px] font-bold text-brand-600 shrink-0">Detail →</span>
+                    <div class="dept-3d-depth grid grid-cols-4 gap-1.5 mt-4 text-center">
+                        <div class="p-1.5 rounded-xl bg-amber-50 border border-amber-100"><b class="block text-sm text-amber-700">${sp1c}</b><span class="text-[9px] font-bold text-amber-600">SP 1</span></div>
+                        <div class="p-1.5 rounded-xl bg-orange-50 border border-orange-100"><b class="block text-sm text-orange-700">${sp2c}</b><span class="text-[9px] font-bold text-orange-600">SP 2</span></div>
+                        <div class="p-1.5 rounded-xl bg-rose-50 border border-rose-100"><b class="block text-sm text-rose-700">${sp3c}</b><span class="text-[9px] font-bold text-rose-600">SP 3</span></div>
+                        <div class="p-1.5 rounded-xl bg-sky-50 border border-sky-100"><b class="block text-sm text-sky-700">${konsc}</b><span class="text-[9px] font-bold text-sky-600">Kons</span></div>
+                    </div>
+                    <div class="dept-3d-depth mt-3.5 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                        <span class="text-slate-500 font-semibold">Rasio Aktif: <strong class="text-slate-800">${pct}%</strong></span>
+                        <span class="font-bold text-brand-600 flex items-center gap-0.5">Detail &amp; Sanksi →</span>
                     </div>
                 </div>`;
             }).join('');
-            renderHistoryPunishment();
+
+            const recent = notifications.slice(0, 5);
+            document.getElementById('dashboardRecentActivity').innerHTML = recent.length ? recent.map(n => `<div class="p-3 rounded-xl bg-slate-50 text-xs"><b>${n.title}</b><p class="text-slate-500 mt-0.5">${n.message}</p></div>`).join('') : `<p class="text-xs text-slate-400 text-center py-4">Belum ada aktivitas.</p>`;
+            document.getElementById('inboxList').innerHTML = notifications.length ? notifications.map(n => `<div class="py-3 text-xs ${n.isRead ? '' : 'bg-indigo-50/50 px-3 rounded-xl'}"><b>${n.title}</b><p class="text-slate-600">${n.message}</p></div>`).join('') : `<p class="text-xs text-slate-400 text-center py-6">Kosong.</p>`;
             if (window.lucide) lucide.createIcons();
         }
+        window.openDetailModal = (type) => {
+            const today = getTodayStr(); let list = [], html = "";
+            if (type === "CUTI") {
+                list = cutis.filter(c => c.startDate <= today && c.endDate >= today);
+                html = list.map(c => `<div class="p-4 bg-white rounded-2xl border"><b>${c.employeeName}</b> (${c.type})<p class="text-xs text-slate-500">${c.startDate} s/d ${c.endDate} — ${c.reason}</p></div>`).join('');
+            } else if (type === "LANGGANAN") {
+                list = getLanggananPunishmentList();
+                html = list.map(l => `<div class="p-4 bg-white rounded-2xl border border-rose-200"><b>${l.name}</b> — ${l.count}x SP</div>`).join('');
+            } else {
+                list = punishments.filter(p => p.type === type && p.endDate >= today);
+                html = list.map(p => `<div class="p-4 bg-white rounded-2xl border"><b>${p.employeeName}</b> (${p.type})<p class="text-xs text-slate-500">${p.violation}</p></div>`).join('');
+            }
+            document.getElementById('modalTitle').textContent = `Detail ${type}`;
+            document.getElementById('modalSubtitle').textContent = `${list.length} Data`;
+            document.getElementById('modalBody').innerHTML = html || `<p class="text-center text-slate-400 py-8">Tidak ada data.</p>`;
+            document.getElementById('detailModal').classList.remove('hidden'); document.getElementById('detailModal').classList.add('flex');
+        };
+        window.openDeptHRDModal = (deptName) => {
+            const today = getTodayStr();
+            const dp = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === deptName);
+            const emps = employees.filter(e => e.dept === deptName);
+            const activeCount = dp.filter(p => p.endDate >= today).length;
+            const isPIC = window.currentUser?.role === 'PIC';
+            const exportBtn = !isPIC ? `<button onclick="exportPunishmentPDF('${deptName}')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"><i class="ph-bold ph-file-pdf text-sm"></i> Export PDF Dept Ini</button>` : '';
+            document.getElementById('modalTitle').textContent = `Departemen ${deptName}`;
+            document.getElementById('modalSubtitle').textContent = `${emps.length} Karyawan • ${activeCount} Sanksi Aktif • ${dp.length} Total Histori`;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 mb-3">
+                    <span class="text-xs font-bold text-slate-600">Daftar Histori Sanksi &amp; Dokumentasi</span>
+                    ${exportBtn}
+                </div>
+                ${dp.length ? dp.map(p => {
+                    const isActive = p.endDate >= today;
+                    const badgeCls = p.type === 'SP 3' ? 'bg-rose-100 text-rose-700' : p.type === 'SP 2' ? 'bg-orange-100 text-orange-700' : p.type === 'SP 1' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700';
+                    const sitHtml = p.situationMediaUrl ? `<a href="${p.situationMediaUrl}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold hover:bg-rose-100"><i class="ph-bold ph-camera"></i> Lihat Foto Situasi</a>` : '';
+                    const medHtml = p.mediaUrl ? `<a href="${p.mediaUrl}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 border border-indigo-200 text-[10px] font-bold hover:bg-indigo-100"><i class="ph-bold ph-file-image"></i> Lihat Bukti Surat</a>` : '';
+                    return `<div class="p-4 bg-white rounded-2xl border ${isActive ? 'border-slate-200' : 'border-slate-100 opacity-80'} shadow-sm space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <b class="text-slate-900 text-sm">${p.employeeName}</b>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${p.type}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold ${isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${isActive ? 'BERLAKU' : 'BERAKHIR'}</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-500">${formatDateID(p.startDate)} s/d ${formatDateID(p.endDate)}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed"><strong>Pelanggaran:</strong> ${p.violation || '-'}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-100">
+                            <span class="text-[10px] text-slate-400">Pemberi: <strong class="text-slate-600">${p.issuer || '-'}</strong></span>
+                            <div class="flex flex-wrap gap-1.5">${sitHtml}${medHtml}</div>
+                        </div>
+                    </div>`;
+                }).join('') : `<p class="text-center text-slate-400 py-8 text-xs">Belum ada histori sanksi di departemen ${deptName}.</p>`}
+            `;
+            document.getElementById('detailModal').classList.remove('hidden'); document.getElementById('detailModal').classList.add('flex');
+        };
         window.handleDeptCardTilt = (e, el) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const rx = ((rect.height / 2 - y) / rect.height) * 16;
-            const ry = ((x - rect.width / 2) / rect.width) * 16;
+            if (window.innerWidth < 1024) return;
+            const r = el.getBoundingClientRect();
+            const x = e.clientX - r.left, y = e.clientY - r.top;
+            const rx = ((y / r.height) - 0.5) * -9;
+            const ry = ((x / r.width) - 0.5) * 9;
             el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
             el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-            el.style.setProperty('--mx', `${Math.round((x / rect.width) * 100)}%`);
-            el.style.setProperty('--my', `${Math.round((y / rect.height) * 100)}%`);
+            el.style.setProperty('--mx', `${((x / r.width) * 100).toFixed(1)}%`);
+            el.style.setProperty('--my', `${((y / r.height) * 100).toFixed(1)}%`);
         };
         window.resetDeptCardTilt = (el) => {
             el.style.setProperty('--rx', '0deg');
             el.style.setProperty('--ry', '0deg');
         };
-        window.openDeptSummaryModal = (deptName) => {
-            const list = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === deptName);
-            document.getElementById("modalTitle").textContent = deptName;
-            document.getElementById("modalSubtitle").textContent = `${list.length} Total Sanksi (Aktif dan Historis)`;
-            document.getElementById("modalBody").innerHTML = list.map(p => {
-                const docs = [
-                    p.mediaUrl ? `<a href="${p.mediaUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 text-brand-700 hover:bg-indigo-100 text-[11px] font-bold"><i class="ph-bold ph-file-image"></i> Bukti Surat</a>` : '',
-                    p.situationMediaUrl ? `<a href="${p.situationMediaUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[11px] font-bold"><i class="ph-bold ph-camera"></i> Foto Situasi</a>` : ''
-                ].filter(Boolean).join('');
-                return `<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <b class="text-slate-900 text-sm">${p.employeeName}</b>
-                            <span class="block text-[10px] text-slate-500">${getEmployeePosition(p.employeeName)} &bull; ${formatDateID(p.startDate)} s/d ${formatDateID(p.endDate)}</span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold font-mono ${p.type === 'SP 3' ? 'bg-rose-100 text-rose-700' : p.type === 'SP 2' ? 'bg-orange-100 text-orange-700' : p.type === 'SP 1' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-700'}">${p.type}</span>
-                    </div>
-                    <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">${p.violation}</p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <span class="text-[10px] text-slate-400">Pemberi: <strong class="text-slate-600">${p.issuer || '-'}</strong></span>
-                        <div class="flex flex-wrap gap-2">${docs || '<span class="text-[10px] text-slate-400 italic">Tidak ada dokumentasi</span>'}</div>
-                    </div>
-                </div>`;
-            }).join('') || `<p class="text-center py-6 text-emerald-600 font-bold">Tidak ada riwayat sanksi</p>`;
-            document.getElementById("detailModal").classList.remove("hidden"); document.getElementById("detailModal").classList.add("flex");
-        };
         window.exportPunishmentPDF = (deptFilter = 'ALL') => {
             if (window.currentUser?.role === 'PIC') return showToast("Akses PIC tidak dapat menarik data!", "error");
             const list = deptFilter === 'ALL' ? punishments : punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === deptFilter);
             if (!list.length) return showToast("Tidak ada data sanksi untuk diexport.", "warn");
-            const { jsPDF } = window.jspdf;
-            const pdf = new jsPDF({ orientation: 'landscape' });
-            pdf.setFillColor(15, 23, 42);
-            pdf.rect(0, 0, 297, 26, 'F');
-            pdf.setTextColor(255, 255, 255);
+            const today = getTodayStr();
+            const pdf = new window.jspdf.jsPDF('landscape');
             pdf.setFontSize(14);
-            pdf.text(`LAPORAN HISTORIS SANKSI (SP) - ${deptFilter === 'ALL' ? 'SEMUA DEPARTEMEN' : deptFilter}`, 14, 12);
+            pdf.text(`Laporan History Punishment (SP) - ${deptFilter === 'ALL' ? 'Semua Departemen' : deptFilter}`, 14, 15);
             pdf.setFontSize(9);
-            pdf.setTextColor(148, 163, 184);
-            pdf.text(`ARCO DSP • PAMA BRCB • Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 20);
+            pdf.setTextColor(100);
+            pdf.text(`ARCO DSP • Site PAMA BRCB • Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 21);
             pdf.autoTable({
-                startY: 32,
-                head: [['No', 'Nama Karyawan', 'Departemen', 'Jenis Sanksi', 'Pelanggaran', 'Mulai', 'Berlaku s/d', 'Pemberi']],
+                startY: 26,
+                head: [['No', 'Nama Karyawan', 'Departemen', 'Sanksi', 'Pelanggaran', 'Mulai', 'Berakhir', 'Status', 'Pemberi']],
                 body: list.map((p, idx) => [
                     idx + 1,
-                    p.employeeName,
+                    p.employeeName || '-',
                     p.dept || getEmployeeDept(p.employeeName) || '-',
-                    p.type,
-                    p.violation,
+                    p.type || '-',
+                    p.violation || '-',
                     formatDateID(p.startDate),
                     formatDateID(p.endDate),
+                    p.endDate >= today ? 'Berlaku' : 'Berakhir',
                     p.issuer || '-'
                 ]),
-                styles: { fontSize: 8, cellPadding: 3 },
-                headStyles: { fillColor: [79, 70, 229], textColor: 255, fontStyle: 'bold' },
-                alternateRowStyles: { fillColor: [248, 250, 252] }
+                styles: { fontSize: 8, cellPadding: 2.5 },
+                headStyles: { fillColor: [30, 58, 138] }
             });
-            const fname = deptFilter === 'ALL' ? 'Laporan_SP_Semua_Dept.pdf' : `Laporan_SP_${deptFilter.replace(/\s+/g, '_')}.pdf`;
-            pdf.save(fname);
-            showToast(`PDF berhasil diunduh: ${fname}`);
+            const safeName = String(deptFilter).replace(/[^a-zA-Z0-9]+/g, '_');
+            pdf.save(`ARCO_History_SP_${safeName}_${today}.pdf`);
+            showToast(`PDF ${deptFilter === 'ALL' ? 'Semua Dept' : deptFilter} berhasil diunduh!`);
         };
-        window.openDetailModal = (cat) => {
-            const today = getTodayStr();
-            document.getElementById("modalTitle").textContent = `Daftar ${cat}`;
-            document.getElementById("modalSubtitle").textContent = "";
-            let html = "";
-            if (cat === "LANGGANAN") html = getLanggananPunishmentList().map(i => `<div class="p-3 bg-white border border-rose-200 rounded-xl"><b>${i.name} (${i.count}x SP)</b></div>`).join('');
-            else if (cat === "CUTI") html = cutis.filter(c => c.startDate <= today && c.endDate >= today).map(c => `<div class="p-3 bg-white border rounded-xl"><b>${c.employeeName}</b> - ${c.type}</div>`).join('');
-            else html = punishments.filter(p => p.type === cat && p.endDate >= today).map(p => `<div class="p-3 bg-white border rounded-xl"><b>${p.employeeName}</b><p class="text-xs">${p.violation}</p></div>`).join('');
-            document.getElementById("modalBody").innerHTML = html || `<p class="text-center py-6 text-slate-400">Kosong</p>`;
-            document.getElementById("detailModal").classList.remove("hidden"); document.getElementById("detailModal").classList.add("flex");
-        };
-        function renderEmployeesUI() {
-            const list = employees.length ? employees : DEFAULT_EMPLOYEES;
-            const opts = `<option value="">-- Pilih Karyawan --</option>` + DEPARTMENTS.map(d => {
-                const sub = list.filter(e => e.dept === d.name);
-                return sub.length ? `<optgroup label="${d.name}">${sub.map(e => `<option value="${e.name}">${e.name}</option>`).join('')}</optgroup>` : '';
-            }).join('');
-            ["p_employee", "c_employee", "ep_employee", "ec_employee"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
-            document.getElementById("empDeptFilterBar").innerHTML = `<button onclick="setEmpDeptFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === 'ALL' ? 'bg-brand-600 text-white' : 'bg-slate-100'}">Semua</button>` +
-                DEPARTMENTS.map(d => `<button onclick="setEmpDeptFilter('${d.name}')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === d.name ? 'bg-brand-600 text-white' : 'bg-slate-100'}">${d.name}</button>`).join('');
-            const filtered = activeEmpDeptFilter === "ALL" ? list : list.filter(e => e.dept === activeEmpDeptFilter);
-            document.getElementById("employeeGrid").innerHTML = filtered.map(e => `<div class="p-3 rounded-xl border bg-white flex justify-between items-center"><div><b class="text-xs">${e.name}</b><p class="text-[10px] text-brand-600">${e.dept}</p></div>${e.id ? `<button onclick="openDeleteModal('${e.id}','employee','${e.name}')" class="text-rose-500 text-xs font-bold">Hapus</button>` : ''}</div>`).join('');
+        function populateEmployeeSelects() {
+            const sorted = [...employees].sort((a, b) => a.name.localeCompare(b.name));
+            const html = `<option value="">-- Pilih Karyawan --</option>` + sorted.map(e => `<option value="${e.name}">${e.name} — ${e.dept}</option>`).join('');
+            ['p_employee', 'c_employee', 'ep_employee', 'ec_employee'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
         }
-        window.setEmpDeptFilter = (d) => { activeEmpDeptFilter = d; renderEmployeesUI(); };
+        window.handlePunishmentSubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitPunishment'); btn.disabled = true; btn.textContent = "Menyimpan...";
+            try {
+                const name = document.getElementById('p_employee').value, type = document.getElementById('p_type').value, violation = document.getElementById('p_violation').value;
+                const startDate = document.getElementById('p_start').value, endDate = document.getElementById('p_end').value, issuer = document.getElementById('p_issuer').value;
+                const sitUrl = await uploadMediaFile(document.getElementById('p_situation_media').files[0], 'situasi');
+                const medUrl = await uploadMediaFile(document.getElementById('p_media').files[0], 'surat');
+                await addDoc(collection(db, "laundry_punishments"), { employeeName: name, dept: getEmployeeDept(name), type, violation, startDate, endDate, issuer, situationMediaUrl: sitUrl, mediaUrl: medUrl, createdAt: new Date().toISOString() });
+                await addDoc(collection(db, "laundry_notifications"), { category: "PUNISHMENT", title: `Input ${type}: ${name}`, message: `${violation} (${startDate} s/d ${endDate})`, isRead: false, createdAt: new Date().toISOString() });
+                await sendEmailViaTemplate({ category: "Punishment", title: `${type} - ${name}`, message: violation, mediaUrl: medUrl, situationMediaUrl: sitUrl });
+                document.getElementById('formPunishment').reset();
+                document.getElementById('p_sit_preview')?.classList.add('hidden');
+                document.getElementById('p_media_preview')?.classList.add('hidden');
+                showToast("Punishment tersimpan & Email terkirim!");
+                switchSection('hrd-history-punishment');
+            } catch (_) { showToast("Gagal menyimpan.", "error"); }
+            finally { btn.disabled = false; btn.textContent = "Simpan Data dan Kirim EmailJS"; }
+        };
+        window.handleCutiSubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmitCuti'); btn.disabled = true; btn.textContent = "Menyimpan...";
+            try {
+                const name = document.getElementById('c_employee').value, type = document.getElementById('c_type').value, startDate = document.getElementById('c_start').value, endDate = document.getElementById('c_end').value, reason = document.getElementById('c_reason').value;
+                const medUrl = await uploadMediaFile(document.getElementById('c_media').files[0], 'cuti');
+                await addDoc(collection(db, "laundry_cuti"), { employeeName: name, dept: getEmployeeDept(name), type, startDate, endDate, reason, mediaUrl: medUrl, createdAt: new Date().toISOString() });
+                await addDoc(collection(db, "laundry_notifications"), { category: "CUTI", title: `Input ${type}: ${name}`, message: `${reason} (${startDate} s/d ${endDate})`, isRead: false, createdAt: new Date().toISOString() });
+                await sendEmailViaTemplate({ category: "Cuti", title: `${type} - ${name}`, message: reason, mediaUrl: medUrl });
+                document.getElementById('formCuti').reset();
+                showToast("Cuti tersimpan & Email terkirim!");
+                switchSection('hrd-history-cuti');
+            } catch (_) { showToast("Gagal menyimpan.", "error"); }
+            finally { btn.disabled = false; btn.textContent = "Simpan Cuti dan Kirim EmailJS"; }
+        };
         window.renderHistoryPunishment = () => {
-            const isPIC = window.currentUser?.role === 'PIC';
-            const cardGrid = document.getElementById("historyPunishmentCardsGrid");
-            if (cardGrid) {
-                cardGrid.innerHTML = DEPARTMENTS.map(dept => {
-                    const list = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === dept.name);
-                    const sp1 = list.filter(p => p.type === "SP 1").length;
-                    const sp2 = list.filter(p => p.type === "SP 2").length;
-                    const sp3 = list.filter(p => p.type === "SP 3").length;
-                    const kon = list.filter(p => p.type === "Konseling").length;
-                    const hasData = list.length > 0;
-                    const badges = [
-                        sp1 ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-mono font-bold text-[10px]">SP1:${sp1}</span>` : "",
-                        sp2 ? `<span class="px-2 py-0.5 rounded-md bg-orange-100 text-orange-800 font-mono font-bold text-[10px]">SP2:${sp2}</span>` : "",
-                        sp3 ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-mono font-bold text-[10px]">SP3:${sp3}</span>` : "",
-                        kon ? `<span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 font-mono font-bold text-[10px]">KON:${kon}</span>` : ""
-                    ].filter(Boolean).join("");
-                    return `<div onclick="openDeptSummaryModal('${dept.name}')" onmousemove="handleDeptCardTilt(event, this)" onmouseleave="resetDeptCardTilt(this)"
-                        class="dept-3d-card ${hasData ? 'is-alert bg-gradient-to-br from-white via-rose-50/40 to-amber-50/30' : 'bg-gradient-to-br from-white via-slate-50/50 to-indigo-50/30'} rounded-2xl p-4 border border-slate-200/90 cursor-pointer">
-                        <div class="h-1.5 -mx-4 -mt-4 mb-3.5 bg-gradient-to-r ${dept.color}"></div>
-                        <div class="dept-3d-depth flex items-start justify-between gap-3">
+            const today = getTodayStr();
+            const cardsEl = document.getElementById('historyPunishmentCardsGrid');
+            if (cardsEl) {
+                cardsEl.innerHTML = DEPARTMENTS.map(d => {
+                    const dp = punishments.filter(p => (p.dept || getEmployeeDept(p.employeeName)) === d.name);
+                    const active = dp.filter(p => p.endDate >= today).length;
+                    const sp3 = dp.filter(p => p.type === 'SP 3').length;
+                    const sp2 = dp.filter(p => p.type === 'SP 2').length;
+                    const sp1 = dp.filter(p => p.type === 'SP 1').length;
+                    const kons = dp.filter(p => p.type === 'Konseling').length;
+                    const barCls = sp3 > 0 ? "from-rose-500 to-red-600" : sp2 > 0 ? "from-orange-500 to-amber-500" : dp.length > 0 ? "from-indigo-500 to-blue-600" : "from-emerald-500 to-teal-500";
+                    return `<div onclick="openDeptHRDModal('${d.name}')" onmousemove="handleDeptCardTilt(event, this)" onmouseleave="resetDeptCardTilt(this)"
+                        class="dept-3d-card ${sp3 > 0 || sp2 > 0 ? 'is-alert' : ''} cursor-pointer bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 select-none">
+                        <div class="h-1.5 -mx-4 sm:-mx-5 -mt-4 sm:-mt-5 mb-4 bg-gradient-to-r ${barCls}"></div>
+                        <div class="dept-3d-depth flex items-start justify-between gap-2">
                             <div class="flex items-center gap-3 min-w-0">
-                                <div class="dept-3d-icon w-11 h-11 rounded-xl bg-gradient-to-br ${dept.color} text-white flex items-center justify-center shrink-0">
-                                    <i data-lucide="${dept.icon}" class="w-5 h-5"></i>
+                                <div class="dept-3d-icon w-10 h-10 rounded-xl bg-gradient-to-br ${d.color} text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="${d.icon}" class="w-5 h-5"></i>
                                 </div>
                                 <div class="min-w-0">
-                                    <h4 class="font-heading font-extrabold text-slate-900 text-xs sm:text-sm tracking-tight truncate">${dept.name}</h4>
-                                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Klik untuk detail dan bukti</p>
+                                    <h4 class="font-heading font-extrabold text-slate-900 text-xs truncate">${d.name}</h4>
+                                    <p class="text-[10px] font-semibold text-slate-500">${dp.length} Total Histori • <span class="text-rose-600 font-bold">${active} Aktif</span></p>
                                 </div>
                             </div>
-                            <span class="shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold font-mono ${hasData ? 'bg-rose-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'}">${list.length} Sanksi</span>
                         </div>
-                        <div class="dept-3d-depth mt-3.5 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-1.5">${badges || '<span class="text-[10px] font-semibold text-emerald-600">Nihil</span>'}</div>
-                            ${isPIC ? '' : `<button type="button" onclick="event.stopPropagation(); exportPunishmentPDF('${dept.name}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-rose-600 text-white text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0"><i class="ph-bold ph-file-pdf"></i> PDF</button>`}
+                        <div class="dept-3d-depth grid grid-cols-4 gap-1.5 mt-3.5 text-center">
+                            <div class="p-1 rounded-lg bg-amber-50"><b class="block text-xs text-amber-700">${sp1}</b><span class="text-[8px] font-bold text-amber-600">SP 1</span></div>
+                            <div class="p-1 rounded-lg bg-orange-50"><b class="block text-xs text-orange-700">${sp2}</b><span class="text-[8px] font-bold text-orange-600">SP 2</span></div>
+                            <div class="p-1 rounded-lg bg-rose-50"><b class="block text-xs text-rose-700">${sp3}</b><span class="text-[8px] font-bold text-rose-600">SP 3</span></div>
+                            <div class="p-1 rounded-lg bg-sky-50"><b class="block text-xs text-sky-700">${kons}</b><span class="text-[8px] font-bold text-sky-600">Kons</span></div>
+                        </div>
+                        <div class="dept-3d-depth mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                            <span class="text-slate-500 font-medium">Klik untuk detail &amp; foto</span>
+                            <span class="font-bold text-brand-600">Lihat →</span>
                         </div>
                     </div>`;
                 }).join('');
                 if (window.lucide) lucide.createIcons();
             }
-
-            const q = (document.getElementById("searchPunishment").value || "").toLowerCase();
-            const f = punishments.filter(p => `${p.employeeName} ${p.dept} ${p.violation}`.toLowerCase().includes(q));
-            document.getElementById("tablePunishmentBody").innerHTML = f.map(p => `<tr class="border-t"><td class="p-3 font-bold">${p.employeeName}<span class="block text-[10px] text-brand-600">${p.dept || ''}</span></td><td class="p-3">${p.type}</td><td class="p-3">${p.violation}</td><td class="p-3">${formatDateID(p.endDate)}</td><td class="p-3"><button onclick="openDeleteModal('${p.id}','punishment','${p.employeeName}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Kosong</td></tr>`;
+            const q = (document.getElementById('searchPunishment').value || '').toLowerCase();
+            const list = punishments.filter(p => !q || `${p.employeeName} ${p.dept} ${p.type} ${p.violation}`.toLowerCase().includes(q));
+            document.getElementById('tablePunishmentBody').innerHTML = list.map(p => {
+                const links = `${p.situationMediaUrl ? `<a href="${p.situationMediaUrl}" target="_blank" class="text-rose-600 font-bold mr-2">Foto</a>` : ''}${p.mediaUrl ? `<a href="${p.mediaUrl}" target="_blank" class="text-brand-600 font-bold mr-2">Surat</a>` : ''}`;
+                return `<tr class="hover:bg-slate-50"><td class="p-3 font-bold">${p.employeeName}<span class="block text-[10px] font-normal text-slate-400">${p.dept || getEmployeeDept(p.employeeName)}</span></td><td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.type === 'SP 3' ? 'bg-rose-100 text-rose-700' : p.type === 'SP 2' ? 'bg-orange-100 text-orange-700' : p.type === 'SP 1' ? 'bg-amber-100 text-amber-700' : 'bg-sky-100 text-sky-700'}">${p.type}</span></td><td class="p-3 max-w-xs">${p.violation}</td><td class="p-3 whitespace-nowrap font-mono text-[10px]">${formatDateID(p.startDate)}</td><td class="p-3 whitespace-nowrap text-right">${links}<button onclick="confirmDelete('${p.id}','punishment','${p.employeeName}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`;
+            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
         window.renderHistoryCuti = () => {
-            const q = (document.getElementById("searchCuti").value || "").toLowerCase();
-            const f = cutis.filter(c => `${c.employeeName} ${c.type}`.toLowerCase().includes(q));
-            document.getElementById("tableCutiBody").innerHTML = f.map(c => `<tr class="border-t"><td class="p-3 font-bold">${c.employeeName}</td><td class="p-3">${c.type}</td><td class="p-3">${formatDateID(c.startDate)} - ${formatDateID(c.endDate)}</td><td class="p-3"><button onclick="openDeleteModal('${c.id}','cuti','${c.employeeName}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Kosong</td></tr>`;
+            const q = (document.getElementById('searchCuti').value || '').toLowerCase();
+            const list = cutis.filter(c => !q || `${c.employeeName} ${c.type} ${c.reason}`.toLowerCase().includes(q));
+            document.getElementById('tableCutiBody').innerHTML = list.map(c => `<tr><td class="p-3 font-bold">${c.employeeName}</td><td class="p-3">${c.type}</td><td class="p-3">${c.startDate} s/d ${c.endDate}</td><td class="p-3 text-right"><button onclick="confirmDelete('${c.id}','cuti','${c.employeeName}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
-        window.handlePunishmentSubmit = async (e) => {
-            e.preventDefault();
-            const employeeName = document.getElementById("p_employee").value, dept = getEmployeeDept(employeeName), type = document.getElementById("p_type").value, violation = document.getElementById("p_violation").value, startDate = document.getElementById("p_start").value, endDate = document.getElementById("p_end").value, issuer = document.getElementById("p_issuer").value;
-            const mediaUrl = await uploadMediaFile(document.getElementById("p_media").files[0], "sp");
-            const situationMediaUrl = await uploadMediaFile(document.getElementById("p_situation_media").files[0], "sp_sit");
-            if (db) await addDoc(collection(db, "laundry_punishments"), { employeeName, dept, type, violation, startDate, endDate, issuer, mediaUrl, situationMediaUrl, createdAt: new Date().toISOString() });
-            try { await sendEmailViaTemplate({ category: "Punishment", title: `Input ${type}: ${employeeName}`, message: `${violation}`, mediaUrl, situationMediaUrl }); } catch (_) {}
-            document.getElementById("formPunishment").reset();
-            document.getElementById("p_sit_preview")?.classList.add("hidden");
-            document.getElementById("p_media_preview")?.classList.add("hidden");
-            showToast("Punishment dan gambar tersimpan!"); switchSection("hrd-dashboard");
-        };
-        window.handleCutiSubmit = async (e) => {
-            e.preventDefault();
-            const employeeName = document.getElementById("c_employee").value, type = document.getElementById("c_type").value, startDate = document.getElementById("c_start").value, endDate = document.getElementById("c_end").value, reason = document.getElementById("c_reason").value;
-            const mediaUrl = await uploadMediaFile(document.getElementById("c_media").files[0], "cuti");
-            if (db) await addDoc(collection(db, "laundry_cutis"), { employeeName, type, startDate, endDate, reason, mediaUrl, createdAt: new Date().toISOString() });
-            try { await sendEmailViaTemplate({ category: "Cuti", title: `Cuti: ${employeeName}`, message: reason, mediaUrl }); } catch (_) {}
-            document.getElementById("formCuti").reset(); showToast("Cuti tersimpan!"); switchSection("hrd-dashboard");
+        window.renderEmployeesUI = () => {
+            document.getElementById('empDeptFilterBar').innerHTML = [{ name: "ALL", label: `Semua (${employees.length})` }, ...DEPARTMENTS.map(d => ({ name: d.name, label: `${d.name} (${employees.filter(e => e.dept === d.name).length})` }))].map(f => `<button onclick="activeEmpDeptFilter='${f.name}'; renderEmployeesUI();" class="px-3 py-1 rounded-full text-[11px] font-bold ${activeEmpDeptFilter === f.name ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600'}">${f.label}</button>`).join('');
+            const list = (activeEmpDeptFilter === "ALL" ? employees : employees.filter(e => e.dept === activeEmpDeptFilter)).sort((a, b) => a.name.localeCompare(b.name));
+            document.getElementById('employeeGrid').innerHTML = list.map(e => `<div class="p-3 rounded-xl border bg-slate-50 flex justify-between items-center text-xs"><div><b>${e.name}</b><p class="text-[10px] text-slate-500">${e.dept} • ${e.position || '-'}</p></div><button onclick="confirmDelete('${e.id}','employee','${e.name}')" class="text-rose-600 font-bold">Hapus</button></div>`).join('');
         };
         window.handleAddEmployee = async (e) => {
             e.preventDefault();
-            const name = document.getElementById("newEmployeeName").value.trim(), dept = document.getElementById("newEmployeeDept").value;
-            if (db) await addDoc(collection(db, "hrd_brcb_employees"), { name, dept, position: "STAFF", createdAt: new Date().toISOString() });
-            document.getElementById("newEmployeeName").value = ""; showToast("Karyawan ditambahkan!");
+            const name = document.getElementById('newEmployeeName').value.trim(), dept = document.getElementById('newEmployeeDept').value;
+            if (!name || !db) return;
+            await addDoc(collection(db, "laundry_employees"), { name, dept, position: "STAFF", createdAt: new Date().toISOString() });
+            document.getElementById('newEmployeeName').value = ""; showToast("Karyawan ditambahkan!");
         };
-        window.openDeleteModal = (id, type, label) => {
+        window.confirmDelete = (id, type, label) => {
             deleteTarget = { id, type, label };
-            document.getElementById("deleteEmpText").textContent = `Hapus "${label}"?`;
-            document.getElementById("confirmDeleteModal").classList.remove("hidden"); document.getElementById("confirmDeleteModal").classList.add("flex");
+            document.getElementById('deleteEmpText').textContent = `Hapus ${label}?`;
+            document.getElementById('confirmDeleteModal').classList.remove('hidden'); document.getElementById('confirmDeleteModal').classList.add('flex');
         };
         window.executeDeleteTarget = async () => {
             if (!db || !deleteTarget.id) return;
-            const col = deleteTarget.type === "punishment" ? "laundry_punishments" : deleteTarget.type === "cuti" ? "laundry_cutis" : "hrd_brcb_employees";
-            await deleteDoc(doc(db, col, deleteTarget.id)); closeModal("confirmDeleteModal"); showToast("Data dihapus.");
+            const col = deleteTarget.type === 'employee' ? 'laundry_employees' : deleteTarget.type === 'punishment' ? 'laundry_punishments' : 'laundry_cuti';
+            await deleteDoc(doc(db, col, deleteTarget.id));
+            closeModal('confirmDeleteModal'); showToast("Data dihapus.");
         };
 
-        // INIT CLOUD LISTENERS
+        // FIRESTORE REALTIME LISTENERS
         if (db) {
-            onSnapshot(collection(db, "hrd_brcb_employees"), s => { employees = s.docs.map(d => ({ id: d.id, ...d.data() })); renderEmployeesUI(); updateHRDDashboard(); }, () => {});
-            onSnapshot(collection(db, "laundry_punishments"), s => { punishments = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
-            onSnapshot(collection(db, "laundry_cutis"), s => { cutis = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
-            onSnapshot(collection(db, "laundry_notifications"), s => { notifications = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
-            getDocs(collection(db, "arco_dsp_periods")).then(s => { s.forEach(d => window.periodsData[d.id] = d.data()); refreshAllUI(); }).catch(() => {});
-        }
-
-        // Pull latest attendance from Google Apps Script (Spreadsheet)
-        fetchLatestAttendanceFromGas().then(gasGrouped => {
-            if (!gasGrouped) return;
-            Object.entries(gasGrouped).forEach(([pid, grp]) => {
-                window.periodsData[pid] = {
-                    label: window.periodsData[pid]?.label || grp.label,
-                    rows: grp.rows
-                };
+            onSnapshot(collection(db, "laundry_employees"), async (snap) => {
+                if (snap.empty) {
+                    const batch = writeBatch(db);
+                    DEFAULT_EMPLOYEES.forEach(emp => batch.set(doc(collection(db, "laundry_employees")), emp));
+                    await batch.commit(); return;
+                }
+                employees = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                populateEmployeeSelects(); renderEmployeesUI(); updateHRDDashboard();
             });
-            saveLocalCore();
-            refreshAllUI();
+            onSnapshot(collection(db, "laundry_punishments"), (snap) => {
+                const newList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+                if (initialPunishLoaded && newList.length > punishments.length) {
+                    const latest = newList[0];
+                    showRealtimeNotification(`Punishment Baru: ${latest.type}`, `${latest.employeeName} — ${latest.violation || ''}`, "arco-sp-" + latest.id);
+                }
+                punishments = newList;
+                initialPunishLoaded = true;
+                updateHRDDashboard(); renderHistoryPunishment();
+            });
+            onSnapshot(collection(db, "laundry_cuti"), (snap) => {
+                const newList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+                if (initialCutiLoaded && newList.length > cutis.length) {
+                    const latest = newList[0];
+                    showRealtimeNotification(`Pengajuan Cuti: ${latest.type}`, `${latest.employeeName} (${latest.startDate} s/d ${latest.endDate})`, "arco-cuti-" + latest.id);
+                }
+                cutis = newList;
+                initialCutiLoaded = true;
+                updateHRDDashboard(); renderHistoryCuti();
+            });
+            onSnapshot(collection(db, "laundry_notifications"), (snap) => {
+                notifications = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+                updateHRDDashboard();
+            });
+            // LISTENER BARU: Pengumuman Developer (Realtime ke semua user)
+            onSnapshot(collection(db, "arco_dsp_announcements"), (snap) => {
+                const newList = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                if (initialAnnLoaded && newList.length > announcements.length) {
+                    const latest = newList[0];
+                    showRealtimeNotification(`Pengumuman: ${latest.title}`, latest.message || "", "arco-ann-" + latest.id);
+                    showToast(`Pengumuman baru: ${latest.title}`);
+                }
+                announcements = newList;
+                initialAnnLoaded = true;
+                renderAnnouncementUI();
+            });
+            // LISTENER BARU: Monitoring Perangkat PWA & Uninstall Suspect
+            onSnapshot(collection(db, "arco_dsp_devices"), (snap) => {
+                trackedDevices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (window.currentUser?.role === 'DEV') renderDevSection();
+            });
+            // Catat heartbeat saat aplikasi terbuka & berkala setiap 5 menit
+            reportDeviceHeartbeat();
+            setInterval(() => reportDeviceHeartbeat(), 5 * 60 * 1000);
+            getDocs(collection(db, "arco_dsp_periods")).then(snap => {
+                snap.forEach(d => { window.periodsData[d.id] = d.data(); });
+                refreshAllUI();
+            }).catch(() => {});
+        }
+        // Sinkronisasi awal dari Google Apps Script (Core 03)
+        fetchLatestAttendanceFromGas().then(grouped => {
+            if (grouped && Object.keys(grouped).length) {
+                Object.entries(grouped).forEach(([pid, pObj]) => {
+                    window.periodsData[pid] = pObj;
+                });
+                saveLocalCore();
+                refreshAllUI();
+            }
         }).catch(() => {});
 
-        renderEmployeesUI();
+        // Pastikan setiap reload dimulai dari layar login bersih (tidak pernah tampil sidebar di samping login)
+        document.body.classList.add('is-logged-out');
         refreshAllUI();
-        if (window.lucide) lucide.createIcons();
 
-        // ==================== PWA REGISTRATION dan INSTALL ====================
-        let deferredInstallPrompt = null;
-        function toggleInstallButtons(show) {
-            document.getElementById('btnInstallPWA')?.classList.toggle('hidden', !show);
-            document.getElementById('btnInstallPWAMobile')?.classList.toggle('hidden', !show);
-        }
-        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; toggleInstallButtons(true); });
-        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; toggleInstallButtons(false); showToast('ARCO DSP berhasil diinstall ke perangkat!'); });
+        // Tutup Splash Screen Elegan setelah seluruh modul siap
+        window.addEventListener('DOMContentLoaded', () => {
+            const splash = document.getElementById('appSplashScreen');
+            if (splash) {
+                setTimeout(() => {
+                    splash.classList.add('splash-hide');
+                    setTimeout(() => splash.remove(), 700);
+                }, 1450);
+            }
+        });
+        // Fallback aman jika DOMContentLoaded sudah lewat
+        setTimeout(() => {
+            const splash = document.getElementById('appSplashScreen');
+            if (splash && !splash.classList.contains('splash-hide')) {
+                splash.classList.add('splash-hide');
+                setTimeout(() => splash.remove(), 700);
+            }
+        }, 2400);
+
+        // ==================== PWA INSTALL & SERVICE WORKER ====================
+        let deferredPrompt = null;
+        const installBtns = () => [document.getElementById('btnInstallPWA'), document.getElementById('btnInstallPWAMobile')].filter(Boolean);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtns().forEach(btn => btn.classList.remove('hidden'));
+        });
+
         window.installPWA = async () => {
-            if (!deferredInstallPrompt) { showToast('Gunakan menu browser "Add to Home Screen" untuk install.', 'warn'); return; }
-            deferredInstallPrompt.prompt();
-            const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') toggleInstallButtons(false);
-            deferredInstallPrompt = null;
+            if (!deferredPrompt) {
+                showToast('Buka menu browser lalu pilih "Tambahkan ke Layar Utama" / "Install App".');
+                return;
+            }
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                localStorage.setItem("arco_dsp_pwa_installed", "1");
+                reportDeviceHeartbeat({ isInstalled: true });
+                showToast('ARCO DSP berhasil diinstal di perangkat Anda!');
+            }
+            deferredPrompt = null;
+            installBtns().forEach(btn => btn.classList.add('hidden'));
         };
+
+        window.addEventListener('appinstalled', () => {
+            deferredPrompt = null;
+            localStorage.setItem("arco_dsp_pwa_installed", "1");
+            reportDeviceHeartbeat({ isInstalled: true });
+            installBtns().forEach(btn => btn.classList.add('hidden'));
+            showToast('ARCO DSP terpasang sebagai aplikasi PWA.');
+        });
+
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js', { scope: './' })
-                    .then((reg) => console.log('[H7W PWA] Service Worker terdaftar:', reg.scope))
-                    .catch((err) => console.warn('[H7W PWA] Gagal daftar Service Worker:', err));
-            });
+            navigator.serviceWorker.register('./service-worker.js').then((reg) => {
+                swRegistrationRef = reg;
+                if (reg.waiting) {
+                    document.getElementById('pwaUpdateBanner')?.classList.remove('hidden');
+                }
+                reg.addEventListener('updatefound', () => {
+                    const newWorker = reg.installing;
+                    if (!newWorker) return;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            document.getElementById('pwaUpdateBanner')?.classList.remove('hidden');
+                            showRealtimeNotification("Pembaharuan ARCO DSP", "Versi terbaru aplikasi siap diinstal.", "arco-update");
+                        }
+                    });
+                });
+                let refreshing = false;
+                navigator.serviceWorker.addEventListener('controllerchange', () => {
+                    if (refreshing) return;
+                    refreshing = true;
+                    location.reload();
+                });
+            }).catch(() => {});
         }
     </script>
 </body>
