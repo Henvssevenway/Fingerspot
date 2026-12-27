@@ -291,125 +291,6 @@
         .finger-ring { animation: fingerRing 2.6s ease-out infinite; }
         .finger-ring-delay { animation-delay: 1.3s; }
 
-        /* ==================== ELEGANT APP LOADING SPLASH SCREEN ==================== */
-        #appSplashScreen {
-            position: fixed;
-            inset: 0;
-            z-index: 10050;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.16) 0%, transparent 40%),
-                #020617;
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        #appSplashScreen.splash-hide {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transform: scale(1.04);
-        }
-        .splash-logo-stage {
-            position: relative;
-            width: 148px;
-            height: 148px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .splash-glow-aura {
-            position: absolute;
-            inset: -12px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(37, 99, 235, 0.18) 55%, transparent 75%);
-            filter: blur(18px);
-            animation: splashAuraPulse 2.8s ease-in-out infinite;
-        }
-        @keyframes splashAuraPulse {
-            0%, 100% { transform: scale(0.92); opacity: 0.7; }
-            50% { transform: scale(1.12); opacity: 1; }
-        }
-        .splash-orbit-outer {
-            position: absolute;
-            inset: -8px;
-            border-radius: 9999px;
-            border: 1.5px solid transparent;
-            border-top-color: rgba(56, 189, 248, 0.9);
-            border-right-color: rgba(56, 189, 248, 0.25);
-            animation: orbitSpin 2.4s linear infinite;
-        }
-        .splash-orbit-inner {
-            position: absolute;
-            inset: 2px;
-            border-radius: 9999px;
-            border: 1px dashed rgba(96, 165, 250, 0.45);
-            animation: orbitSpin 9s linear infinite reverse;
-        }
-        .splash-logo-mask {
-            position: relative;
-            width: 112px;
-            height: 112px;
-            border-radius: 9999px;
-            padding: 3px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.95), rgba(37, 99, 235, 0.4), rgba(16, 185, 129, 0.85));
-            box-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.9), 0 0 36px -4px rgba(56, 189, 248, 0.55);
-            overflow: hidden;
-            animation: splashLogoFloat 3.6s ease-in-out infinite;
-        }
-        .splash-logo-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 9999px;
-            overflow: hidden;
-            background: #06111f;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .splash-logo-inner::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            box-shadow: inset 0 0 18px 8px rgba(6, 17, 31, 0.65);
-            pointer-events: none;
-        }
-        .splash-logo-inner img {
-            width: 108%;
-            height: 108%;
-            object-fit: cover;
-            transform: scale(1.06);
-        }
-        @keyframes splashLogoFloat {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-6px) scale(1.02); }
-        }
-        .splash-progress-track {
-            width: 180px;
-            height: 3px;
-            border-radius: 9999px;
-            background: rgba(148, 163, 184, 0.16);
-            overflow: hidden;
-            position: relative;
-        }
-        .splash-progress-bar {
-            position: absolute;
-            inset-y: 0;
-            left: 0;
-            width: 45%;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
-            animation: splashShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-        @keyframes splashShimmer {
-            0% { transform: translateX(-110%); }
-            100% { transform: translateX(260%); }
-        }
-
         @keyframes orbitSpin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -804,46 +685,6 @@
     </style>
 </head>
 <body class="is-logged-out antialiased selection:bg-brand-100 selection:text-brand-900">
-
-    <!-- ELEGANT APP LOADING SPLASH SCREEN -->
-    <div id="appSplashScreen" role="status" aria-live="polite">
-        <div class="login-grid-overlay fixed inset-0 opacity-45"></div>
-        <div class="relative z-10 flex flex-col items-center text-center px-6">
-            <div class="splash-logo-stage">
-                <div class="splash-glow-aura"></div>
-                <div class="splash-orbit-outer"></div>
-                <div class="splash-orbit-inner"></div>
-                <div class="splash-logo-mask">
-                    <div class="splash-logo-inner">
-                        <img src="./arco-dsp-icon-192.png" alt="ARCO DSP" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                        <svg class="hidden w-14 h-14 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.5"/>
-                            <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.5"/>
-                            <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.78"/>
-                            <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38"/>
-                            <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
-                            <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
-                            <path d="M50 45c0 11-2 22-4 32"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-7 space-y-1.5">
-                <h1 class="font-display font-extrabold text-3xl text-white tracking-tight">
-                    ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span>
-                </h1>
-                <p class="text-[10px] font-mono tracking-[0.26em] uppercase text-sky-300/75">Four-Core Executive System</p>
-            </div>
-
-            <div class="mt-6 flex flex-col items-center gap-2.5">
-                <div class="splash-progress-track">
-                    <div class="splash-progress-bar"></div>
-                </div>
-                <span class="text-[10px] font-mono text-slate-400 tracking-wider">Memuat modul &amp; sinkronisasi...</span>
-            </div>
-        </div>
-    </div>
 
     <!-- LOGIN OVERLAY (GERBANG UTAMA KEYPASS) -->
     <div id="loginOverlay" class="login-bg fixed inset-0 z-[9999] flex items-center justify-center p-4">
@@ -2992,15 +2833,6 @@
         renderEmployeesUI();
         refreshAllUI();
         if (window.lucide) lucide.createIcons();
-
-        // Hide elegant splash screen smoothly after initial boot
-        setTimeout(() => {
-            const splash = document.getElementById('appSplashScreen');
-            if (splash) {
-                splash.classList.add('splash-hide');
-                setTimeout(() => splash.remove(), 750);
-            }
-        }, 1250);
 
         // ==================== PWA REGISTRATION dan INSTALL ====================
         let deferredInstallPrompt = null;
