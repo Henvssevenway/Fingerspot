@@ -158,24 +158,30 @@
         }
         #permissionModal.hidden { display: none !important; }
 
+        /* SIDEBAR AUTO-HIDE PREMIUM */
         .sidebar {
             width: 272px;
-            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+            transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.3s ease;
             will-change: width, transform;
-            box-shadow: 12px 0 38px -18px rgba(15, 23, 42, 0.18);
+            box-shadow: 12px 0 38px -18px rgba(15, 23, 42, 0.16);
         }
         @media (min-width: 1024px) {
-            .sidebar { width: 78px; }
+            .sidebar {
+                width: 78px;
+                background: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+            }
             .sidebar:hover, .sidebar.pinned {
                 width: 272px;
-                box-shadow: 20px 0 50px -14px rgba(15, 23, 42, 0.22), 0 0 24px -10px rgba(79, 70, 229, 0.2);
+                box-shadow: 24px 0 60px -12px rgba(15, 23, 42, 0.24), 0 0 28px -8px rgba(79, 70, 229, 0.22);
             }
             .sidebar .nav-text,
             .sidebar .brand-text,
             .sidebar .footer-text,
             .sidebar .nav-group-label {
-                opacity: 0; transform: translateX(-6px);
-                transition: opacity 0.18s ease, transform 0.2s ease;
+                opacity: 0; transform: translateX(-8px);
+                transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
                 white-space: nowrap; pointer-events: none;
             }
             .sidebar:hover .nav-text, .sidebar.pinned .nav-text,
@@ -184,7 +190,7 @@
             .sidebar:hover .nav-group-label, .sidebar.pinned .nav-group-label {
                 opacity: 1; transform: translateX(0); pointer-events: auto;
             }
-            .main-content { margin-left: 78px; transition: margin-left 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+            .main-content { margin-left: 78px; transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
             .sidebar.pinned ~ .main-content { margin-left: 272px; }
         }
 
@@ -320,27 +326,96 @@
 
         .mobile-bottom-nav, .mobile-nav-backdrop, .mobile-quick-menu { display: none; }
         @media (max-width: 1023px) {
-            body { min-height: 100dvh; padding-bottom: calc(74px + env(safe-area-inset-bottom)); overscroll-behavior-y: contain; }
-            body:not(.is-logged-out) #sidebar { display: flex !important; width: 256px !important; z-index: 100 !important; }
+            body { min-height: 100dvh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); overscroll-behavior-y: contain; }
+            body:not(.is-logged-out) #sidebar { display: flex !important; width: 268px !important; z-index: 100 !important; }
             .main-content { margin-left: 0 !important; }
-            header.glass-header { height: 54px !important; padding: 6px 10px !important; }
-            main.flex-1 { padding: 8px 8px calc(80px + env(safe-area-inset-bottom)) !important; }
+
+            /* PERBAIKAN HEADER MOBILE AGAR TIDAK TERPOTONG */
+            header.glass-header {
+                height: auto !important;
+                min-height: 58px !important;
+                padding: 8px 10px !important;
+                gap: 8px !important;
+                flex-wrap: nowrap !important;
+            }
+            header.glass-header #roleBadge {
+                max-width: 140px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                font-size: 9px !important;
+                padding: 2px 7px !important;
+            }
+            header.glass-header #pageTitle {
+                font-size: 13px !important;
+                line-height: 1.2 !important;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            header.glass-header #activePeriodSelect {
+                max-width: 112px !important;
+                padding: 7px 22px 7px 26px !important;
+                font-size: 10px !important;
+            }
+
+            main.flex-1 { padding: 10px 10px calc(104px + env(safe-area-inset-bottom)) !important; }
             main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]),
             .section-panel.space-y-6 > :not([hidden]) ~ :not([hidden]),
             .section-panel.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem !important; }
-            #section-about .about-hero-exec { padding: 1.5rem 1rem 1.75rem !important; border-radius: 0 0 1.5rem 1.5rem !important; margin: -8px -8px 0 !important; }
+            #section-about .about-hero-exec { padding: 1.5rem 1rem 1.75rem !important; border-radius: 0 0 1.5rem 1.5rem !important; margin: -10px -10px 0 !important; }
             #section-about .about-hero-exec .space-y-7 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem !important; }
+
+            /* FLOATING BOTTOM NAVIGATION (MENGAMBANG ELEGAN) */
             .mobile-bottom-nav {
-                display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr));
-                position: fixed; z-index: 85; left: 8px; right: 8px; bottom: calc(6px + env(safe-area-inset-bottom));
-                min-height: 54px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 18px;
-                background: rgba(255, 255, 255, .96); box-shadow: 0 14px 32px -14px rgba(15, 23, 42, .22); backdrop-filter: blur(18px);
+                display: grid !important;
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                position: fixed;
+                z-index: 85;
+                left: 14px;
+                right: 14px;
+                max-width: 440px;
+                margin: 0 auto;
+                bottom: calc(14px + env(safe-area-inset-bottom));
+                min-height: 60px;
+                padding: 6px;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 26px;
+                background: rgba(15, 23, 42, 0.88);
+                box-shadow: 0 18px 42px -10px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.14) inset;
+                backdrop-filter: blur(22px);
+                -webkit-backdrop-filter: blur(22px);
             }
-            .mobile-tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 12px; color: #64748b; background: transparent; font: 700 9px/1.1 Inter, sans-serif; }
-            .mobile-tab-btn i { font-size: 19px; line-height: 1; }
-            .mobile-tab-btn.active { color: #3730a3; background: #eef2ff; }
+            .mobile-tab-btn {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                border: 0;
+                border-radius: 20px;
+                color: #94a3b8;
+                background: transparent;
+                font: 700 9px/1.1 Inter, sans-serif;
+                transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .mobile-tab-btn i { font-size: 20px; line-height: 1; }
+            .mobile-tab-btn.active {
+                color: #ffffff;
+                background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+                box-shadow: 0 8px 18px -6px rgba(14, 165, 233, 0.6);
+                transform: translateY(-2px);
+            }
             .mobile-nav-backdrop { display: block; position: fixed; inset: 0; z-index: 89; background: rgba(15, 23, 42, .45); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
-            .mobile-quick-menu { display: block; position: fixed; z-index: 95; left: 8px; right: 8px; bottom: calc(66px + env(safe-area-inset-bottom)); max-height: min(74dvh, 580px); overflow-y: auto; padding: 12px; border: 1px solid #e2e8f0; border-radius: 20px; background: #ffffff; box-shadow: 0 24px 60px -20px rgba(15, 23, 42, .35); transform: translateY(14px); opacity: 0; pointer-events: none; transition: all .22s ease; }
+            .mobile-quick-menu {
+                display: block; position: fixed; z-index: 95;
+                left: 14px; right: 14px; max-width: 440px; margin: 0 auto;
+                bottom: calc(84px + env(safe-area-inset-bottom));
+                max-height: min(74dvh, 580px); overflow-y: auto; padding: 14px;
+                border: 1px solid #e2e8f0; border-radius: 24px; background: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 24px 60px -20px rgba(15, 23, 42, .38);
+                transform: translateY(14px); opacity: 0; pointer-events: none; transition: all .22s ease;
+            }
             body.mobile-menu-open .mobile-nav-backdrop { opacity: 1; pointer-events: auto; }
             body.mobile-menu-open .mobile-quick-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
             .mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
@@ -358,11 +433,11 @@
     <div id="topAlertBanner" class="rounded-2xl bg-slate-950/95 border border-sky-400/50 text-white shadow-[0_20px_50px_-10px_rgba(2,6,23,0.9)] p-4 backdrop-blur-xl">
         <div class="flex items-start gap-3">
             <div id="topAlertIconBox" class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shrink-0">
-                <i id="topAlertIcon" class="ph-fill ph-megaphone text-xl text-white"></i>
+                <i id="topAlertIcon" class="ph-fill ph-bell-ringing text-xl text-white"></i>
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
-                    <p id="topAlertTitle" class="font-display font-extrabold text-sm text-sky-300 truncate">Pengumuman ARCO DSP</p>
+                    <p id="topAlertTitle" class="font-display font-extrabold text-sm text-sky-300 truncate">Notifikasi ARCO DSP</p>
                     <button onclick="dismissTopAlert()" class="text-slate-400 hover:text-white p-0.5"><i class="ph-bold ph-x text-base"></i></button>
                 </div>
                 <p id="topAlertBody" class="text-xs text-slate-200 mt-0.5 leading-relaxed">-</p>
@@ -414,12 +489,12 @@
                         <i class="ph-duotone ph-shield-checkered text-4xl text-sky-300"></i>
                     </div>
                     <h2 class="font-display font-extrabold text-xl tracking-tight">Izin Akses Sistem</h2>
-                    <p class="text-xs text-slate-300 leading-relaxed">Aktifkan izin agar notifikasi pengumuman, alarm briefing <strong>07:00 WITA</strong>, dan lokasi aktif optimal.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Aktifkan izin agar notifikasi sistem, alarm briefing <strong>07:00 WITA</strong>, dan lokasi aktif optimal.</p>
                 </div>
                 <div class="space-y-3">
                     <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-sky-400/20">
                         <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="ph-duotone ph-bell-ringing text-xl"></i></div>
-                        <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Notifikasi Layar Atas</p><p class="text-[11px] text-slate-400">Terima pengumuman &amp; pengingat briefing.</p></div>
+                        <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Notifikasi Layar Atas</p><p class="text-[11px] text-slate-400">Terima pengingat briefing pagi.</p></div>
                         <span id="permBadgeNotif" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-800 text-slate-300">MENUNGGU</span>
                     </div>
                     <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-emerald-400/20">
@@ -494,7 +569,7 @@
 
     <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/35 z-40 hidden lg:hidden"></div>
 
-    <!-- SIDEBAR -->
+    <!-- SIDEBAR AUTO-HIDE -->
     <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full bg-white border-r border-slate-200/80 z-50 flex flex-col -translate-x-full lg:translate-x-0 overflow-hidden">
         <div class="flex flex-col flex-initial min-h-0">
             <div class="h-18 sm:h-20 flex items-center px-[19px] border-b border-slate-100 whitespace-nowrap overflow-hidden shrink-0">
@@ -531,12 +606,11 @@
                 <button onclick="switchSection('hrd-employees')" id="nav-hrd-employees" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-users text-2xl flex-shrink-0 text-indigo-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Daftar Karyawan (7 Dept)</span></button>
 
                 <p class="nav-group-label px-3.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Manajemen</p>
-                <button onclick="switchSection('announcement')" id="nav-announcement" class="nav-item hidden w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-megaphone text-2xl flex-shrink-0 text-amber-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Buat Pengumuman</span></button>
                 <button onclick="switchSection('upload')" id="nav-upload" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-upload-simple text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Upload Data ARCO</span></button>
                 <button onclick="switchSection('raw')" id="nav-raw" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-database text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Data Mentah</span></button>
                 <button onclick="switchSection('settings')" id="nav-settings" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-gear-six text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Pengaturan Jam</span></button>
                 <button onclick="switchSection('dev')" id="nav-dev" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-shield-check text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Panel Developer</span></button>
-                    <button onclick="switchSection('about')" id="nav-about" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-info text-2xl flex-shrink-0 text-sky-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Tentang Aplikasi</span></button>
+                <button onclick="switchSection('about')" id="nav-about" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-info text-2xl flex-shrink-0 text-sky-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Tentang Aplikasi</span></button>
             </nav>
         </div>
         <div class="p-3 border-t border-slate-100 space-y-1.5 shrink-0 mt-1">
@@ -552,30 +626,30 @@
 
     <!-- MAIN CONTENT -->
     <div class="main-content min-h-screen flex flex-col">
-        <header class="glass-header sticky top-0 z-30 h-20 border-b border-cyan-500/20 px-4 sm:px-8 flex items-center justify-between gap-4 relative overflow-hidden">
+        <header class="glass-header sticky top-0 z-30 h-20 border-b border-cyan-500/20 px-4 sm:px-8 flex items-center justify-between gap-2 sm:gap-4 relative overflow-hidden">
             <div class="absolute inset-0 hacker-grid-subtle opacity-55 pointer-events-none"></div>
-            <div class="relative flex items-center gap-3 min-w-0">
-                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-cyan-300"><i class="ph-bold ph-list text-xl"></i></button>
-                <div class="truncate">
-                    <div class="flex items-center gap-2">
-                        <span id="roleBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-400/40">ROLE</span>
+            <div class="relative flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-cyan-300 shrink-0"><i class="ph-bold ph-list text-xl"></i></button>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span id="roleBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 truncate">ROLE</span>
                     </div>
-                    <h2 id="pageTitle" class="font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-emerald-300 text-base sm:text-xl tracking-tight mt-0.5 truncate">Dashboard Kehadiran</h2>
+                    <h2 id="pageTitle" class="font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-emerald-300 text-sm sm:text-xl tracking-tight mt-0.5 truncate">Dashboard Kehadiran</h2>
                 </div>
             </div>
-            <div class="relative flex items-center gap-2 sm:gap-3 flex-shrink-0">
+            <div class="relative flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
                 <div class="hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-950/90 text-white border border-cyan-400/30">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 core-led"></span>
                     <div class="leading-tight text-right font-mono"><p id="headerLiveClock" class="text-xs font-bold tracking-widest text-cyan-300 num-tabular">--:--:--</p><p id="headerLiveDate" class="text-[9px] text-emerald-400/80 uppercase">WITA</p></div>
                 </div>
-                <button onclick="switchSection('hrd-inbox')" class="relative p-2 rounded-xl bg-slate-950/90 border border-cyan-400/30 hover:bg-slate-900 text-cyan-200" title="Kotak Masuk HRD">
-                    <i class="ph-duotone ph-tray text-xl"></i>
+                <button onclick="switchSection('hrd-inbox')" class="relative p-2 rounded-xl bg-slate-950/90 border border-cyan-400/30 hover:bg-slate-900 text-cyan-200 shrink-0" title="Kotak Masuk HRD">
+                    <i class="ph-duotone ph-tray text-lg sm:text-xl"></i>
                     <span id="inboxBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 text-[9px] font-bold bg-rose-500 text-white rounded-full flex items-center justify-center">0</span>
                 </button>
-                <div class="relative group">
-                    <i class="ph-duotone ph-calendar-check absolute left-3 top-1/2 -translate-y-1/2 text-cyan-300 text-base pointer-events-none"></i>
-                    <select id="activePeriodSelect" onchange="handlePeriodChange(this.value)" class="appearance-none bg-slate-950/90 border border-cyan-400/30 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm font-mono font-semibold text-cyan-100 focus:outline-none cursor-pointer max-w-[150px] sm:max-w-none truncate"></select>
-                    <i class="ph-bold ph-caret-down absolute right-2.5 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none text-xs"></i>
+                <div class="relative group shrink-0">
+                    <i class="ph-duotone ph-calendar-check absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-cyan-300 text-sm sm:text-base pointer-events-none"></i>
+                    <select id="activePeriodSelect" onchange="handlePeriodChange(this.value)" class="appearance-none bg-slate-950/90 border border-cyan-400/30 rounded-xl pl-7 sm:pl-9 pr-6 sm:pr-8 py-2 text-[10px] sm:text-sm font-mono font-semibold text-cyan-100 focus:outline-none cursor-pointer max-w-[115px] sm:max-w-none truncate"></select>
+                    <i class="ph-bold ph-caret-down absolute right-2 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none text-[10px] sm:text-xs"></i>
                 </div>
             </div>
         </header>
@@ -613,25 +687,6 @@
                         <div class="relative h-[210px] w-full my-auto"><canvas id="onTimeDonutChart"></canvas></div>
                         <div class="pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500"><span>Batas: <strong id="infoJamMasuk">07:00</strong></span><span>Toleransi: <strong id="infoToleransi">10 mnt</strong></span></div>
                     </div>
-                </div>
-            </section>
-
-            <!-- PENGUMUMAN -->
-            <section id="section-announcement" class="section-panel hidden space-y-6">
-                <div class="luxury-card rounded-2xl p-5 sm:p-7 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="font-display font-bold text-slate-900 text-lg">Broadcast Pengumuman ke HP Pengguna</h3>
-                        <button type="button" onclick="triggerBriefingAlarm(true)" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-2"><i class="ph-bold ph-bell-ringing"></i><span>Tes Alarm 07:00 WITA</span></button>
-                    </div>
-                    <form onsubmit="handleAnnouncementSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Judul *</label><input id="annTitle" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                            <div><label class="block text-xs font-bold text-slate-700 mb-1">Prioritas</label><select id="annPriority" class="w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white"><option value="INFO">Info Biasa</option><option value="PENTING">Penting</option><option value="URGENT">Urgent</option></select></div>
-                        </div>
-                        <div><label class="block text-xs font-bold text-slate-700 mb-1">Isi Pesan *</label><textarea id="annBody" required rows="3" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea></div>
-                        <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-display font-bold text-sm shadow-lg">Kirim Notifikasi</button>
-                    </form>
-                    <div id="announcementHistoryList" class="space-y-2.5 pt-4 border-t border-slate-100"></div>
                 </div>
             </section>
 
@@ -838,7 +893,7 @@
                         <button id="btnExportPunishmentAll" onclick="exportPunishmentPDF('ALL')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Export PDF</button>
                     </div>
                     <input type="text" id="searchPunishment" oninput="renderHistoryPunishment()" placeholder="Cari nama, dept, pelanggaran..." class="px-3.5 py-2 rounded-xl border text-xs w-full sm:w-64 mb-3">
-                    <div class="overflow-x-auto"><table class="w-full text-left text-xs"><tbody id="tablePunishmentBody" class="divide-y divide-slate-100"></tbody></table></div>
+                    <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider"><tr><th class="p-3">Karyawan</th><th class="p-3">Jenis</th><th class="p-3">Pelanggaran</th><th class="p-3">Berlaku s/d</th><th class="p-3">Lampiran Drive</th><th class="p-3 text-right">Aksi</th></tr></thead><tbody id="tablePunishmentBody" class="divide-y divide-slate-100"></tbody></table></div>
                 </div>
             </section>
 
@@ -847,7 +902,7 @@
                 <div class="luxury-card rounded-2xl p-5">
                     <h3 class="font-heading font-bold text-slate-900 text-lg mb-3">History Data Cuti</h3>
                     <input type="text" id="searchCuti" oninput="renderHistoryCuti()" placeholder="Cari nama..." class="px-3.5 py-2 rounded-xl border text-xs w-full sm:w-64 mb-3">
-                    <div class="overflow-x-auto"><table class="w-full text-left text-xs"><tbody id="tableCutiBody" class="divide-y divide-slate-100"></tbody></table></div>
+                    <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-slate-50 text-slate-500 text-[10px] uppercase tracking-wider"><tr><th class="p-3">Karyawan</th><th class="p-3">Jenis Cuti</th><th class="p-3">Periode</th><th class="p-3">Lampiran Drive</th><th class="p-3 text-right">Aksi</th></tr></thead><tbody id="tableCutiBody" class="divide-y divide-slate-100"></tbody></table></div>
                 </div>
             </section>
 
@@ -907,8 +962,8 @@
                                     <p class="text-xs text-slate-300 leading-relaxed">Unggah langsung bukti surat SP dan foto situasi lapangan ke Google Drive, dilengkapi riwayat lengkap yang dapat dicari serta diekspor ke PDF, Excel, dan CSV.</p>
                                 </div>
                                 <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-indigo-300"><i class="ph-duotone ph-megaphone text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Broadcast &amp; Alarm</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Kirim pengumuman prioritas langsung ke layar perangkat pengguna secara real-time, lengkap dengan alarm dering &amp; getar briefing harian setiap pukul 07:00 WITA.</p>
+                                    <div class="flex items-center gap-2 text-indigo-300"><i class="ph-duotone ph-bell-ringing text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Alarm Briefing</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Pengingat alarm dering &amp; getar otomatis briefing pagi setiap pukul 07:00 WITA untuk menjaga kedisiplinan dan keselamatan kerja.</p>
                                 </div>
                                 <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
                                     <div class="flex items-center gap-2 text-cyan-300"><i class="ph-duotone ph-map-pin-line text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Live Monitoring &amp; Maps</p></div>
@@ -944,14 +999,15 @@
         </main>
     </div>
 
-    <!-- Mobile Bottom Navigation -->
+    <!-- Mobile Bottom Navigation (FLOATING PILL) -->
     <div id="mobileNavBackdrop" class="mobile-nav-backdrop" onclick="toggleMobileQuickMenu(false)"></div>
     <div id="mobileQuickMenu" class="mobile-quick-menu">
         <div class="mobile-menu-heading"><h4 class="font-display font-bold text-base text-slate-900">Semua Kontrol Terpadu</h4><button onclick="toggleMobileQuickMenu(false)" class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center"><i class="ph-bold ph-x"></i></button></div>
         <div class="mobile-menu-grid">
-            <button id="mobileAnnMenuBtn" class="mobile-menu-link hidden col-span-2" onclick="switchSection('announcement'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-megaphone"></i><span>Buat Pengumuman</span></button>
             <button class="mobile-menu-link" onclick="switchSection('punctuality'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-clock-countdown"></i><span>Telat &amp; Tepat</span></button>
             <button class="mobile-menu-link" onclick="switchSection('departments'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-buildings"></i><span>Indikator Dept</span></button>
+            <button class="mobile-menu-link" onclick="switchSection('hrd-history-punishment'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-clock-counter-clockwise"></i><span>History SP</span></button>
+            <button class="mobile-menu-link" onclick="switchSection('hrd-history-cuti'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-calendar-check"></i><span>History Cuti</span></button>
             <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi</span></button>
             <button id="mobileDevMenuBtn" class="mobile-menu-link hidden col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer</span></button>
             <button class="mobile-menu-link danger col-span-2" onclick="logout(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-sign-out"></i><span>Keluar / Ganti Akun</span></button>
@@ -979,7 +1035,7 @@
             <div class="flex gap-2"><button onclick="closeModal('confirmDeleteModal')" class="flex-1 py-2.5 rounded-xl border text-xs font-semibold">Batal</button><button onclick="executeDeleteTarget()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold">Ya, Hapus</button></div>
         </div>
     </div>
-    <div id="toastBox" class="fixed bottom-5 right-5 z-[110] flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none">
+    <div id="toastBox" class="fixed bottom-24 lg:bottom-5 right-5 z-[110] flex items-center gap-3 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none">
         <i id="toastIcon" class="ph-fill ph-check-circle text-emerald-400 text-xl"></i><span id="toastMessage" class="text-xs sm:text-sm font-semibold">Berhasil!</span>
     </div>
 
@@ -1011,7 +1067,7 @@
         }
         function vibratePhone(pattern = [400, 150, 400, 150, 600]) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {} }
         let topAlertTimer = null;
-        window.showTopAlert = function(title, body, meta = "ARCO DSP", priority = "INFO") {
+        window.showTopAlert = function(title, body, meta = "ARCO DSP") {
             const banner = document.getElementById('topAlertBanner');
             document.getElementById('topAlertTitle').textContent = title;
             document.getElementById('topAlertBody').textContent = body;
@@ -1026,7 +1082,7 @@
         }
         window.triggerBriefingAlarm = function(isTest = false) {
             playAlarmSound(); vibratePhone();
-            showTopAlert("Ayo Briefing!", "Semangat pagi, saatnya briefing. Utamakan keselamatan & kerja kompak.", isTest ? "UJI ALARM • 07:00 WITA" : "PENGINGAT HARIAN • 07:00 WITA", "BRIEFING");
+            showTopAlert("Ayo Briefing!", "Semangat pagi, saatnya briefing. Utamakan keselamatan & kerja kompak.", isTest ? "UJI ALARM • 07:00 WITA" : "PENGINGAT HARIAN • 07:00 WITA");
             sendSystemNotification("Ayo Briefing!", "Saatnya briefing pagi.");
         };
         function updateHeaderClock() {
@@ -1059,7 +1115,7 @@
         function isStandaloneInstalled() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem("arco_dsp_installed") === "1"; }
         function getDeviceLabel() { const ua = navigator.userAgent; if (/Android/i.test(ua)) return "Android HP"; if (/iPhone|iPad/i.test(ua)) return "iPhone / iOS"; if (/Windows/i.test(ua)) return "Windows PC"; return "Web Browser"; }
 
-        // ==================== FIREBASE & EXTERNAL CONFIG (TERINTEGRASI WEB 2) ====================
+        // ==================== FIREBASE & EXTERNAL CONFIG ====================
         const firebaseConfig = {
             apiKey: "AIzaSyAZF_Jn2A1CQo7Ydt4EyUYwYh2z2oeuZvs",
             authDomain: "arco-dsp.firebaseapp.com",
@@ -1080,8 +1136,7 @@
             db = initializeFirestore(app, { experimentalForceLongPolling: true, useFetchStreams: false });
         } catch (_) {}
 
-        let presenceList = [], announcementsList = [];
-        let lastSeenAnnouncementId = localStorage.getItem("arco_dsp_last_ann_id") || "";
+        let presenceList = [];
 
         async function syncUserPresence() {
             if (!db) return;
@@ -1098,18 +1153,6 @@
                 const hasGeo = typeof u.lat === 'number' && typeof u.lng === 'number';
                 return `<tr><td class="p-3 font-bold">${u.label || 'Anonim'}<span class="block text-[10px] font-mono text-brand-600">${u.role || 'GUEST'}</span></td><td class="p-3">${isOnline ? '<span class="text-emerald-600 font-bold">Online</span>' : '<span class="text-slate-400">Offline</span>'}</td><td class="p-3">${u.installed ? 'Terinstall' : 'Browser'}</td><td class="p-3">${u.device || '-'}</td><td class="p-3 text-right">${hasGeo ? `<a href="https://www.google.com/maps?q=${u.lat},${u.lng}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Buka Maps</a>` : '-'}</td></tr>`;
             }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada perangkat.</td></tr>`;
-        }
-        window.handleAnnouncementSubmit = async (e) => {
-            e.preventDefault();
-            const title = document.getElementById('annTitle').value.trim(), body = document.getElementById('annBody').value.trim(), priority = document.getElementById('annPriority').value;
-            const docData = { title, body, priority, sender: `${window.currentUser?.label || 'ADMIN'} (${window.currentUser?.role || 'ADMIN'})`, createdAt: Date.now(), timeLabel: `${getWitaNow().timeStr} WITA` };
-            if (db) await addDoc(collection(db, "arco_dsp_announcements"), docData);
-            document.getElementById('annTitle').value = ''; document.getElementById('annBody').value = '';
-            showToast("Pengumuman terkirim!");
-        };
-        function renderAnnouncementsHistory() {
-            const box = document.getElementById('announcementHistoryList'); if (!box) return;
-            box.innerHTML = [...announcementsList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15).map(a => `<div class="p-3.5 rounded-2xl border bg-slate-50"><div class="flex justify-between"><b class="text-xs">${a.title}</b><span class="text-[9px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-700">${a.priority || 'INFO'}</span></div><p class="text-xs text-slate-600 mt-1">${a.body}</p><p class="text-[10px] font-mono text-slate-400 mt-1">${a.sender || '-'} • ${a.timeLabel || ''}</p></div>`).join('') || `<p class="text-xs text-slate-400 text-center py-4">Belum ada pengumuman.</p>`;
         }
 
         // ==================== CORE STATE ====================
@@ -1176,7 +1219,7 @@
         }
         if (!Object.keys(window.periodsData).length) window.periodsData["2026-12"] = { label: "Des 2026 (26 Nov 2026 - 25 Des 2026)", rows: [] };
 
-        // NORMALISASI DATA PUNISHMENT / CUTI (Mendukung field web 1 & web 2)
+        // NORMALISASI DATA PUNISHMENT / CUTI
         const getTodayStr = () => new Date().toISOString().split('T')[0];
         const formatDateID = (s) => { if (!s) return "-"; const [y, m, d] = String(s).split("-"); return (y && m && d) ? `${d} ${MONTH_NAMES[parseInt(m) - 1]} ${y}` : s; };
         const getEmpName = (rec) => String(rec.employeeName || rec.employee || rec.name || "").trim();
@@ -1205,7 +1248,7 @@
         window.closeModal = (id) => { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } };
 
         const SECTION_TITLES = {
-            dashboard: "Dashboard Kehadiran", announcement: "Broadcast Pengumuman", punctuality: "Terlambat dan Tepat Waktu",
+            dashboard: "Dashboard Kehadiran", punctuality: "Terlambat dan Tepat Waktu",
             departments: "Indikator Departemen", table: "Data Log Kehadiran", upload: "Upload Data ARCO", raw: "Data Mentah (Raw Vault)",
             settings: "Pengaturan Jam Shift", dev: "Panel Developer & Live Maps", about: "Tentang Aplikasi — ARCO DSP",
             "hrd-dashboard": "HRD Command Center", "hrd-inbox": "Kotak Masuk HRD", "hrd-input-punishment": "Input Punishment (SP)",
@@ -1226,7 +1269,6 @@
             document.documentElement.scrollTop = 0;
             document.body.scrollTop = 0;
             if (id === 'dev') { renderDevSection(); renderDevPresence(); }
-            if (id === 'announcement') renderAnnouncementsHistory();
             if (id === 'hrd-employees') renderEmployeesUI();
             if (id === 'hrd-history-punishment') renderHistoryPunishment();
             if (id === 'hrd-history-cuti') renderHistoryCuti();
@@ -1256,8 +1298,6 @@
             document.getElementById('btnExportPunishmentAll')?.classList.toggle('hidden', isPIC);
             document.getElementById('nav-dev').classList.toggle('hidden', !isDEV);
             document.getElementById('mobileDevMenuBtn')?.classList.toggle('hidden', !isDEV);
-            document.getElementById('nav-announcement').classList.toggle('hidden', !(isDEV || role === 'ADMIN'));
-            document.getElementById('mobileAnnMenuBtn')?.classList.toggle('hidden', !(isDEV || role === 'ADMIN'));
         }
 
         // ==================== ABSENSI RENDER ====================
@@ -1306,7 +1346,7 @@
         window.addNewKeypass = (e) => { e.preventDefault(); window.keypasses.push({ id: "kp_" + Date.now(), code: document.getElementById('newKpCode').value.trim(), label: document.getElementById('newKpLabel').value.trim(), role: document.getElementById('newKpRole').value, active: true, locked: false }); saveLocalCore(); renderDevSection(); showToast("Keypass ditambahkan!"); };
         window.clearAccessLogs = () => { window.accessLogs = []; saveLocalCore(); renderDevSection(); };
 
-        // ==================== HRD COMMAND CENTER (TERINTEGRASI PENUH DENGAN WEB 2) ====================
+        // ==================== HRD COMMAND CENTER ====================
         async function sendEmailViaTemplate({ category, title, message, mediaUrl = "", situationMediaUrl = "" }) {
             return window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { to_email: EMAILJS_CONFIG.toEmail, title, category, time: new Date().toLocaleString('id-ID'), message, media_url: mediaUrl || "-", situation_media_url: situationMediaUrl || "-" }, { publicKey: EMAILJS_CONFIG.publicKey });
         }
@@ -1401,7 +1441,6 @@
             modal.classList.remove('hidden'); modal.classList.add('flex');
         };
         window.openDetailModal = (cat) => {
-            const today = getTodayStr();
             document.getElementById("modalTitle").textContent = `Daftar ${cat}`;
             let html = "";
             if (cat === "CUTI") html = cutis.map(c => `<div class="p-3 bg-white border rounded-xl"><b>${getEmpName(c)}</b> - ${c.type} (${formatDateID(getStartDate(c))} s/d ${formatDateID(getEndDate(c))})</div>`).join('');
@@ -1410,16 +1449,48 @@
             document.getElementById("modalBody").innerHTML = html || `<p class="text-center py-6 text-slate-400">Kosong</p>`;
             document.getElementById("detailModal").classList.remove("hidden"); document.getElementById("detailModal").classList.add("flex");
         };
+
+        // HISTORY PUNISHMENT DENGAN LAMPIRAN GOOGLE DRIVE
         window.renderHistoryPunishment = () => {
             const q = (document.getElementById("searchPunishment")?.value || "").toLowerCase();
             const f = punishments.filter(p => `${getEmpName(p)} ${getEmpDept(p)} ${p.violation || ''}`.toLowerCase().includes(q));
-            document.getElementById("tablePunishmentBody").innerHTML = f.map(p => `<tr class="border-t"><td class="p-3 font-bold">${getEmpName(p)}<span class="block text-[10px] text-brand-600">${getEmpDept(p)}</span></td><td class="p-3">${p.type}</td><td class="p-3">${p.violation || '-'}</td><td class="p-3">${formatDateID(getEndDate(p))}</td><td class="p-3"><button onclick="openDeleteModal('${p.id}','punishment','${getEmpName(p)}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Kosong</td></tr>`;
+            document.getElementById("tablePunishmentBody").innerHTML = f.map(p => {
+                const imgUrl = p.mediaUrl || p.evidence || p.imageUrl || '';
+                const sitUrl = p.situationMediaUrl || '';
+                let linksHtml = '';
+                if (imgUrl) linksHtml += `<a href="${imgUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 hover:bg-indigo-100 text-[10px] font-bold"><i class="ph-bold ph-file-image"></i>Surat</a>`;
+                if (sitUrl) linksHtml += `<a href="${sitUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[10px] font-bold"><i class="ph-bold ph-camera"></i>Situasi</a>`;
+                if (!linksHtml) linksHtml = `<span class="text-slate-400 text-[10px]">-</span>`;
+                return `<tr class="border-t hover:bg-slate-50/70">
+                    <td class="p-3 font-bold whitespace-nowrap">${getEmpName(p)}<span class="block text-[10px] font-medium text-brand-600">${getEmpDept(p)}</span></td>
+                    <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold">${p.type || '-'}</span></td>
+                    <td class="p-3 min-w-[160px]">${p.violation || '-'}</td>
+                    <td class="p-3 whitespace-nowrap">${formatDateID(getEndDate(p))}</td>
+                    <td class="p-3"><div class="flex flex-wrap gap-1.5">${linksHtml}</div></td>
+                    <td class="p-3 text-right whitespace-nowrap"><button onclick="openDeleteModal('${p.id}','punishment','${getEmpName(p)}')" class="text-rose-600 hover:underline font-bold">Hapus</button></td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
+
+        // HISTORY CUTI DENGAN LAMPIRAN GOOGLE DRIVE
         window.renderHistoryCuti = () => {
             const q = (document.getElementById("searchCuti")?.value || "").toLowerCase();
             const f = cutis.filter(c => `${getEmpName(c)} ${c.type || ''}`.toLowerCase().includes(q));
-            document.getElementById("tableCutiBody").innerHTML = f.map(c => `<tr class="border-t"><td class="p-3 font-bold">${getEmpName(c)}</td><td class="p-3">${c.type}</td><td class="p-3">${formatDateID(getStartDate(c))} - ${formatDateID(getEndDate(c))}</td><td class="p-3"><button onclick="openDeleteModal('${c.id}','cuti','${getEmpName(c)}')" class="text-rose-600 font-bold">Hapus</button></td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Kosong</td></tr>`;
+            document.getElementById("tableCutiBody").innerHTML = f.map(c => {
+                const docUrl = c.mediaUrl || c.evidence || c.imageUrl || '';
+                const linkHtml = docUrl
+                    ? `<a href="${docUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold"><i class="ph-bold ph-file-image"></i>Lihat Foto/Dok</a>`
+                    : `<span class="text-slate-400 text-[10px]">-</span>`;
+                return `<tr class="border-t hover:bg-slate-50/70">
+                    <td class="p-3 font-bold whitespace-nowrap">${getEmpName(c)}</td>
+                    <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${c.type || '-'}</span></td>
+                    <td class="p-3 whitespace-nowrap">${formatDateID(getStartDate(c))} - ${formatDateID(getEndDate(c))}</td>
+                    <td class="p-3">${linkHtml}</td>
+                    <td class="p-3 text-right whitespace-nowrap"><button onclick="openDeleteModal('${c.id}','cuti','${getEmpName(c)}')" class="text-rose-600 hover:underline font-bold">Hapus</button></td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
+
         window.handlePunishmentSubmit = async (e) => {
             e.preventDefault();
             const employeeName = document.getElementById("p_employee").value, dept = getEmpDept({ employeeName }), type = document.getElementById("p_type").value, violation = document.getElementById("p_violation").value, startDate = document.getElementById("p_start").value, endDate = document.getElementById("p_end").value, issuer = document.getElementById("p_issuer").value;
@@ -1456,7 +1527,7 @@
             pdf.save("Laporan_SP_ARCO_DSP.pdf");
         };
 
-        // ==================== INIT CLOUD LISTENERS (TERINTEGRASI WEB 2) ====================
+        // ==================== INIT CLOUD LISTENERS ====================
         if (db) {
             onSnapshot(collection(db, "hrd_brcb_employees"), s => { employees = s.docs.map(d => ({ id: d.id, ...d.data() })); renderEmployeesUI(); updateHRDDashboard(); }, () => {});
             onSnapshot(collection(db, "laundry_punishments"), s => { punishments = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
@@ -1464,15 +1535,6 @@
             onSnapshot(collection(db, "laundry_notifications"), s => { notifications = s.docs.map(d => ({ id: d.id, ...d.data() })); renderInboxUI(); }, () => {});
             getDocs(collection(db, "arco_dsp_periods")).then(s => { s.forEach(d => window.periodsData[d.id] = d.data()); refreshAllUI(); }).catch(() => {});
             onSnapshot(collection(db, "arco_dsp_presence"), s => { presenceList = s.docs.map(d => ({ id: d.id, ...d.data() })); renderDevPresence(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_announcements"), s => {
-                announcementsList = s.docs.map(d => ({ id: d.id, ...d.data() })); renderAnnouncementsHistory();
-                const latest = [...announcementsList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
-                if (latest && latest.id !== lastSeenAnnouncementId) {
-                    lastSeenAnnouncementId = latest.id; localStorage.setItem("arco_dsp_last_ann_id", latest.id);
-                    if (latest.priority === 'URGENT' || latest.priority === 'PENTING') { playAlarmSound(); vibratePhone(); }
-                    showTopAlert(latest.title, latest.body, `PENGUMUMAN • ${latest.sender || 'ADMIN'}`, latest.priority || 'INFO');
-                }
-            }, () => {});
         }
 
         syncUserPresence(); setInterval(syncUserPresence, 60000);
