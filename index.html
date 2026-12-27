@@ -158,7 +158,7 @@
             margin-left: 0 !important;
         }
 
-        /* Auto-hide Sidebar transitions (HD 3D Depth) */
+        /* Auto-hide Sidebar transitions */
         .sidebar {
             width: 272px;
             transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -220,9 +220,9 @@
 
         .hacker-grid-subtle {
             background-image:
-                linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
-            background-size: 16px 16px;
+                linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+            background-size: 20px 20px;
         }
 
         .num-tabular { font-variant-numeric: tabular-nums; }
@@ -250,41 +250,194 @@
         .core-led-delay-2 { animation-delay: 0.5s; }
         .core-led-delay-3 { animation-delay: 0.8s; }
 
+        /* ==================== LOGIN ANIMATED BLUE-BLACK EXECUTIVE THEME ==================== */
         .login-bg {
-            background-color: #0b1120;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.42) 0%, transparent 48%),
+                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.30) 0%, transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.85) 0%, #020617 100%);
+            background-size: 140% 140%;
+            animation: loginBgShift 12s ease-in-out infinite alternate;
+        }
+        @keyframes loginBgShift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 100% 100%; }
+        }
+        .login-grid-overlay {
             background-image:
-                radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.32) 0%, transparent 45%),
-                radial-gradient(circle at 82% 80%, rgba(6, 182, 212, 0.26) 0%, transparent 45%),
-                linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridDrift 20s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes gridDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 40px; }
         }
 
         @keyframes scanLine {
             0% { transform: translateY(-6px); opacity: 0; }
             15% { opacity: 1; }
             85% { opacity: 1; }
-            100% { transform: translateY(78px); opacity: 0; }
+            100% { transform: translateY(94px); opacity: 0; }
         }
-        .scanner-beam { animation: scanLine 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .scanner-beam { animation: scanLine 2.3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
         @keyframes fingerRing {
-            0% { transform: scale(0.95); opacity: 0.65; }
-            100% { transform: scale(1.25); opacity: 0; }
+            0% { transform: scale(0.92); opacity: 0.8; }
+            100% { transform: scale(1.38); opacity: 0; }
         }
-        .finger-ring { animation: fingerRing 2.4s ease-out infinite; }
+        .finger-ring { animation: fingerRing 2.6s ease-out infinite; }
+        .finger-ring-delay { animation-delay: 1.3s; }
+
+        /* ==================== ELEGANT APP LOADING SPLASH SCREEN ==================== */
+        #appSplashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.16) 0%, transparent 40%),
+                #020617;
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #appSplashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.04);
+        }
+        .splash-logo-stage {
+            position: relative;
+            width: 148px;
+            height: 148px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .splash-glow-aura {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(37, 99, 235, 0.18) 55%, transparent 75%);
+            filter: blur(18px);
+            animation: splashAuraPulse 2.8s ease-in-out infinite;
+        }
+        @keyframes splashAuraPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+        .splash-orbit-outer {
+            position: absolute;
+            inset: -8px;
+            border-radius: 9999px;
+            border: 1.5px solid transparent;
+            border-top-color: rgba(56, 189, 248, 0.9);
+            border-right-color: rgba(56, 189, 248, 0.25);
+            animation: orbitSpin 2.4s linear infinite;
+        }
+        .splash-orbit-inner {
+            position: absolute;
+            inset: 2px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(96, 165, 250, 0.45);
+            animation: orbitSpin 9s linear infinite reverse;
+        }
+        .splash-logo-mask {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            padding: 3px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.95), rgba(37, 99, 235, 0.4), rgba(16, 185, 129, 0.85));
+            box-shadow: 0 20px 50px -10px rgba(2, 6, 23, 0.9), 0 0 36px -4px rgba(56, 189, 248, 0.55);
+            overflow: hidden;
+            animation: splashLogoFloat 3.6s ease-in-out infinite;
+        }
+        .splash-logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            overflow: hidden;
+            background: #06111f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .splash-logo-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            box-shadow: inset 0 0 18px 8px rgba(6, 17, 31, 0.65);
+            pointer-events: none;
+        }
+        .splash-logo-inner img {
+            width: 108%;
+            height: 108%;
+            object-fit: cover;
+            transform: scale(1.06);
+        }
+        @keyframes splashLogoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.02); }
+        }
+        .splash-progress-track {
+            width: 180px;
+            height: 3px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.16);
+            overflow: hidden;
+            position: relative;
+        }
+        .splash-progress-bar {
+            position: absolute;
+            inset-y: 0;
+            left: 0;
+            width: 45%;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
+            animation: splashShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes splashShimmer {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(260%); }
+        }
+
+        @keyframes orbitSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .orbit-ring { animation: orbitSpin 14s linear infinite; }
+        .orbit-ring-reverse { animation: orbitSpin 18s linear infinite reverse; }
+
         @keyframes miniScan {
             0% { transform: translateY(-4px); opacity: 0; }
-            25%, 75% { opacity: 0.9; }
+            25%, 75% { opacity: 0.95; }
             100% { transform: translateY(42px); opacity: 0; }
         }
-        .mini-scanner-beam { animation: miniScan 2.8s ease-in-out infinite; }
+        .mini-scanner-beam { animation: miniScan 2.6s ease-in-out infinite; }
+
+        @keyframes loginFloatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .login-card-float {
+            animation: loginFloatCard 6s ease-in-out infinite;
+        }
 
         .h7w-watermark {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
             letter-spacing: 0.28em;
         }
 
-        /* HD 3D Cards Across App */
+        /* HD Cards Across App */
         .luxury-card {
             background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid rgba(226, 232, 240, 0.95);
@@ -310,18 +463,17 @@
         }
         .login-card-3d {
             box-shadow:
-                0 32px 72px -18px rgba(0, 0, 0, 0.82),
-                0 0 48px -12px rgba(34, 211, 238, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            transform: none;
+                0 34px 80px -18px rgba(2, 6, 23, 0.9),
+                0 0 56px -10px rgba(37, 99, 235, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
         .tricore-pill {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(30, 27, 75, 0.94) 100%);
-            box-shadow: 0 8px 24px -6px rgba(34, 211, 238, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 84, 0.94) 100%);
+            box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
         }
         @keyframes fpGlowPulse {
-            0%, 100% { box-shadow: 0 0 22px -2px rgba(34, 211, 238, 0.6), inset 0 0 16px rgba(34, 211, 238, 0.28); }
-            50% { box-shadow: 0 0 34px 4px rgba(16, 185, 129, 0.65), inset 0 0 24px rgba(34, 211, 238, 0.45); }
+            0%, 100% { box-shadow: 0 0 22px -2px rgba(56, 189, 248, 0.6), inset 0 0 16px rgba(37, 99, 235, 0.35); }
+            50% { box-shadow: 0 0 38px 4px rgba(37, 99, 235, 0.75), inset 0 0 26px rgba(56, 189, 248, 0.55); }
         }
         .fp-glow-box { animation: fpGlowPulse 3s ease-in-out infinite; }
 
@@ -371,90 +523,49 @@
         .dept-3d-depth { position: relative; z-index: 2; transform: translateZ(22px); }
         .dept-3d-icon { transform: translateZ(34px); box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.32); }
 
-        /* ==================== TENTANG APLIKASI — ELEGANT 3D HD ==================== */
-        .about-hero-3d {
+        /* ==================== TENTANG APLIKASI — EXECUTIVE BLUE & BLACK GRADIENT ==================== */
+        .about-hero-exec {
             background:
-                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.26) 0%, transparent 48%),
-                radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
-                linear-gradient(135deg, #030712 0%, #0b1120 48%, #0f172a 100%);
+                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 88% 78%, rgba(37, 99, 235, 0.36) 0%, transparent 50%),
+                linear-gradient(135deg, #020617 0%, #0b1930 38%, #102a5c 72%, #172554 100%);
             box-shadow:
-                0 30px 70px -20px rgba(2, 6, 23, 0.85),
-                0 0 48px -14px rgba(56, 189, 248, 0.32),
-                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+                0 32px 76px -20px rgba(2, 6, 23, 0.72),
+                0 0 56px -14px rgba(37, 99, 235, 0.38),
+                inset 0 1px 0 rgba(147, 197, 253, 0.24);
         }
-        .cyber-scan-overlay {
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(56, 189, 248, 0.03) 0px,
-                rgba(56, 189, 248, 0.03) 1px,
-                transparent 1px,
-                transparent 4px
-            );
-            pointer-events: none;
-        }
-        .cube-scene-3d {
-            width: 126px;
-            height: 126px;
-            perspective: 750px;
-        }
-        .cube-3d-hd {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            animation: spinCube3D 16s linear infinite;
-        }
-        .cube-3d-hd:hover { animation-play-state: paused; }
-        @keyframes spinCube3D {
-            0% { transform: rotateX(-20deg) rotateY(0deg); }
-            100% { transform: rotateX(-20deg) rotateY(360deg); }
-        }
-        .cube-face {
-            position: absolute;
-            width: 126px;
-            height: 126px;
-            border: 1.5px solid rgba(103, 232, 249, 0.65);
-            background: linear-gradient(135deg, rgba(30, 58, 138, 0.48), rgba(15, 118, 110, 0.42));
-            box-shadow: 0 0 26px rgba(56, 189, 248, 0.32), inset 0 0 20px rgba(99, 102, 241, 0.25);
-            backdrop-filter: blur(6px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 13px;
-            font-weight: 800;
-            color: #f0f9ff;
-            letter-spacing: 0.14em;
-            text-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
-            border-radius: 14px;
-        }
-        .cube-face.front  { transform: translateZ(63px); }
-        .cube-face.back   { transform: rotateY(180deg) translateZ(63px); }
-        .cube-face.right  { transform: rotateY(90deg) translateZ(63px); }
-        .cube-face.left   { transform: rotateY(-90deg) translateZ(63px); }
-        .cube-face.top    { transform: rotateX(90deg) translateZ(63px); }
-        .cube-face.bottom { transform: rotateX(-90deg) translateZ(63px); }
-
-        .about-glass-card {
-            background: linear-gradient(145deg, rgba(15, 23, 42, 0.94) 0%, rgba(17, 24, 39, 0.96) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+        .about-exec-card {
+            background: linear-gradient(145deg, #0b1930 0%, #060d1c 100%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
             box-shadow:
-                0 20px 40px -16px rgba(2, 6, 23, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                0 20px 44px -16px rgba(2, 6, 23, 0.55),
+                inset 0 1px 0 rgba(186, 230, 253, 0.12);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
-            transform-style: preserve-3d;
         }
-        .about-glass-card:hover {
-            transform: translateY(-6px) rotateX(2deg) translateZ(12px);
-            border-color: rgba(56, 189, 248, 0.55);
+        .about-exec-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.6);
             box-shadow:
-                0 30px 56px -18px rgba(2, 6, 23, 0.8),
-                0 0 34px -10px rgba(56, 189, 248, 0.35);
+                0 28px 58px -18px rgba(2, 6, 23, 0.75),
+                0 0 36px -10px rgba(37, 99, 235, 0.45);
         }
-        .terminal-blink { animation: blinkCur 1s steps(1) infinite; }
-        @keyframes blinkCur { 50% { opacity: 0; } }
+        .about-storage-card {
+            background: linear-gradient(160deg, #0f172a 0%, #0a1936 55%, #020617 100%);
+            border: 1px solid rgba(96, 165, 250, 0.28);
+            box-shadow: 0 22px 48px -18px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(147, 197, 253, 0.14);
+            transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+        }
+        .about-storage-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 28px 56px -16px rgba(29, 78, 216, 0.35), 0 0 28px -8px rgba(56, 189, 248, 0.35);
+        }
+        .fp-emblem-exec {
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.28) 0%, rgba(2, 6, 23, 0.92) 72%);
+            box-shadow:
+                0 0 50px -8px rgba(56, 189, 248, 0.45),
+                inset 0 0 30px rgba(37, 99, 235, 0.35);
+        }
 
         .modal-backdrop {
             background: rgba(15, 23, 42, 0.62);
@@ -472,14 +583,12 @@
                 padding-bottom: calc(92px + env(safe-area-inset-bottom));
                 overscroll-behavior-y: contain;
             }
-            /* Hanya tampilkan sidebar di mobile jika sudah login */
             body:not(.is-logged-out) #sidebar {
                 display: flex !important;
                 width: 272px !important;
                 z-index: 100 !important;
                 box-shadow: 22px 0 48px -12px rgba(15, 23, 42, 0.42);
             }
-            /* Pastikan sidebar mobile benar-benar tersembunyi saat logout */
             body.is-logged-out #sidebar,
             body.is-logged-out #mobileBackdrop {
                 display: none !important;
@@ -622,25 +731,90 @@
 </head>
 <body class="is-logged-out antialiased selection:bg-brand-100 selection:text-brand-900">
 
+    <!-- ELEGANT APP LOADING SPLASH SCREEN -->
+    <div id="appSplashScreen" role="status" aria-live="polite">
+        <div class="login-grid-overlay fixed inset-0 opacity-45"></div>
+        <div class="relative z-10 flex flex-col items-center text-center px-6">
+            <div class="splash-logo-stage">
+                <div class="splash-glow-aura"></div>
+                <div class="splash-orbit-outer"></div>
+                <div class="splash-orbit-inner"></div>
+                <div class="splash-logo-mask">
+                    <div class="splash-logo-inner">
+                        <img src="./arco-dsp-icon-192.png" alt="ARCO DSP" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <svg class="hidden w-14 h-14 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.5"/>
+                            <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.5"/>
+                            <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.78"/>
+                            <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38"/>
+                            <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                            <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                            <path d="M50 45c0 11-2 22-4 32"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-7 space-y-1.5">
+                <h1 class="font-display font-extrabold text-3xl text-white tracking-tight">
+                    ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span>
+                </h1>
+                <p class="text-[10px] font-mono tracking-[0.26em] uppercase text-sky-300/75">Four-Core Executive System</p>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-2.5">
+                <div class="splash-progress-track">
+                    <div class="splash-progress-bar"></div>
+                </div>
+                <span class="text-[10px] font-mono text-slate-400 tracking-wider">Memuat modul &amp; sinkronisasi...</span>
+            </div>
+        </div>
+    </div>
+
     <!-- LOGIN OVERLAY (GERBANG UTAMA KEYPASS) -->
     <div id="loginOverlay" class="login-bg fixed inset-0 z-[9999] flex items-center justify-center p-4">
-        <div class="login-card-3d relative w-full max-w-[400px] rounded-3xl p-[1px] bg-gradient-to-br from-indigo-400/50 via-white/15 to-cyan-400/50">
-            <div class="relative bg-slate-900/95 rounded-[calc(1.5rem-1px)] p-6 sm:p-8 space-y-5 overflow-hidden">
-                <div class="absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent"></div>
+        <!-- Animated Grid Layer -->
+        <div class="login-grid-overlay fixed inset-0 opacity-75"></div>
+        <!-- Glowing Ambient Orbs -->
+        <div class="fixed top-12 left-1/4 w-72 h-72 rounded-full bg-blue-600/20 blur-[100px] pointer-events-none animate-pulse"></div>
+        <div class="fixed bottom-12 right-1/4 w-80 h-80 rounded-full bg-sky-500/20 blur-[110px] pointer-events-none animate-pulse"></div>
+
+        <div class="login-card-3d login-card-float relative w-full max-w-[420px] rounded-3xl p-[1.5px] bg-gradient-to-br from-sky-400/70 via-blue-500/30 to-indigo-600/70">
+            <div class="relative bg-gradient-to-b from-slate-900/95 via-[#071124]/95 to-slate-950/98 rounded-[calc(1.5rem-1.5px)] p-6 sm:p-8 space-y-5 overflow-hidden backdrop-blur-xl">
+                <div class="absolute top-0 inset-x-10 h-px bg-gradient-to-r from-transparent via-sky-400/80 to-transparent"></div>
                 <div class="text-center space-y-4">
-                    <div class="relative w-20 h-20 mx-auto">
-                        <div class="finger-ring absolute inset-0 rounded-2xl border border-cyan-400/60 pointer-events-none"></div>
-                        <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 via-brand-600 to-cyan-500 p-[1.5px] shadow-lg shadow-cyan-500/20">
-                            <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center relative overflow-hidden">
-                                <i class="ph-duotone ph-fingerprint text-[44px] text-cyan-300"></i>
-                                <div class="scanner-beam absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_10px_#22d3ee]"></div>
+                    <!-- Full Realistic Animated Fingerprint Scanner -->
+                    <div class="relative w-24 h-24 mx-auto">
+                        <div class="finger-ring absolute inset-0 rounded-full border border-sky-400/60 pointer-events-none"></div>
+                        <div class="finger-ring finger-ring-delay absolute inset-0 rounded-full border border-blue-400/50 pointer-events-none"></div>
+                        <div class="orbit-ring absolute -inset-1.5 rounded-full border border-dashed border-sky-400/40 pointer-events-none"></div>
+                        <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 p-[2px] shadow-xl shadow-blue-600/40">
+                            <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center relative overflow-hidden">
+                                <!-- Full Realistic Fingerprint SVG -->
+                                <svg class="w-16 h-16 text-sky-300 drop-shadow-[0_0_10px_rgba(56,189,248,0.85)]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.45"/>
+                                    <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.45"/>
+                                    <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.7"/>
+                                    <path d="M21 44c0 12 2 23 6 33" opacity="0.7"/>
+                                    <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38" opacity="0.88"/>
+                                    <path d="M28 45c0 14 3 26 9 36" opacity="0.88"/>
+                                    <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                                    <path d="M35 46c0 14 3.5 25 8.5 34"/>
+                                    <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                                    <path d="M42 46c0 12 2.5 23 6 32"/>
+                                    <path d="M50 45c0 11-2 22-4 32"/>
+                                    <path d="M16 56c1 10 3 18 6 26" opacity="0.5"/>
+                                    <path d="M84 56c-1 9-3 17-7 25" opacity="0.5"/>
+                                </svg>
+                                <div class="scanner-beam absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_12px_#38bdf8]"></div>
                             </div>
                         </div>
                     </div>
                     <div class="pt-1">
                         <h1 class="font-display font-extrabold text-4xl text-white tracking-tight">
-                            ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-cyan-300 to-emerald-300">DSP</span>
+                            ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300">DSP</span>
                         </h1>
+                        <p class="text-[11px] font-mono tracking-[0.2em] uppercase text-sky-300/75 mt-1">Biometric &amp; HRD Executive Portal</p>
                     </div>
                 </div>
 
@@ -648,15 +822,15 @@
                     <div>
                         <label for="keypassInput" class="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-slate-300 mb-2">
                             <span>Keypass Akses</span>
-                            <span class="text-emerald-400 flex items-center gap-1 text-[9px]">
+                            <span class="text-sky-400 flex items-center gap-1 text-[9px]">
                                 <i class="ph-bold ph-shield-check"></i> ENCRYPTED
                             </span>
                         </label>
                         <div class="relative">
-                            <i class="ph-duotone ph-key absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-300/80 text-lg"></i>
+                            <i class="ph-duotone ph-key absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-300/80 text-lg"></i>
                             <input id="keypassInput" type="password" required placeholder="Masukkan keypass Anda..." autocomplete="off"
-                                class="w-full pl-11 pr-11 py-3 rounded-xl bg-slate-950 border border-white/15 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition-all">
-                            <button type="button" onclick="toggleKeypassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-300 p-1" aria-label="Tampilkan keypass">
+                                class="w-full pl-11 pr-11 py-3 rounded-xl bg-slate-950/90 border border-sky-400/25 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25 transition-all">
+                            <button type="button" onclick="toggleKeypassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-300 p-1" aria-label="Tampilkan keypass">
                                 <i id="eyeIcon" class="ph-bold ph-eye text-lg"></i>
                             </button>
                         </div>
@@ -666,14 +840,14 @@
                         </p>
                     </div>
 
-                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-brand-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 active:scale-[0.99] text-white font-display font-bold text-sm shadow-lg shadow-indigo-900/50 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 active:scale-[0.99] text-white font-display font-bold text-sm shadow-lg shadow-blue-900/60 transition-all flex items-center justify-center gap-2">
                         <i class="ph-bold ph-sign-in text-lg"></i>
                         <span>Masuk ke Sistem</span>
                     </button>
                 </form>
 
                 <div class="pt-4 border-t border-white/10 text-center">
-                    <p class="h7w-watermark text-[9px] font-bold uppercase text-cyan-300/50 select-none">Created by H7W</p>
+                    <p class="h7w-watermark text-[10px] font-bold uppercase text-sky-300/70 select-none">Created by H7W</p>
                 </div>
             </div>
         </div>
@@ -685,10 +859,19 @@
     <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full bg-white border-r border-slate-200/80 z-50 flex flex-col justify-between -translate-x-full lg:translate-x-0 overflow-hidden">
         <div class="flex flex-col flex-1 min-h-0">
             <div class="h-18 sm:h-20 flex items-center px-[19px] border-b border-slate-100 whitespace-nowrap overflow-hidden shrink-0">
-                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 via-indigo-800 to-cyan-600 p-[1px] shadow-md flex-shrink-0 overflow-hidden">
-                    <div class="w-full h-full rounded-[11px] bg-slate-950 flex items-center justify-center relative overflow-hidden">
-                        <i class="ph-duotone ph-fingerprint text-[22px] text-cyan-300"></i>
-                        <div class="mini-scanner-beam absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-transparent"></div>
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-indigo-700 p-[1.5px] shadow-md flex-shrink-0 overflow-hidden">
+                    <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center relative overflow-hidden">
+                        <!-- Full Realistic Mini Fingerprint SVG -->
+                        <svg class="w-7 h-7 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.5"/>
+                            <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.5"/>
+                            <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.78"/>
+                            <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38"/>
+                            <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                            <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                            <path d="M50 45c0 11-2 22-4 32"/>
+                        </svg>
+                        <div class="mini-scanner-beam absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-300 to-transparent"></div>
                     </div>
                 </div>
                 <div class="brand-text ml-3.5">
@@ -763,7 +946,7 @@
                     <span class="nav-text ml-3.5 font-semibold text-sm">Panel Developer</span>
                 </button>
                 <button onclick="switchSection('about')" id="nav-about" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden">
-                    <i class="ph-duotone ph-info text-2xl flex-shrink-0 text-cyan-600"></i>
+                    <i class="ph-duotone ph-info text-2xl flex-shrink-0 text-sky-600"></i>
                     <span class="nav-text ml-3.5 font-semibold text-sm">Tentang Aplikasi</span>
                 </button>
             </nav>
@@ -787,8 +970,8 @@
                     <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 core-led core-led-delay-1"></span>
                 </div>
                 <div class="footer-text ml-3">
-                    <p id="fbStatusText" class="text-[11px] font-bold text-emerald-300 leading-tight">Tri-Core Online</p>
-                    <p class="text-[9px] text-slate-400 font-mono">Local &bull; Firebase &bull; GAS</p>
+                    <p id="fbStatusText" class="text-[11px] font-bold text-emerald-300 leading-tight">Four-Core Online</p>
+                    <p class="text-[9px] text-slate-400 font-mono">Local &bull; FB &bull; GAS &bull; Mail</p>
                 </div>
             </div>
         </div>
@@ -848,8 +1031,17 @@
                     <div class="absolute inset-0 hacker-grid-subtle opacity-35 pointer-events-none"></div>
                     <div class="relative px-5 sm:px-8 pt-6 pb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div class="flex items-center gap-4">
-                            <div class="fp-glow-box relative w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-cyan-200/60 flex items-center justify-center flex-shrink-0">
-                                <i class="ph-duotone ph-fingerprint text-[34px] text-cyan-100"></i>
+                            <div class="fp-glow-box relative w-14 h-14 rounded-2xl bg-slate-950/65 backdrop-blur-md border border-sky-300/60 flex items-center justify-center flex-shrink-0">
+                                <!-- Full Realistic Fingerprint SVG -->
+                                <svg class="w-10 h-10 text-sky-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.5"/>
+                                    <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.5"/>
+                                    <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.78"/>
+                                    <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38"/>
+                                    <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                                    <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                                    <path d="M50 45c0 11-2 22-4 32"/>
+                                </svg>
                             </div>
                             <div>
                                 <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-cyan-100">ARCO DSP</span>
@@ -869,7 +1061,7 @@
                     <p class="text-xs sm:text-sm font-medium">Mode <strong>PIC</strong>: Tampilan lengkap seperti Dashboard Admin, namun <strong>tidak dapat menarik/mengexport data</strong> (CSV, Excel, PDF).</p>
                 </div>
 
-                <!-- KPI Grid (PIC dan Admin sama-sama melihat seluruh KPI) -->
+                <!-- KPI Grid -->
                 <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-5">
                     <div class="card-3d bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80">
                         <span class="text-[10px] sm:text-xs font-bold uppercase text-slate-500">Total Hadir</span>
@@ -896,7 +1088,7 @@
                     </div>
                 </div>
 
-                <!-- Charts Grid (PIC dan Admin sama-sama melihat seluruh grafik) -->
+                <!-- Charts Grid -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="card-3d lg:col-span-2 bg-white rounded-2xl p-5 border border-slate-200/80">
                         <div class="flex items-center justify-between mb-4">
@@ -1307,141 +1499,197 @@
                 </div>
             </section>
 
-            <!-- SECTION: TENTANG APLIKASI (ELEGANT 3D HD) -->
+            <!-- SECTION: TENTANG APLIKASI (GRADASI BIRU & HITAM ELEGAN EKSEKUTIF + FOUR CORE STORAGE) -->
             <section id="section-about" class="section-panel hidden space-y-6">
-                <!-- Hero Banner -->
-                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-3d text-white rounded-b-[2.5rem] border-b border-x border-cyan-400/30 overflow-hidden">
-                    <div class="absolute inset-0 hacker-grid-subtle opacity-45 pointer-events-none"></div>
-                    <div class="absolute inset-0 cyber-scan-overlay"></div>
-                    <div class="relative px-6 sm:px-10 py-10 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <!-- Executive Blue-Black Hero Banner (No 3D Cube) -->
+                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-exec text-white rounded-b-[2.5rem] border-b border-x border-sky-400/30 overflow-hidden">
+                    <div class="absolute inset-0 hacker-grid-subtle opacity-40 pointer-events-none"></div>
+                    <div class="relative px-6 sm:px-10 py-10 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-10">
                         <div class="space-y-4 text-center lg:text-left max-w-2xl z-10">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[10px] font-mono font-bold uppercase tracking-[0.2em]">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 core-led"></span>
-                                Tentang Aplikasi &bull; v2026
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-200 text-[10px] font-mono font-bold uppercase tracking-[0.22em]">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 core-led"></span>
+                                Enterprise Platform &bull; v2026
                             </span>
                             <h3 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-tight">
-                                ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-300 to-emerald-300">DSP</span>
+                                ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300">DSP</span>
                             </h3>
-                            <p class="text-sm text-slate-300 leading-relaxed max-w-xl">
-                                Platform operasional terpadu berarsitektur modern yang menggabungkan pemantauan kehadiran fingerprint real-time, analitik kedisiplinan, manajemen sanksi (SP), pengelolaan cuti, dan pusat kendali HRD untuk Site PAMA BRCB dalam satu antarmuka cepat dan aman.
+                            <p class="text-sm text-slate-200 leading-relaxed max-w-xl">
+                                <strong>ARCO DSP</strong> (Attendance &amp; HRD Command Operations — Digital Support Platform) adalah sistem manajemen operasional terpadu berkelas eksekutif yang dirancang khusus untuk kebutuhan monitoring kehadiran <em>fingerprint</em> real-time, analitik kedisiplinan kerja, pengelolaan sanksi (SP 1–3 &amp; Konseling), administrasi cuti, serta pusat kendali sumber daya manusia di <strong>Site PAMA BRCB</strong>.
                             </p>
                             <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                                <span class="tricore-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-400/40 text-xs font-mono font-bold text-cyan-200">
-                                    <i class="ph-duotone ph-shield-check text-emerald-300"></i> Tri-Core Engine
+                                <span class="tricore-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-400/45 text-xs font-mono font-bold text-sky-200">
+                                    <i class="ph-duotone ph-database text-sky-300"></i> Four Core Storage
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs font-mono text-slate-200">
-                                    <i class="ph-duotone ph-device-mobile text-cyan-300"></i> PWA Ready
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/20 text-xs font-mono text-slate-100">
+                                    <i class="ph-duotone ph-device-mobile text-sky-300"></i> PWA Ready
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-xs font-mono text-indigo-200">
-                                    <i class="ph-duotone ph-buildings text-indigo-300"></i> 7 Departemen
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-xs font-mono text-blue-100">
+                                    <i class="ph-duotone ph-buildings text-sky-300"></i> 7 Departemen
                                 </span>
                             </div>
                         </div>
 
-                        <!-- Interactive 3D Rotating Cube -->
-                        <div class="flex flex-col items-center justify-center shrink-0 z-10 p-4">
-                            <div class="cube-scene-3d">
-                                <div class="cube-3d-hd">
-                                    <div class="cube-face front"><span>ARCO</span><span class="text-[9px] text-cyan-300 mt-1 font-mono">DSP</span></div>
-                                    <div class="cube-face back"><span>HRD</span><span class="text-[9px] text-emerald-300 mt-1 font-mono">CMD</span></div>
-                                    <div class="cube-face right"><span>TRI</span><span class="text-[9px] text-cyan-300 mt-1 font-mono">CORE</span></div>
-                                    <div class="cube-face left"><span>PWA</span><span class="text-[9px] text-emerald-300 mt-1 font-mono">SYNC</span></div>
-                                    <div class="cube-face top"><span class="font-mono text-xs">2026</span></div>
-                                    <div class="cube-face bottom"><span class="font-mono text-xs">H7W</span></div>
+                        <!-- Executive Biometric Emblem (Full Realistic Fingerprint) -->
+                        <div class="flex flex-col items-center justify-center shrink-0 z-10 p-2">
+                            <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
+                                <div class="orbit-ring absolute inset-0 rounded-full border border-dashed border-sky-400/45 pointer-events-none"></div>
+                                <div class="orbit-ring-reverse absolute inset-3 rounded-full border border-blue-400/35 pointer-events-none"></div>
+                                <div class="fp-emblem-exec w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-sky-300/60 flex items-center justify-center relative overflow-hidden">
+                                    <svg class="w-20 h-20 sm:w-22 sm:h-22 text-sky-300 drop-shadow-[0_0_16px_rgba(56,189,248,0.85)]" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.48"/>
+                                        <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.48"/>
+                                        <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.72"/>
+                                        <path d="M21 44c0 12 2 23 6 33" opacity="0.72"/>
+                                        <path d="M28 45c0-12 10-22 22-22s22 10 22 22c0 15-4 27-10 38" opacity="0.9"/>
+                                        <path d="M28 45c0 14 3 26 9 36" opacity="0.9"/>
+                                        <path d="M35 46c0-8.5 6.8-15 15-15s15 6.5 15 15c0 13-4 25-9 34"/>
+                                        <path d="M35 46c0 14 3.5 25 8.5 34"/>
+                                        <path d="M42 46c0-4.5 3.6-8 8-8s8 3.5 8 8c0 12-3 23-7 33"/>
+                                        <path d="M42 46c0 12 2.5 23 6 32"/>
+                                        <path d="M50 45c0 11-2 22-4 32"/>
+                                        <path d="M16 56c1 10 3 18 6 26" opacity="0.52"/>
+                                        <path d="M84 56c-1 9-3 17-7 25" opacity="0.52"/>
+                                    </svg>
+                                    <div class="scanner-beam absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-sky-300 to-transparent shadow-[0_0_12px_#38bdf8]"></div>
                                 </div>
                             </div>
-                            <p class="mt-6 font-mono text-[10px] tracking-[0.2em] text-cyan-300/75 uppercase">Arahkan kursor untuk jeda</p>
+                            <p class="mt-3 font-mono text-[10px] tracking-[0.26em] text-sky-300/85 uppercase">Created by H7W</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Highlight Stats Strip -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-                    <div class="about-glass-card rounded-2xl p-5 text-white">
-                        <p class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">Arsitektur</p>
-                        <h4 class="font-display font-extrabold text-2xl mt-1">3-Core</h4>
-                        <p class="text-[11px] text-slate-400 mt-1">Local, Cloud &amp; GAS</p>
+                    <div class="about-exec-card rounded-2xl p-5 text-white">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-sky-300">Penyimpanan</p>
+                        <h4 class="font-display font-extrabold text-2xl mt-1">4-Core</h4>
+                        <p class="text-[11px] text-slate-300 mt-1">Local, FB, GAS &amp; Mail</p>
                     </div>
-                    <div class="about-glass-card rounded-2xl p-5 text-white">
-                        <p class="text-[10px] font-mono uppercase tracking-widest text-emerald-300">Cakupan SDM</p>
+                    <div class="about-exec-card rounded-2xl p-5 text-white">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-blue-300">Cakupan SDM</p>
                         <h4 class="font-display font-extrabold text-2xl mt-1">7 Dept</h4>
-                        <p class="text-[11px] text-slate-400 mt-1">Terintegrasi penuh</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Terintegrasi penuh</p>
                     </div>
-                    <div class="about-glass-card rounded-2xl p-5 text-white">
+                    <div class="about-exec-card rounded-2xl p-5 text-white">
                         <p class="text-[10px] font-mono uppercase tracking-widest text-indigo-300">Akses Peran</p>
                         <h4 class="font-display font-extrabold text-2xl mt-1">3 Role</h4>
-                        <p class="text-[11px] text-slate-400 mt-1">DEV, ADMIN &amp; PIC</p>
+                        <p class="text-[11px] text-slate-300 mt-1">DEV, ADMIN &amp; PIC</p>
                     </div>
-                    <div class="about-glass-card rounded-2xl p-5 text-white">
-                        <p class="text-[10px] font-mono uppercase tracking-widest text-amber-300">Siklus Cut-Off</p>
+                    <div class="about-exec-card rounded-2xl p-5 text-white">
+                        <p class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">Siklus Cut-Off</p>
                         <h4 class="font-display font-extrabold text-2xl mt-1">26–25</h4>
-                        <p class="text-[11px] text-slate-400 mt-1">Hingga tahun 2030</p>
+                        <p class="text-[11px] text-slate-300 mt-1">Aktif s/d tahun 2030</p>
                     </div>
                 </div>
 
-                <!-- Arsitektur Tri-Core -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="about-glass-card rounded-2xl p-6 space-y-3 border-t-4 border-t-cyan-400">
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 flex items-center justify-center">
-                            <i class="ph-duotone ph-hard-drives text-2xl"></i>
+                <!-- FOUR CORE STORAGE SECTION -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <h4 class="font-display font-extrabold text-slate-900 text-lg sm:text-xl flex items-center gap-2">
+                                <i class="ph-duotone ph-database text-blue-700 text-2xl"></i>
+                                Arsitektur Four Core Storage
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Empat lapis penyimpanan dan sinkronisasi data berlapis untuk menjamin kecepatan, ketahanan, dan keamanan operasional 24/7.</p>
                         </div>
-                        <h4 class="font-display font-bold text-white text-base">Local Snapshot Engine</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">Menyimpan salinan cepat data absensi, jadwal shift, dan konfigurasi lokal sehingga aplikasi tetap responsif dan langsung terbuka meski koneksi internet sedang lambat.</p>
+                        <span class="px-3 py-1 rounded-full bg-slate-900 text-sky-300 font-mono text-[10px] font-bold uppercase tracking-wider">High Availability</span>
                     </div>
-                    <div class="about-glass-card rounded-2xl p-6 space-y-3 border-t-4 border-t-indigo-400">
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 flex items-center justify-center">
-                            <i class="ph-duotone ph-cloud-check text-2xl"></i>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="about-storage-card rounded-2xl p-6 space-y-3 border-l-4 border-l-sky-400">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center">
+                                    <i class="ph-duotone ph-hard-drives text-2xl"></i>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-300 bg-sky-500/15 px-2.5 py-1 rounded-lg">Core 01</span>
+                            </div>
+                            <h5 class="font-display font-bold text-white text-base">Local Snapshot Engine</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Menyimpan salinan cepat data absensi, jadwal shift, konfigurasi toleransi, daftar keypass, dan riwayat akses langsung di penyimpanan lokal perangkat. Aplikasi tetap instan dan responsif bahkan ketika koneksi jaringan lapangan sedang tidak stabil.</p>
                         </div>
-                        <h4 class="font-display font-bold text-white text-base">Firebase Firestore Cloud</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">Sinkronisasi real-time lintas perangkat untuk data Punishment (SP 1–3 &amp; Konseling), pengajuan Cuti, master karyawan 7 departemen, notifikasi, dan log akses.</p>
-                    </div>
-                    <div class="about-glass-card rounded-2xl p-6 space-y-3 border-t-4 border-t-emerald-400">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center">
-                            <i class="ph-duotone ph-paper-plane-tilt text-2xl"></i>
+
+                        <div class="about-storage-card rounded-2xl p-6 space-y-3 border-l-4 border-l-blue-500">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/40 text-blue-300 flex items-center justify-center">
+                                    <i class="ph-duotone ph-cloud-check text-2xl"></i>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-300 bg-blue-500/15 px-2.5 py-1 rounded-lg">Core 02</span>
+                            </div>
+                            <h5 class="font-display font-bold text-white text-base">Firebase Firestore Cloud</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Basis data cloud real-time lintas perangkat untuk menyinkronkan data Punishment (SP 1–3 &amp; Konseling), pengajuan serta riwayat Cuti, master karyawan 7 departemen, notifikasi HRD, dan log periode absensi secara otomatis tanpa perlu memuat ulang halaman.</p>
                         </div>
-                        <h4 class="font-display font-bold text-white text-base">Google Drive &amp; EmailJS</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">Otomasi unggah lampiran bukti surat maupun foto situasi ke Google Drive serta pengiriman laporan notifikasi email instan langsung ke HRD.</p>
+
+                        <div class="about-storage-card rounded-2xl p-6 space-y-3 border-l-4 border-l-indigo-400">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 flex items-center justify-center">
+                                    <i class="ph-duotone ph-google-drive-logo text-2xl"></i>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-300 bg-indigo-500/15 px-2.5 py-1 rounded-lg">Core 03</span>
+                            </div>
+                            <h5 class="font-display font-bold text-white text-base">Google Drive &amp; Apps Script (GAS) Vault</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Mesin arsip jangka panjang yang menghubungkan ARCO DSP ke Google Sheets dan Google Drive. Seluruh unggahan Excel mentah (Raw Vault), rekap kehadiran, pengaturan shift, serta lampiran foto situasi dan bukti surat SP tersimpan rapi dan terindeks permanen.</p>
+                        </div>
+
+                        <div class="about-storage-card rounded-2xl p-6 space-y-3 border-l-4 border-l-cyan-400">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center">
+                                    <i class="ph-duotone ph-paper-plane-tilt text-2xl"></i>
+                                </div>
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-lg">Core 04</span>
+                            </div>
+                            <h5 class="font-display font-bold text-white text-base">EmailJS Notification Relay</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">Lapisan distribusi laporan instan yang mengirimkan notifikasi terstruktur langsung ke email manajemen HRD setiap kali ada input sanksi baru, pengajuan cuti, atau tautan bukti dokumen sehingga tindak lanjut keputusan dapat dilakukan secara cepat dan terdokumentasi.</p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Seluruh Fitur & Keamanan -->
-                <div class="about-glass-card rounded-2xl p-6 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-                        <h4 class="font-display font-bold text-white text-base flex items-center gap-2">
-                            <i class="ph-duotone ph-stack text-cyan-300 text-xl"></i> Seluruh Modul &amp; Kapabilitas
+                <!-- Penjabaran Lengkap Aplikasi -->
+                <div class="about-exec-card rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-400/20 pb-4">
+                        <h4 class="font-display font-bold text-white text-base sm:text-lg flex items-center gap-2">
+                            <i class="ph-duotone ph-stack text-sky-300 text-2xl"></i> Penjabaran Lengkap Sistem &amp; Kapabilitas
                         </h4>
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-2.5 py-1 rounded-full">Terintegrasi 100%</span>
+                        <span class="text-[10px] font-mono uppercase tracking-wider text-sky-200 bg-sky-500/15 border border-sky-400/35 px-3 py-1 rounded-full">Terintegrasi 100%</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <b class="text-cyan-300 flex items-center gap-1.5"><i class="ph-duotone ph-fingerprint text-base"></i> Absensi &amp; KPI</b>
-                            <p class="text-slate-300 leading-relaxed">Rekap hadir, tepat waktu, terlambat, tren harian, dan rasio kedisiplinan.</p>
+
+                    <div class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3">
+                        <p>
+                            ARCO DSP dibangun dengan pendekatan <em>single-platform command center</em> yang menyatukan seluruh alur kerja administrasi kehadiran dan pembinaan karyawan tanpa harus berpindah-pindah aplikasi. Mulai dari pengolahan log mesin absensi <em>fingerprint</em> (.xlsx/.csv) ke dalam periode <strong>cut-off tanggal 26 hingga 25</strong>, perhitungan keterlambatan berbasis jadwal multi-shift tiap departemen, hingga visualisasi KPI dan grafik tren harian secara otomatis.
+                        </p>
+                        <p>
+                            Pada sisi <strong>HRD Command Center</strong>, sistem mengelola seluruh siklus pembinaan personel di <strong>7 Departemen</strong> (<em>Site General Support, Cook &amp; Bakery, Packer, Waitress, Driver, Maintenance, dan Laundry</em>). Fitur <strong>Deteksi Langganan SP</strong> secara cerdas memantau karyawan yang menerima sanksi berulang dalam rentang 6 bulan terakhir sehingga manajemen dapat mengambil langkah preventif lebih awal.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2">
+                        <div class="p-4 rounded-xl bg-white/5 border border-sky-400/20 space-y-1.5">
+                            <b class="text-sky-300 flex items-center gap-1.5"><i class="ph-duotone ph-fingerprint text-base"></i> Absensi &amp; KPI</b>
+                            <p class="text-slate-300 leading-relaxed">Rekap hadir, tepat waktu, terlambat, total menit keterlambatan, tren harian, dan rasio kedisiplinan.</p>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <b class="text-emerald-300 flex items-center gap-1.5"><i class="ph-duotone ph-shield-warning text-base"></i> HRD Command</b>
-                            <p class="text-slate-300 leading-relaxed">Manajemen SP 1–3, Konseling, deteksi langganan SP, Cuti, dan kotak masuk.</p>
+                        <div class="p-4 rounded-xl bg-white/5 border border-blue-400/20 space-y-1.5">
+                            <b class="text-blue-300 flex items-center gap-1.5"><i class="ph-duotone ph-shield-warning text-base"></i> HRD Command</b>
+                            <p class="text-slate-300 leading-relaxed">Manajemen SP 1–3, Konseling, deteksi langganan SP, pengajuan Cuti, dan kotak masuk notifikasi.</p>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
+                        <div class="p-4 rounded-xl bg-white/5 border border-indigo-400/20 space-y-1.5">
                             <b class="text-indigo-300 flex items-center gap-1.5"><i class="ph-duotone ph-file-arrow-up text-base"></i> Import &amp; Export</b>
-                            <p class="text-slate-300 leading-relaxed">Unggah Excel/CSV otomatis ke periode cut-off serta ekspor CSV, Excel, &amp; PDF.</p>
+                            <p class="text-slate-300 leading-relaxed">Unggah Excel/CSV otomatis ke periode cut-off serta ekspor laporan resmi ke CSV, Excel, &amp; PDF.</p>
                         </div>
-                        <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1.5">
-                            <b class="text-amber-300 flex items-center gap-1.5"><i class="ph-duotone ph-key text-base"></i> Keamanan Role</b>
-                            <p class="text-slate-300 leading-relaxed">Akses terenkripsi Keypass untuk DEV (Master), ADMIN (Penuh), dan PIC (Monitor).</p>
+                        <div class="p-4 rounded-xl bg-white/5 border border-cyan-400/20 space-y-1.5">
+                            <b class="text-cyan-300 flex items-center gap-1.5"><i class="ph-duotone ph-key text-base"></i> Keamanan Role</b>
+                            <p class="text-slate-300 leading-relaxed">Akses terenkripsi Keypass untuk <strong>DEV</strong> (Master), <strong>ADMIN</strong> (Penuh), dan <strong>PIC</strong> (Monitor).</p>
                         </div>
                     </div>
 
                     <!-- Footer Info -->
-                    <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono">
-                        <span class="text-slate-400">ARCO DSP &bull; Site PAMA BRCB</span>
-                        <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-emerald-300">Created by H7W &copy; 2026</span>
+                    <div class="pt-5 border-t border-sky-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono">
+                        <span class="text-slate-300">ARCO DSP &bull; Site PAMA BRCB &bull; Four Core Storage Architecture</span>
+                        <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-indigo-300">Created by H7W &copy; 2026</span>
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Mobile Bottom Navigation (1 Kontrol Mobile Terpadu) -->
+    <!-- Mobile Bottom Navigation -->
     <div id="mobileNavBackdrop" class="mobile-nav-backdrop" onclick="toggleMobileQuickMenu(false)"></div>
     <div id="mobileQuickMenu" class="mobile-quick-menu">
         <div class="mobile-menu-heading">
@@ -1470,7 +1718,7 @@
             <button class="mobile-menu-link" onclick="switchSection('raw'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-database"></i><span>Data Mentah<small>Raw Vault</small></span></button>
             <button class="mobile-menu-link" onclick="switchSection('settings'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-gear-six"></i><span>Pengaturan<small>Jam Shift</small></span></button>
             <button id="mobileDevMenuBtn" class="mobile-menu-link col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer<small>Keypass dan Log Akses</small></span></button>
-            <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi<small>ARCO DSP &bull; Info &amp; Arsitektur</small></span></button>
+            <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi<small>ARCO DSP &bull; Four Core Storage</small></span></button>
             <button id="btnInstallPWAMobile" class="mobile-menu-link hidden col-span-2 !border-indigo-200 !bg-indigo-50 !text-brand-700" onclick="installPWA(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-download-simple"></i><span>Install Aplikasi (PWA)<small>Tambahkan ke layar utama perangkat</small></span></button>
             <button class="mobile-menu-link danger col-span-2" onclick="logout(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-sign-out"></i><span>Keluar / Ganti Akun<small>Kunci kembali dengan Keypass</small></span></button>
         </div>
@@ -1662,6 +1910,51 @@
             token: "ARCO_BRCB_2026_Henvssevenway"
         };
         const GOOGLE_DRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0L1vM-6unCgF60-5r03a1K2D3mSnIxdN6z4bVvHw0bxbLK-DtOsq1f6TaEmFKFrsKwQ/exec";
+
+        // GOOGLE APPS SCRIPT INTEGRATION HELPERS
+        async function syncToGas(payload) {
+            try {
+                await fetch(GAS_CONFIG.url, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ token: GAS_CONFIG.token, ...payload })
+                });
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        async function fetchLatestAttendanceFromGas() {
+            try {
+                const res = await fetch(`${GAS_CONFIG.url}?action=latest_attendance`, { cache: "no-store" });
+                const data = await res.json();
+                if (!data?.ok || !Array.isArray(data.records)) return null;
+
+                const grouped = {};
+                data.records.forEach(r => {
+                    const pid = r.periodId || "2026-12";
+                    if (!grouped[pid]) {
+                        grouped[pid] = {
+                            label: r.periodLabel || window.periodsData[pid]?.label || pid,
+                            rows: []
+                        };
+                    }
+                    grouped[pid].rows.push({
+                        pin: r.pin || "",
+                        nama: r.name || "",
+                        dept: r.dept || "UMUM",
+                        date: r.date || "",
+                        scanIn: r.inTime || "",
+                        scanOut: r.outTime || ""
+                    });
+                });
+                return grouped;
+            } catch (_) {
+                return null;
+            }
+        }
 
         // KEYPASSES
         const DEFAULT_KEYPASSES = [
@@ -1976,7 +2269,6 @@
             document.getElementById('roleBadge').textContent = `${role} • ${window.currentUser.label}`;
             const isPIC = role === 'PIC', isDEV = role === 'DEV';
             document.getElementById('picNoticeBanner').classList.toggle('hidden', !isPIC);
-            // PIC melihat dashboard lengkap seperti Admin, tetapi TIDAK bisa menarik/export data
             document.getElementById('exportButtonsGroup').classList.toggle('hidden', isPIC);
             document.getElementById('btnExportPunishmentAll')?.classList.toggle('hidden', isPIC);
             document.getElementById('nav-dev').classList.toggle('hidden', !isDEV);
@@ -2207,15 +2499,62 @@
         };
         window.saveParsedDataToCloud = async () => {
             const touched = new Set();
+            const byPeriod = {};
+            const sourceFile = document.getElementById("previewSummaryTitle")?.textContent || "upload.xlsx";
+            const uploadedAt = new Date().toISOString();
+
             window.parsedUploadRows.forEach(r => {
                 if (!window.periodsData[r.periodId]) window.periodsData[r.periodId] = { label: r.periodLabel, rows: [] };
                 window.periodsData[r.periodId].rows.push({ pin: r.pin, nama: r.nama, dept: r.dept, date: r.date, scanIn: r.scanIn, scanOut: r.scanOut });
-                touched.add(r.periodId); window.rawVaultData.unshift(r);
+                touched.add(r.periodId);
+                window.rawVaultData.unshift(r);
+
+                (byPeriod[r.periodId] ||= { periodLabel: r.periodLabel, records: [] }).records.push({
+                    pin: r.pin,
+                    name: r.nama,
+                    dept: r.dept,
+                    date: r.date,
+                    inTime: r.scanIn,
+                    outTime: r.scanOut
+                });
             });
+
             saveLocalCore();
-            if (db) { for (const pid of touched) { try { await setDoc(doc(db, "arco_dsp_periods", pid), window.periodsData[pid]); } catch (_) {} } }
-            window.parsedUploadRows = []; document.getElementById('uploadPreviewBox').classList.add('hidden');
-            refreshAllUI(); showToast("Data tersimpan ke Tri-Core!");
+            if (db) {
+                for (const pid of touched) {
+                    try { await setDoc(doc(db, "arco_dsp_periods", pid), window.periodsData[pid]); } catch (_) {}
+                }
+            }
+
+            for (const [periodId, grp] of Object.entries(byPeriod)) {
+                await syncToGas({
+                    action: "sync_attendance",
+                    periodId,
+                    periodLabel: grp.periodLabel,
+                    records: grp.records
+                });
+            }
+            if (window.parsedUploadRows.length) {
+                await syncToGas({
+                    action: "sync_raw",
+                    rows: window.parsedUploadRows.map(r => ({
+                        sourceFile,
+                        uploadedAt,
+                        periodLabel: r.periodLabel,
+                        pin: r.pin,
+                        name: r.nama,
+                        dept: r.dept,
+                        date: r.date,
+                        inTime: r.scanIn,
+                        outTime: r.scanOut
+                    }))
+                });
+            }
+
+            window.parsedUploadRows = [];
+            document.getElementById('uploadPreviewBox').classList.add('hidden');
+            refreshAllUI();
+            showToast("Data tersimpan ke Four-Core (Local • Firebase • GAS • Mail)!");
         };
         window.renderRawDataTable = () => {
             const q = (document.getElementById('rawSearchInput').value || '').toLowerCase();
@@ -2238,8 +2577,11 @@
             document.querySelectorAll('#deptShiftSettingsGrid [data-dept]').forEach(c => {
                 window.settings.schedules[c.dataset.dept] = { shifts: [{ name: "Shift 1", in: c.querySelector('[data-shift="0"]').value }, { name: "Shift 2", in: c.querySelector('[data-shift="1"]').value }] };
             });
-            saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_meta", "settings"), window.settings).catch(() => {});
-            refreshAllUI(); showToast("Jadwal shift tersimpan!");
+            saveLocalCore();
+            if (db) setDoc(doc(db, "arco_dsp_meta", "settings"), window.settings).catch(() => {});
+            await syncToGas({ action: "sync_settings", settings: window.settings });
+            refreshAllUI();
+            showToast("Jadwal shift tersimpan & disinkronkan ke GAS!");
         };
         function renderDevSection() {
             window.keypasses = mergeWithDefaultKeypasses(window.keypasses);
@@ -2553,9 +2895,32 @@
             onSnapshot(collection(db, "laundry_notifications"), s => { notifications = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
             getDocs(collection(db, "arco_dsp_periods")).then(s => { s.forEach(d => window.periodsData[d.id] = d.data()); refreshAllUI(); }).catch(() => {});
         }
+
+        // Pull latest attendance from Google Apps Script (Spreadsheet)
+        fetchLatestAttendanceFromGas().then(gasGrouped => {
+            if (!gasGrouped) return;
+            Object.entries(gasGrouped).forEach(([pid, grp]) => {
+                window.periodsData[pid] = {
+                    label: window.periodsData[pid]?.label || grp.label,
+                    rows: grp.rows
+                };
+            });
+            saveLocalCore();
+            refreshAllUI();
+        }).catch(() => {});
+
         renderEmployeesUI();
         refreshAllUI();
         if (window.lucide) lucide.createIcons();
+
+        // Hide elegant splash screen smoothly after initial boot
+        setTimeout(() => {
+            const splash = document.getElementById('appSplashScreen');
+            if (splash) {
+                splash.classList.add('splash-hide');
+                setTimeout(() => splash.remove(), 750);
+            }
+        }, 1250);
 
         // ==================== PWA REGISTRATION dan INSTALL ====================
         let deferredInstallPrompt = null;
