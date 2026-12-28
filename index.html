@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="description" content="ARCO DSP — sistem terpadu monitoring kehadiran karyawan, HRD Command Center, SP, Cuti, dan 7 Departemen Site PAMA BRCB.">
     <meta name="theme-color" content="#06111f">
     <meta name="mobile-web-app-capable" content="yes">
@@ -55,7 +55,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Lucide Icons (for HRD module) -->
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -97,11 +97,31 @@
     </script>
 
     <style>
+        /* === NATIVE APP EXPERIENCE === */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        html, body {
+            overscroll-behavior: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        button, a, .nav-item, .mobile-tab-btn {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        button:active, .mobile-tab-btn:active {
+            transform: scale(0.97);
+        }
+
         body {
-            background-color: #f8fafc;
+            background-color: #f4f6fb;
             color: #0f172a;
             overflow-x: hidden;
             min-height: 100vh;
+            min-height: 100dvh;
             perspective: 1400px;
         }
 
@@ -142,7 +162,7 @@
         #loginOverlay.hidden { display: none !important; }
 
         #topAlertBanner {
-            position: fixed; top: 14px; left: 50%;
+            position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%;
             transform: translate(-50%, -140%); z-index: 10100;
             width: min(94vw, 460px);
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
@@ -153,14 +173,14 @@
         #permissionModal {
             position: fixed; inset: 0; z-index: 10020;
             background: rgba(2, 6, 23, 0.86);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
             display: flex; align-items: center; justify-content: center; padding: 1rem;
         }
         #permissionModal.hidden { display: none !important; }
 
         /* SIDEBAR AUTO-HIDE PREMIUM */
         .sidebar {
-            width: 272px;
+            width: 276px;
             transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, background-color 0.3s ease;
             will-change: width, transform;
             box-shadow: 12px 0 38px -18px rgba(15, 23, 42, 0.16);
@@ -173,7 +193,7 @@
                 -webkit-backdrop-filter: blur(16px);
             }
             .sidebar:hover, .sidebar.pinned {
-                width: 272px;
+                width: 276px;
                 box-shadow: 24px 0 60px -12px rgba(15, 23, 42, 0.24), 0 0 28px -8px rgba(79, 70, 229, 0.22);
             }
             .sidebar .nav-text,
@@ -191,20 +211,21 @@
                 opacity: 1; transform: translateX(0); pointer-events: auto;
             }
             .main-content { margin-left: 78px; transition: margin-left 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
-            .sidebar.pinned ~ .main-content { margin-left: 272px; }
+            .sidebar.pinned ~ .main-content { margin-left: 276px; }
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
         .glass-header {
             background:
-                linear-gradient(135deg, rgba(30, 58, 138, 0.96) 0%, rgba(49, 46, 129, 0.95) 50%, rgba(13, 148, 136, 0.92) 100%),
-                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 28px);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 12px 34px -12px rgba(30, 58, 138, 0.5), 0 0 28px -10px rgba(34, 211, 238, 0.3);
+                linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 58, 138, 0.95) 50%, rgba(13, 148, 136, 0.92) 100%),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 28px);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 34px -12px rgba(15, 23, 42, 0.55), 0 0 28px -10px rgba(34, 211, 238, 0.28);
+            padding-top: env(safe-area-inset-top);
         }
         .hacker-grid-subtle {
             background-image:
@@ -230,7 +251,7 @@
             background:
                 radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.42) 0%, transparent 48%),
                 radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.30) 0%, transparent 48%),
-                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.85) 0%, #020617 100%);
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.88) 0%, #020617 100%);
             background-size: 140% 140%; animation: loginBgShift 12s ease-in-out infinite alternate;
         }
         @keyframes loginBgShift { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
@@ -246,6 +267,22 @@
         @keyframes fingerRing { 0% { transform: scale(0.92); opacity: 0.8; } 100% { transform: scale(1.38); opacity: 0; } }
         .finger-ring { animation: fingerRing 2.6s ease-out infinite; }
         .finger-ring-delay { animation-delay: 1.3s; }
+
+        /* Custom Role Selector Dropdown */
+        .role-dropdown-menu {
+            transform-origin: top center;
+            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .role-dropdown-menu.closed {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.97);
+            pointer-events: none;
+        }
+        .role-dropdown-menu.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
 
         #appSplashScreen {
             position: fixed; inset: 0; z-index: 10050;
@@ -273,44 +310,39 @@
         .orbit-ring { animation: orbitSpin 14s linear infinite; }
         @keyframes miniScan { 0% { transform: translateY(-4px); opacity: 0; } 25%, 75% { opacity: 0.95; } 100% { transform: translateY(42px); opacity: 0; } }
         .mini-scanner-beam { animation: miniScan 2.6s ease-in-out infinite; }
-        @keyframes loginFloatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+        @keyframes loginFloatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
         .login-card-float { animation: loginFloatCard 6s ease-in-out infinite; }
         .h7w-watermark { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.28em; }
 
         .luxury-card {
             background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
             border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.14), 0 6px 14px -6px rgba(79, 70, 229, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.10), 0 6px 14px -6px rgba(79, 70, 229, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
         .card-3d {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
             transform-style: preserve-3d;
-            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(79, 70, 229, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(79, 70, 229, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
         .card-3d:hover {
-            transform: translateY(-5px) rotateX(2deg) rotateY(-1deg) translateZ(10px);
-            box-shadow: 0 26px 48px -16px rgba(15, 23, 42, 0.22), 0 10px 22px -8px rgba(79, 70, 229, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-4px) translateZ(8px);
+            box-shadow: 0 24px 44px -16px rgba(15, 23, 42, 0.18), 0 10px 22px -8px rgba(79, 70, 229, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
         }
         .login-card-3d {
             box-shadow: 0 34px 80px -18px rgba(2, 6, 23, 0.9), 0 0 56px -10px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
-        @keyframes fpGlowPulse {
-            0%, 100% { box-shadow: 0 0 22px -2px rgba(56, 189, 248, 0.6), inset 0 0 16px rgba(37, 99, 235, 0.35); }
-            50% { box-shadow: 0 0 38px 4px rgba(37, 99, 235, 0.75), inset 0 0 26px rgba(56, 189, 248, 0.55); }
-        }
-        .fp-glow-box { animation: fpGlowPulse 3s ease-in-out infinite; }
 
         .dept-3d-stage { perspective: 1200px; }
         .dept-3d-card {
             position: relative; transform-style: preserve-3d;
-            transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0px);
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease;
-            box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.18), 0 5px 12px -4px rgba(79, 70, 229, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.14), 0 5px 12px -4px rgba(79, 70, 229, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
             overflow: hidden;
         }
+        .dept-3d-card:hover { transform: translateY(-3px); }
         .dept-3d-card.is-alert { border-color: rgba(244, 63, 94, 0.42); }
-        .dept-3d-depth { position: relative; z-index: 2; transform: translateZ(22px); }
-        .dept-3d-icon { transform: translateZ(34px); box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.32); }
+        .dept-3d-depth { position: relative; z-index: 2; }
+        .dept-3d-icon { box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.28); }
 
         .about-hero-exec {
             background:
@@ -326,20 +358,19 @@
 
         .mobile-bottom-nav, .mobile-nav-backdrop, .mobile-quick-menu { display: none; }
         @media (max-width: 1023px) {
-            body { min-height: 100dvh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); overscroll-behavior-y: contain; }
-            body:not(.is-logged-out) #sidebar { display: flex !important; width: 268px !important; z-index: 100 !important; }
+            body { min-height: 100dvh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+            body:not(.is-logged-out) #sidebar { display: flex !important; width: 272px !important; z-index: 100 !important; }
             .main-content { margin-left: 0 !important; }
 
-            /* PERBAIKAN HEADER MOBILE AGAR TIDAK TERPOTONG */
             header.glass-header {
                 height: auto !important;
-                min-height: 58px !important;
-                padding: 8px 10px !important;
+                min-height: 60px !important;
+                padding: calc(8px + env(safe-area-inset-top)) 10px 8px 10px !important;
                 gap: 8px !important;
                 flex-wrap: nowrap !important;
             }
             header.glass-header #roleBadge {
-                max-width: 140px;
+                max-width: 148px;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
@@ -354,7 +385,7 @@
                 text-overflow: ellipsis;
             }
             header.glass-header #activePeriodSelect {
-                max-width: 112px !important;
+                max-width: 118px !important;
                 padding: 7px 22px 7px 26px !important;
                 font-size: 10px !important;
             }
@@ -364,25 +395,24 @@
             .section-panel.space-y-6 > :not([hidden]) ~ :not([hidden]),
             .section-panel.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem !important; }
             #section-about .about-hero-exec { padding: 1.5rem 1rem 1.75rem !important; border-radius: 0 0 1.5rem 1.5rem !important; margin: -10px -10px 0 !important; }
-            #section-about .about-hero-exec .space-y-7 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem !important; }
 
-            /* FLOATING BOTTOM NAVIGATION (MENGAMBANG ELEGAN) */
+            /* FLOATING NATIVE BOTTOM NAV */
             .mobile-bottom-nav {
                 display: grid !important;
                 grid-template-columns: repeat(5, minmax(0, 1fr));
                 position: fixed;
                 z-index: 85;
-                left: 14px;
-                right: 14px;
+                left: 12px;
+                right: 12px;
                 max-width: 440px;
                 margin: 0 auto;
-                bottom: calc(14px + env(safe-area-inset-bottom));
-                min-height: 60px;
+                bottom: calc(12px + env(safe-area-inset-bottom));
+                min-height: 62px;
                 padding: 6px;
                 border: 1px solid rgba(255, 255, 255, 0.22);
                 border-radius: 26px;
-                background: rgba(15, 23, 42, 0.88);
-                box-shadow: 0 18px 42px -10px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.14) inset;
+                background: rgba(15, 23, 42, 0.90);
+                box-shadow: 0 18px 42px -10px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.14) inset;
                 backdrop-filter: blur(22px);
                 -webkit-backdrop-filter: blur(22px);
             }
@@ -409,9 +439,9 @@
             .mobile-nav-backdrop { display: block; position: fixed; inset: 0; z-index: 89; background: rgba(15, 23, 42, .45); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
             .mobile-quick-menu {
                 display: block; position: fixed; z-index: 95;
-                left: 14px; right: 14px; max-width: 440px; margin: 0 auto;
+                left: 12px; right: 12px; max-width: 440px; margin: 0 auto;
                 bottom: calc(84px + env(safe-area-inset-bottom));
-                max-height: min(74dvh, 580px); overflow-y: auto; padding: 14px;
+                max-height: min(76dvh, 600px); overflow-y: auto; padding: 14px;
                 border: 1px solid #e2e8f0; border-radius: 24px; background: rgba(255, 255, 255, 0.98);
                 box-shadow: 0 24px 60px -20px rgba(15, 23, 42, .38);
                 transform: translateY(14px); opacity: 0; pointer-events: none; transition: all .22s ease;
@@ -420,20 +450,19 @@
             body.mobile-menu-open .mobile-quick-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
             .mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
             .mobile-menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-            .mobile-menu-link { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 7px 8px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; text-align: left; font: 700 11px/1.2 Inter, sans-serif; }
+            .mobile-menu-link { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 7px 10px; border-radius: 12px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; text-align: left; font: 700 11px/1.2 Inter, sans-serif; }
             .mobile-menu-link i { color: #4f46e5; font-size: 18px; flex: 0 0 auto; }
-            .mobile-menu-link small { display: block; color: #64748b; font-size: 9px; font-weight: 500; margin-top: 2px; }
             .mobile-menu-link.danger { border-color: #fecdd3; background: #fff1f2; color: #be123c; }
         }
     </style>
 </head>
-<body class="is-logged-out antialiased selection:bg-brand-100 selection:text-brand-900">
+<body class="is-logged-out selection:bg-brand-100 selection:text-brand-900">
 
     <!-- TOP SCREEN FLOATING NOTIFICATION BANNER -->
     <div id="topAlertBanner" class="rounded-2xl bg-slate-950/95 border border-sky-400/50 text-white shadow-[0_20px_50px_-10px_rgba(2,6,23,0.9)] p-4 backdrop-blur-xl">
         <div class="flex items-start gap-3">
             <div id="topAlertIconBox" class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shrink-0">
-                <i id="topAlertIcon" class="ph-fill ph-bell-ringing text-xl text-white"></i>
+                <i id="topAlertIcon" class="ph-fill ph-info text-xl text-white"></i>
             </div>
             <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between gap-2">
@@ -480,7 +509,7 @@
         </div>
     </div>
 
-    <!-- PERMISSION MODAL -->
+    <!-- PERMISSION MODAL (TANPA ALARM, LOKASI TETAP AKTIF) -->
     <div id="permissionModal" class="hidden">
         <div class="login-card-3d relative w-full max-w-[440px] rounded-3xl p-[1.5px] bg-gradient-to-br from-sky-400/80 via-blue-600/40 to-emerald-400/70">
             <div class="relative bg-slate-950/95 rounded-[calc(1.5rem-1.5px)] p-6 sm:p-7 space-y-5 overflow-hidden text-white">
@@ -489,12 +518,12 @@
                         <i class="ph-duotone ph-shield-checkered text-4xl text-sky-300"></i>
                     </div>
                     <h2 class="font-display font-extrabold text-xl tracking-tight">Izin Akses Sistem</h2>
-                    <p class="text-xs text-slate-300 leading-relaxed">Aktifkan izin agar notifikasi sistem, alarm briefing <strong>07:00 WITA</strong>, dan lokasi aktif optimal.</p>
+                    <p class="text-xs text-slate-300 leading-relaxed">Aktifkan izin agar notifikasi sistem dan <strong>lokasi GPS</strong> aktif optimal untuk pemetaan perangkat secara real-time.</p>
                 </div>
                 <div class="space-y-3">
                     <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-sky-400/20">
-                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="ph-duotone ph-bell-ringing text-xl"></i></div>
-                        <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Notifikasi Layar Atas</p><p class="text-[11px] text-slate-400">Terima pengingat briefing pagi.</p></div>
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="ph-duotone ph-bell text-xl"></i></div>
+                        <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Notifikasi Sistem</p><p class="text-[11px] text-slate-400">Terima pembaruan status &amp; info penting.</p></div>
                         <span id="permBadgeNotif" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-800 text-slate-300">MENUNGGU</span>
                     </div>
                     <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-emerald-400/20">
@@ -502,33 +531,28 @@
                         <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Lokasi GPS (Online)</p><p class="text-[11px] text-slate-400">Terintegrasi Google Maps.</p></div>
                         <span id="permBadgeGeo" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-800 text-slate-300">MENUNGGU</span>
                     </div>
-                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white/5 border border-amber-400/20">
-                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0"><i class="ph-duotone ph-vibrate text-xl"></i></div>
-                        <div class="flex-1 min-w-0"><p class="text-xs font-bold text-white">Dering &amp; Getar 07:00 WITA</p><p class="text-[11px] text-slate-400">Alarm audio &amp; getar setiap pagi.</p></div>
-                        <span id="permBadgeAudio" class="text-[10px] font-mono px-2 py-1 rounded-lg bg-slate-800 text-slate-300">SIAP</span>
-                    </div>
                 </div>
                 <div class="flex flex-col gap-2 pt-1">
-                    <button onclick="requestAllAppPermissions()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2"><i class="ph-bold ph-check-circle text-lg"></i><span>Izinkan Semua &amp; Aktifkan</span></button>
+                    <button onclick="requestAllAppPermissions()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2"><i class="ph-bold ph-check-circle text-lg"></i><span>Izinkan &amp; Aktifkan Lokasi</span></button>
                     <button onclick="closePermissionModal()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold">Lanjutkan Tanpa Mengubah</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- LOGIN OVERLAY -->
+    <!-- LOGIN OVERLAY DENGAN DROPDOWN "MASUK SEBAGAI" -->
     <div id="loginOverlay" class="login-bg fixed inset-0 z-[9999] flex items-center justify-center p-4">
         <div class="login-grid-overlay fixed inset-0 opacity-75"></div>
-        <div class="login-card-3d login-card-float relative w-full max-w-[420px] rounded-3xl p-[1.5px] bg-gradient-to-br from-sky-400/70 via-blue-500/30 to-indigo-600/70">
-            <div class="relative bg-gradient-to-b from-slate-900/95 via-[#071124]/95 to-slate-950/98 rounded-[calc(1.5rem-1.5px)] p-6 sm:p-8 space-y-5 overflow-hidden backdrop-blur-xl">
-                <div class="text-center space-y-4">
-                    <div class="relative w-24 h-24 mx-auto">
+        <div class="login-card-3d login-card-float relative w-full max-w-[430px] rounded-3xl p-[1.5px] bg-gradient-to-br from-sky-400/70 via-blue-500/30 to-indigo-600/70">
+            <div class="relative bg-gradient-to-b from-slate-900/95 via-[#071124]/95 to-slate-950/98 rounded-[calc(1.5rem-1.5px)] p-6 sm:p-8 space-y-5 overflow-visible backdrop-blur-xl">
+                <div class="text-center space-y-3">
+                    <div class="relative w-20 h-20 mx-auto">
                         <div class="finger-ring absolute inset-0 rounded-full border border-sky-400/60 pointer-events-none"></div>
                         <div class="finger-ring finger-ring-delay absolute inset-0 rounded-full border border-blue-400/50 pointer-events-none"></div>
                         <div class="orbit-ring absolute -inset-1.5 rounded-full border border-dashed border-sky-400/40 pointer-events-none"></div>
-                        <div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 p-[2px] shadow-xl">
+                        <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 p-[2px] shadow-xl">
                             <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center relative overflow-hidden">
-                                <svg class="w-16 h-16 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <svg class="w-12 h-12 text-sky-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M50 8C29 8 13 24 13 46c0 16 4 30 12 42" opacity="0.45"/>
                                     <path d="M50 8c21 0 37 16 37 38 0 10-2 20-5 28" opacity="0.45"/>
                                     <path d="M21 44c0-16 13-29 29-29s29 13 29 29c0 18-5 32-13 44" opacity="0.7"/>
@@ -541,12 +565,59 @@
                             </div>
                         </div>
                     </div>
-                    <div class="pt-1">
-                        <h1 class="font-display font-extrabold text-4xl text-white tracking-tight">ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300">DSP</span></h1>
-                        <p class="text-[11px] font-mono tracking-[0.2em] uppercase text-sky-300/75 mt-1">Biometric &amp; HRD Executive Portal</p>
+                    <div>
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-indigo-300">DSP</span></h1>
+                        <p class="text-[10px] font-mono tracking-[0.2em] uppercase text-sky-300/75 mt-1">Biometric &amp; HRD Executive Portal</p>
                     </div>
                 </div>
                 <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <!-- CUSTOM DROPDOWN: MASUK SEBAGAI -->
+                    <div class="relative z-20">
+                        <label class="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-slate-300 mb-2">
+                            <span>Masuk Sebagai</span>
+                            <span class="text-emerald-400 text-[9px] flex items-center gap-1"><i class="ph-bold ph-user-circle-check"></i> PILIH PERAN</span>
+                        </label>
+                        <input type="hidden" id="loginRoleSelect" value="DEV">
+                        <button type="button" id="roleDropdownTrigger" onclick="toggleRoleDropdown()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/95 border border-sky-400/35 hover:border-sky-400 text-left flex items-center justify-between gap-3 transition-all">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span id="selectedRoleIconBox" class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-white shrink-0 shadow-md">
+                                    <i id="selectedRoleIcon" class="ph-duotone ph-terminal-window text-lg"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p id="selectedRoleLabel" class="text-sm font-bold text-white truncate">Developer</p>
+                                    <p id="selectedRoleSub" class="text-[10px] text-sky-300/80 truncate">Otoritas Penuh &amp; Monitoring</p>
+                                </div>
+                            </div>
+                            <i id="roleDropdownCaret" class="ph-bold ph-caret-down text-sky-300 text-base transition-transform duration-200"></i>
+                        </button>
+                        <div id="roleDropdownMenu" class="role-dropdown-menu closed absolute left-0 right-0 mt-2 rounded-2xl bg-[#0b1528] border border-sky-400/40 shadow-[0_24px_56px_-12px_rgba(2,6,23,0.95)] p-1.5 space-y-1 max-h-64 overflow-y-auto">
+                            <button type="button" onclick="selectLoginRole('DEV', 'Developer', 'Otoritas Penuh & Monitoring', 'ph-terminal-window', 'from-indigo-500 to-sky-500')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-terminal-window text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">Developer</p><p class="text-[10px] text-slate-300">Otoritas Penuh &amp; Monitoring</p></div>
+                            </button>
+                            <button type="button" onclick="selectLoginRole('PJO', 'PJO', 'Penanggung Jawab Operasional', 'ph-crown', 'from-amber-500 to-orange-600')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-crown text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">PJO</p><p class="text-[10px] text-slate-300">Penanggung Jawab Operasional</p></div>
+                            </button>
+                            <button type="button" onclick="selectLoginRole('ADMIN', 'Admin', 'Administrasi & HRD Utama', 'ph-user-gear', 'from-emerald-500 to-teal-600')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-user-gear text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">Admin</p><p class="text-[10px] text-slate-300">Administrasi &amp; HRD Utama</p></div>
+                            </button>
+                            <button type="button" onclick="selectLoginRole('PIC_LAUNDRY', 'PIC Laundry', 'Lingkup Dept Laundry', 'ph-t-shirt', 'from-violet-500 to-purple-600')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-t-shirt text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">PIC Laundry</p><p class="text-[10px] text-slate-300">Khusus Departemen Laundry</p></div>
+                            </button>
+                            <button type="button" onclick="selectLoginRole('PIC_KITCHEN', 'PIC Kitchen', 'Bakery & Cook', 'ph-cooking-pot', 'from-rose-500 to-orange-500')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-cooking-pot text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">PIC Kitchen</p><p class="text-[10px] text-slate-300">Khusus Bakery &amp; Cook</p></div>
+                            </button>
+                            <button type="button" onclick="selectLoginRole('PIC_PRODUCT', 'PIC Product', 'Waitress & Packer', 'ph-package', 'from-cyan-500 to-blue-600')" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-[#142544] text-left transition-colors">
+                                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shrink-0"><i class="ph-duotone ph-package text-base"></i></span>
+                                <div><p class="text-xs font-bold text-white">PIC Product</p><p class="text-[10px] text-slate-300">Khusus Waitress &amp; Packer</p></div>
+                            </button>
+                        </div>
+                    </div>
+
                     <div>
                         <label for="keypassInput" class="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-slate-300 mb-2">
                             <span>Keypass Akses</span>
@@ -558,7 +629,7 @@
                                 class="w-full pl-11 pr-11 py-3 rounded-xl bg-slate-950/90 border border-sky-400/25 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
                             <button type="button" onclick="toggleKeypassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-300 p-1"><i id="eyeIcon" class="ph-bold ph-eye text-lg"></i></button>
                         </div>
-                        <p id="loginError" class="hidden text-xs font-semibold text-rose-400 mt-2 flex items-center gap-1.5"><i class="ph-fill ph-warning-circle"></i><span>Keypass tidak valid atau sedang dinonaktifkan.</span></p>
+                        <p id="loginError" class="hidden text-xs font-semibold text-rose-400 mt-2 flex items-center gap-1.5"><i class="ph-fill ph-warning-circle"></i><span id="loginErrorText">Keypass tidak valid atau tidak sesuai dengan pilihan "Masuk Sebagai".</span></p>
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2"><i class="ph-bold ph-sign-in text-lg"></i><span>Masuk ke Sistem</span></button>
                 </form>
@@ -603,13 +674,14 @@
                 <button onclick="switchSection('hrd-input-cuti')" id="nav-hrd-input-cuti" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-calendar-plus text-2xl flex-shrink-0 text-emerald-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Input Cuti</span></button>
                 <button onclick="switchSection('hrd-history-punishment')" id="nav-hrd-history-punishment" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-clock-counter-clockwise text-2xl flex-shrink-0 text-amber-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">History SP</span></button>
                 <button onclick="switchSection('hrd-history-cuti')" id="nav-hrd-history-cuti" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-calendar-check text-2xl flex-shrink-0 text-emerald-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">History Cuti</span></button>
-                <button onclick="switchSection('hrd-employees')" id="nav-hrd-employees" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-users text-2xl flex-shrink-0 text-indigo-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Daftar Karyawan (7 Dept)</span></button>
+                <button onclick="switchSection('hrd-employees')" id="nav-hrd-employees" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-users text-2xl flex-shrink-0 text-indigo-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Daftar Karyawan</span></button>
 
                 <p class="nav-group-label px-3.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Manajemen</p>
                 <button onclick="switchSection('upload')" id="nav-upload" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-upload-simple text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Upload Data ARCO</span></button>
                 <button onclick="switchSection('raw')" id="nav-raw" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-database text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Data Mentah</span></button>
                 <button onclick="switchSection('settings')" id="nav-settings" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-gear-six text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Pengaturan Jam</span></button>
                 <button onclick="switchSection('dev')" id="nav-dev" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-shield-check text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Panel Developer</span></button>
+                <button onclick="switchSection('guide')" id="nav-guide" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-book-open-text text-2xl flex-shrink-0 text-amber-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Buku Panduan</span></button>
                 <button onclick="switchSection('about')" id="nav-about" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-info text-2xl flex-shrink-0 text-sky-600"></i><span class="nav-text ml-3.5 font-semibold text-sm">Tentang Aplikasi</span></button>
             </nav>
         </div>
@@ -648,7 +720,7 @@
                 </button>
                 <div class="relative group shrink-0">
                     <i class="ph-duotone ph-calendar-check absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-cyan-300 text-sm sm:text-base pointer-events-none"></i>
-                    <select id="activePeriodSelect" onchange="handlePeriodChange(this.value)" class="appearance-none bg-slate-950/90 border border-cyan-400/30 rounded-xl pl-7 sm:pl-9 pr-6 sm:pr-8 py-2 text-[10px] sm:text-sm font-mono font-semibold text-cyan-100 focus:outline-none cursor-pointer max-w-[115px] sm:max-w-none truncate"></select>
+                    <select id="activePeriodSelect" onchange="handlePeriodChange(this.value)" class="appearance-none bg-slate-950/90 border border-cyan-400/30 rounded-xl pl-7 sm:pl-9 pr-6 sm:pr-8 py-2 text-[10px] sm:text-sm font-mono font-semibold text-cyan-100 focus:outline-none cursor-pointer max-w-[118px] sm:max-w-none truncate"></select>
                     <i class="ph-bold ph-caret-down absolute right-2 top-1/2 -translate-y-1/2 text-cyan-400 pointer-events-none text-[10px] sm:text-xs"></i>
                 </div>
             </div>
@@ -668,8 +740,8 @@
                     </div>
                 </div>
                 <div id="picNoticeBanner" class="hidden p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center gap-3 text-indigo-900">
-                    <i class="ph-duotone ph-shield-check text-2xl text-brand-600"></i>
-                    <p class="text-xs sm:text-sm font-medium">Mode <strong>PIC</strong>: Tidak dapat menarik/mengexport data.</p>
+                    <i class="ph-duotone ph-shield-check text-2xl text-brand-600 shrink-0"></i>
+                    <p id="picNoticeText" class="text-xs sm:text-sm font-medium">Mode <strong>PIC</strong>: Hanya menampilkan anggota lingkup departemen Anda. Tidak dapat mengubah data mentah maupun menarik/export data.</p>
                 </div>
                 <div class="grid grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-5">
                     <div class="card-3d bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80"><span class="text-[10px] sm:text-xs font-bold uppercase text-slate-500">Total Hadir</span><h3 id="kpiHadir" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-500 mt-1"><span id="kpiTotalKaryawan" class="font-bold text-slate-700">0</span> Karyawan</p></div>
@@ -775,29 +847,39 @@
                 </div>
             </section>
 
-            <!-- DEV PANEL -->
+            <!-- DEV PANEL (OTORITAS PENUH DEVELOPER) -->
             <section id="section-dev" class="section-panel hidden space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-slate-900 to-indigo-950 text-white border border-sky-400/30"><div class="flex items-center justify-between"><p class="text-[10px] font-mono uppercase tracking-widest text-sky-300">Pengguna Online</p><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 core-led"></span></div><h3 id="devOnlineCount" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Aktif 3 menit terakhir</p></div>
-                    <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-emerald-950 to-slate-900 text-white border border-emerald-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-emerald-300">Terinstall (PWA)</p><h3 id="devInstalledCount" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Mode aplikasi</p></div>
-                    <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-amber-950 to-slate-900 text-white border border-amber-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-amber-300">Alarm Briefing</p><h3 class="font-display font-extrabold text-2xl mt-2 num-tabular">07:00 WITA</h3><button onclick="triggerBriefingAlarm(true)" class="mt-2 px-3 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-bold">Uji Dering &amp; Getar</button></div>
+                    <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-emerald-950 to-slate-900 text-white border border-emerald-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-emerald-300">Terinstall di HP (Real)</p><h3 id="devInstalledCount" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Deteksi Standalone / PWA</p></div>
+                    <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-sky-950 to-slate-900 text-white border border-cyan-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">Total Log Aktivitas</p><h3 id="devActivityTotal" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Pantauan real-time keypass</p></div>
                 </div>
                 <div class="luxury-card rounded-2xl p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3"><h3 class="font-display font-bold text-slate-900 text-base">Monitoring Pengguna Online &amp; Lokasi Google Maps</h3><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">LIVE SYNC</span></div>
-                    <div class="overflow-x-auto border rounded-2xl"><table class="w-full text-left text-xs"><thead class="bg-slate-900 text-slate-200 font-mono text-[10px] uppercase"><tr><th class="p-3">Pengguna / Role</th><th class="p-3">Status</th><th class="p-3">Install</th><th class="p-3">Perangkat</th><th class="p-3 text-right">Lokasi</th></tr></thead><tbody id="devPresenceTableBody" class="divide-y"></tbody></table></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3"><h3 class="font-display font-bold text-slate-900 text-base">Monitoring Pengguna Online, Status Install Real &amp; Lokasi Maps</h3><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">LIVE SYNC</span></div>
+                    <div class="overflow-x-auto border rounded-2xl"><table class="w-full text-left text-xs"><thead class="bg-slate-900 text-slate-200 font-mono text-[10px] uppercase"><tr><th class="p-3">Pengguna / Role</th><th class="p-3">Status</th><th class="p-3">Install di HP</th><th class="p-3">Perangkat</th><th class="p-3 text-right">Lokasi</th></tr></thead><tbody id="devPresenceTableBody" class="divide-y"></tbody></table></div>
                 </div>
                 <div class="luxury-card rounded-2xl p-5 space-y-5">
-                    <h3 class="font-display font-bold text-slate-900 text-lg">Manajemen Keypass &amp; Log Akses</h3>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-slate-900 text-lg">Manajemen &amp; Ubah Keypass (Developer Master)</h3>
+                        <span class="text-[11px] font-mono text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg font-bold">Full Control</span>
+                    </div>
                     <form onsubmit="addNewKeypass(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-slate-50 p-3 rounded-2xl border">
-                        <input id="newKpCode" type="text" required placeholder="Kode Keypass" class="px-3 py-2 rounded-xl border bg-white text-xs font-semibold">
-                        <input id="newKpLabel" type="text" required placeholder="Label" class="px-3 py-2 rounded-xl border bg-white text-xs">
-                        <select id="newKpRole" class="px-3 py-2 rounded-xl border bg-white text-xs font-semibold"><option value="ADMIN">ADMIN</option><option value="PIC">PIC</option><option value="DEV">DEV</option></select>
+                        <input id="newKpCode" type="text" required placeholder="Kode Keypass Baru" class="px-3 py-2 rounded-xl border bg-white text-xs font-semibold">
+                        <input id="newKpLabel" type="text" required placeholder="Label (mis. PIC Baru)" class="px-3 py-2 rounded-xl border bg-white text-xs">
+                        <select id="newKpRole" class="px-3 py-2 rounded-xl border bg-white text-xs font-semibold">
+                            <option value="ADMIN">ADMIN</option>
+                            <option value="PJO">PJO</option>
+                            <option value="PIC_LAUNDRY">PIC LAUNDRY</option>
+                            <option value="PIC_KITCHEN">PIC KITCHEN</option>
+                            <option value="PIC_PRODUCT">PIC PRODUCT</option>
+                            <option value="DEV">DEV</option>
+                        </select>
                         <button type="submit" class="bg-slate-900 text-white rounded-xl text-xs font-bold px-3 py-2">Tambah Keypass</button>
                     </form>
-                    <div class="overflow-x-auto border rounded-2xl"><table class="w-full text-left text-xs"><tbody id="keypassTableBody" class="divide-y"></tbody></table></div>
+                    <div class="overflow-x-auto border rounded-2xl"><table class="w-full text-left text-xs"><thead class="bg-slate-100 text-slate-600 font-mono text-[10px] uppercase"><tr><th class="p-3">Kode Keypass</th><th class="p-3">Label</th><th class="p-3">Peran</th><th class="p-3">Status</th><th class="p-3 text-right">Aksi Developer</th></tr></thead><tbody id="keypassTableBody" class="divide-y"></tbody></table></div>
                     <div class="pt-4 border-t space-y-3">
-                        <div class="flex justify-between items-center"><h4 class="font-display font-bold text-sm">Log Akses Web Realtime</h4><div class="flex items-center gap-2"><span id="accessLogCountBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 font-mono text-[10px] font-bold">0 Akses</span><button onclick="clearAccessLogs()" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold">Bersihkan</button></div></div>
-                        <div class="overflow-x-auto max-h-64 border rounded-2xl"><table class="w-full text-left text-xs font-mono"><tbody id="devAccessLogBody" class="divide-y"></tbody></table></div>
+                        <div class="flex justify-between items-center"><h4 class="font-display font-bold text-sm">Log Aktivitas Seluruh Keypass (Real-Time)</h4><div class="flex items-center gap-2"><span id="accessLogCountBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-cyan-300 font-mono text-[10px] font-bold">0 Aktivitas</span><button onclick="clearAccessLogs()" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold">Bersihkan</button></div></div>
+                        <div class="overflow-x-auto max-h-72 border rounded-2xl"><table class="w-full text-left text-xs font-mono"><thead class="bg-slate-100 text-slate-600 text-[10px] uppercase"><tr><th class="p-2">Tanggal</th><th class="p-2">Jam</th><th class="p-2">Akun / Label</th><th class="p-2">Peran</th><th class="p-2">Aktivitas</th></tr></thead><tbody id="devAccessLogBody" class="divide-y"></tbody></table></div>
                     </div>
                 </div>
             </section>
@@ -808,8 +890,8 @@
                     <div class="relative px-5 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div><span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-cyan-100">ARCO DSP</span><h3 class="font-heading font-extrabold text-xl sm:text-2xl mt-1">Monitoring Sanksi, Cuti dan Departemen</h3></div>
                         <div class="flex items-center gap-2.5 shrink-0">
-                            <div class="px-4 py-2 rounded-2xl bg-white/15 border border-white/25 text-center"><p class="text-[9px] font-mono uppercase text-cyan-100">Dept</p><p class="font-heading font-extrabold text-lg">7</p></div>
-                            <div class="px-4 py-2 rounded-2xl bg-white/15 border border-white/25 text-center"><p class="text-[9px] font-mono uppercase text-cyan-100">Karyawan</p><p id="hero-total-emp" class="font-heading font-extrabold text-lg">80</p></div>
+                            <div class="px-4 py-2 rounded-2xl bg-white/15 border border-white/25 text-center"><p class="text-[9px] font-mono uppercase text-cyan-100">Dept</p><p id="hero-total-dept" class="font-heading font-extrabold text-lg">7</p></div>
+                            <div class="px-4 py-2 rounded-2xl bg-white/15 border border-white/25 text-center"><p class="text-[9px] font-mono uppercase text-cyan-100">Karyawan</p><p id="hero-total-emp" class="font-heading font-extrabold text-lg">7</p></div>
                         </div>
                     </div>
                 </div>
@@ -910,8 +992,8 @@
             <section id="section-hrd-employees" class="section-panel hidden space-y-4">
                 <div class="luxury-card rounded-2xl p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b">
-                        <h3 class="font-heading font-bold text-slate-900 text-lg">Daftar Karyawan (7 Departemen)</h3>
-                        <form onsubmit="handleAddEmployee(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <h3 class="font-heading font-bold text-slate-900 text-lg">Daftar Karyawan</h3>
+                        <form id="formAddEmployee" onsubmit="handleAddEmployee(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <input type="text" id="newEmployeeName" required placeholder="Nama karyawan..." class="px-3 py-2 rounded-xl border text-xs">
                             <select id="newEmployeeDept" class="px-3 py-2 rounded-xl border text-xs bg-white">
                                 <option value="SITE GENERAL SUPPORT">SITE GENERAL SUPPORT</option><option value="COOK & BAKERY">COOK &amp; BAKERY</option>
@@ -926,72 +1008,246 @@
                 </div>
             </section>
 
+            <!-- BUKU PANDUAN PENGGUNA (DETAIL FITUR, KEGUNAAN, CARA PAKAI & BATASAN PIC) -->
+            <section id="section-guide" class="section-panel hidden space-y-6">
+                <div class="about-hero-exec rounded-3xl p-6 sm:p-10 text-white space-y-3 relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-bold uppercase tracking-widest">
+                        <i class="ph-bold ph-book-open-text"></i> Dokumentasi Resmi ARCO DSP
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">Buku Panduan Pengguna</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                        Panduan lengkap mengenai fitur, kegunaan, langkah penggunaan setiap modul di dalam <strong>ARCO DSP</strong>, serta ketentuan akses dan batasan khusus pada <strong>Mode PIC</strong>.
+                    </p>
+                </div>
+
+                <!-- 1. FITUR UTAMA & CARA MENGGUNAKAN -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-indigo-100 text-brand-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-sign-in text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">1. Cara Masuk &amp; Memilih Peran</h4>
+                                <p class="text-[11px] text-slate-500">Sistem autentikasi berbasis peran &amp; keypass rahasia</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Setiap pengguna diberikan kode <strong>Keypass</strong> pribadi yang bersifat <strong>rahasia</strong> sesuai jabatan atau departemen masing-masing. Untuk masuk ke dalam sistem:
+                        </p>
+                        <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-4 leading-relaxed">
+                            <li>Pilih peran Anda pada dropdown <strong>"Masuk Sebagai"</strong> (<em>Developer, PJO, Admin, PIC Laundry, PIC Kitchen,</em> atau <em>PIC Product</em>).</li>
+                            <li>Masukkan kode Keypass resmi yang telah diberikan oleh manajemen / Developer.</li>
+                            <li>Klik <strong>Masuk ke Sistem</strong>. Apabila peran yang dipilih tidak sesuai dengan Keypass yang dimasukkan, sistem akan menolak akses secara otomatis.</li>
+                            <li>Setelah selesai bekerja, gunakan tombol <strong>Keluar / Ganti Akun</strong> untuk menjaga kerahasiaan data.</li>
+                        </ol>
+                    </div>
+
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-squares-four text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">2. Dashboard Absensi &amp; Periode Cut-Off</h4>
+                                <p class="text-[11px] text-slate-500">Ringkasan visual kehadiran &amp; kedisiplinan harian</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>Kegunaan:</strong> Memantau total kehadiran, jumlah karyawan tepat waktu, terlambat, serta skor <em>On-Time Rate</em> secara real-time.
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Periode Cut-Off:</strong> Gunakan dropdown tanggal di pojok kanan atas untuk berpindah antar periode <strong>26 bulan sebelumnya s/d 25 bulan berjalan</strong> (tersedia hingga Desember 2030).</li>
+                            <li><strong>Grafik Tren &amp; Rasio:</strong> Seluruh grafik dan angka KPI otomatis berubah mengikuti periode dan lingkup departemen pengguna.</li>
+                            <li><strong>Terlambat &amp; Tepat Waktu:</strong> Buka menu ini untuk melihat rekap frekuensi dan akumulasi menit keterlambatan karyawan.</li>
+                        </ul>
+                    </div>
+
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-shield-warning text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">3. HRD Command Center</h4>
+                                <p class="text-[11px] text-slate-500">Pusat monitoring Sanksi (SP), Konseling &amp; Cuti</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>Kegunaan:</strong> Memudahkan pengawasan status disiplin dan cuti di seluruh departemen secara terpusat.
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Kartu Status (SP 1, SP 2, SP 3, Konseling, Cuti):</strong> Klik kartu mana saja untuk menampilkan daftar nama karyawan pada kategori tersebut.</li>
+                            <li><strong>Peringatan Langganan Punishment:</strong> Banner merah muncul otomatis apabila terdapat karyawan yang tercatat menerima sanksi 2 kali atau lebih.</li>
+                            <li><strong>Kartu Departemen:</strong> Klik kartu departemen untuk melihat rincian pelanggaran, masa berlaku, dan lampiran bukti digital.</li>
+                        </ul>
+                    </div>
+
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-warning-octagon text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">4. Input Punishment (SP) &amp; Input Cuti</h4>
+                                <p class="text-[11px] text-slate-500">Pencatatan cepat terintegrasi dengan lampiran bukti</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>Cara Menggunakan:</strong>
+                        </p>
+                        <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-4 leading-relaxed">
+                            <li>Buka menu <strong>Input Punishment</strong> atau <strong>Input Cuti</strong>.</li>
+                            <li>Pilih nama karyawan, tentukan jenis sanksi/cuti, lalu isi keterangan dan tanggal berlaku.</li>
+                            <li>Unggah <strong>Foto Situasi</strong> atau <strong>Bukti Surat / Dokumen Pendukung</strong> (opsional) untuk arsip digital.</li>
+                            <li>Tekan tombol simpan agar data langsung tercatat pada <strong>History SP</strong> / <strong>History Cuti</strong> dan meneruskan notifikasi ke HRD.</li>
+                        </ol>
+                    </div>
+
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0"><i class="ph-duotone ph-clock-counter-clockwise text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">5. Riwayat Data, Kotak Masuk &amp; Pencarian</h4>
+                                <p class="text-[11px] text-slate-500">Akses cepat arsip SP, Cuti, dan notifikasi HRD</p>
+                            </div>
+                        </div>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>History SP &amp; History Cuti:</strong> Gunakan kolom pencarian untuk memfilter berdasarkan nama karyawan, departemen, atau jenis pelanggaran/cuti.</li>
+                            <li><strong>Lampiran Drive:</strong> Klik tombol <em>Surat</em>, <em>Situasi</em>, atau <em>Lihat Foto/Dok</em> untuk membuka bukti digital di tab baru.</li>
+                            <li><strong>Kotak Masuk HRD:</strong> Menampilkan pemberitahuan masuk. Pengguna dengan kewenangan admin dapat menandai semua pesan sebagai telah dibaca.</li>
+                        </ul>
+                    </div>
+
+                    <div class="luxury-card rounded-2xl p-5 sm:p-6 space-y-3">
+                        <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+                            <span class="w-11 h-11 rounded-xl bg-slate-200 text-slate-800 flex items-center justify-center shrink-0"><i class="ph-duotone ph-sliders-horizontal text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-slate-900 text-base">6. Pengelolaan Data (Admin &amp; Developer)</h4>
+                                <p class="text-[11px] text-slate-500">Pengaturan jam kerja, impor, dan ekspor laporan</p>
+                            </div>
+                        </div>
+                        <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong>Upload Data ARCO:</strong> Digunakan untuk mengimpor file absensi (.xlsx / .csv) sesuai format template ke dalam sistem.</li>
+                            <li><strong>Data Mentah (Raw Vault):</strong> Menyimpan arsip baris data mentah hasil unggahan untuk keperluan audit internal.</li>
+                            <li><strong>Pengaturan Jam Shift:</strong> Mengatur jadwal masuk shift dan batas toleransi keterlambatan (dalam menit).</li>
+                            <li><strong>Ekspor Laporan:</strong> Admin, PJO, dan Developer dapat menarik laporan dalam format <strong>CSV, Excel,</strong> maupun <strong>PDF</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. BATASAN KHUSUS MODE PIC -->
+                <div class="rounded-3xl border-2 border-rose-200 bg-gradient-to-br from-rose-50 via-white to-orange-50/60 p-6 sm:p-7 space-y-4 shadow-sm">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="w-11 h-11 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-md"><i class="ph-duotone ph-lock-key text-2xl"></i></span>
+                        <div>
+                            <h4 class="font-display font-extrabold text-rose-900 text-lg">Ketentuan &amp; Batasan dalam Mode PIC</h4>
+                            <p class="text-xs text-rose-700/90">Berlaku untuk seluruh akun PIC (PIC Laundry, PIC Kitchen, dan PIC Product)</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1">
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-users-three text-rose-600"></i> Isolasi Lingkup Departemen</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">PIC <strong>hanya dapat melihat data anggota</strong> di dalam lingkup departemennya sendiri (termasuk kehadiran, jam tapping, sanksi/SP, dan cuti).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-prohibit text-rose-600"></i> Dilarang Ubah Data Mentah</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Akses ke menu <strong>Upload Data ARCO</strong> dan <strong>Data Mentah (Raw Vault)</strong> dikunci sepenuhnya agar integritas data tetap terjaga.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-file-lock text-rose-600"></i> Tidak Dapat Menarik Data</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Fitur ekspor/tarik data (<strong>CSV, Excel, dan PDF</strong>) dinonaktifkan secara otomatis pada seluruh akun mode PIC.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-eye text-rose-600"></i> Mode Lihat pada Riwayat</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Pada halaman <strong>History SP</strong> dan <strong>History Cuti</strong>, PIC hanya dapat melihat data dan membuka bukti (<em>View Only</em>), tanpa tombol hapus.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-user-minus text-rose-600"></i> Tidak Dapat Ubah Daftar Karyawan</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Formulir tambah dan tombol hapus karyawan disembunyikan untuk akun PIC. Perubahan data karyawan dilakukan melalui Admin.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-rose-100 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-900 flex items-center gap-1.5"><i class="ph-fill ph-shield-check text-rose-600"></i> Pengawasan Aktivitas</p>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">Setiap aktivitas login, input data, dan perubahan yang dilakukan di dalam aplikasi dicatat secara otomatis untuk keperluan audit.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- ABOUT -->
             <section id="section-about" class="section-panel hidden space-y-6">
-                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-exec text-white rounded-b-[2.5rem] border-b border-x border-sky-400/30 overflow-hidden p-8 sm:p-12 text-center">
-                    <div class="relative z-10 max-w-4xl mx-auto space-y-7">
-                        <div class="fp-emblem-exec w-20 h-20 mx-auto rounded-full border border-sky-400/50 flex items-center justify-center"><i class="ph-duotone ph-fingerprint text-4xl text-sky-300"></i></div>
-                        <div class="space-y-2">
-                            <p class="text-[10px] font-mono uppercase tracking-[0.3em] text-sky-300/85">Four-Core Executive Architecture &bull; Site PAMA BRCB</p>
-                            <h3 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight">ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span></h3>
-                            <p class="text-xs sm:text-sm font-mono text-sky-200/80 uppercase tracking-[0.18em]">Integrated Attendance &amp; HRD Command Center</p>
+                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-exec text-white rounded-b-[2.5rem] border-b border-x border-sky-400/30 overflow-hidden p-7 sm:p-12 text-center">
+                    <div class="relative z-10 max-w-5xl mx-auto space-y-8">
+                        <div class="fp-emblem-exec w-24 h-24 mx-auto rounded-full border border-sky-400/50 flex items-center justify-center">
+                            <i class="ph-duotone ph-fingerprint text-5xl text-sky-300"></i>
+                        </div>
+                        <div class="space-y-2.5">
+                            <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.32em] text-sky-300/90">Four-Core Executive Architecture &bull; Site PAMA BRCB</p>
+                            <h3 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight">ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span></h3>
+                            <p class="text-xs sm:text-sm font-mono text-sky-200/85 uppercase tracking-[0.2em]">Integrated Attendance &amp; HRD Command Center</p>
                         </div>
 
-                        <div class="max-w-3xl mx-auto space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+                        <div class="max-w-3xl mx-auto space-y-4 text-sm sm:text-base text-slate-200 leading-relaxed font-medium text-left sm:text-center">
                             <p>
-                                <strong class="text-white">ARCO DSP</strong> adalah sebuah mahakarya platform manajemen operasional dan sumber daya manusia yang dirancang dengan presisi tinggi untuk menjawab tantangan pengawasan disiplin di lingkungan kerja modern. Mengusung filosofi kecepatan, akurasi, dan estetika eksekutif, sistem ini menyatukan seluruh alur monitoring kehadiran, evaluasi sanksi, hingga administrasi cuti ke dalam satu ekosistem terpadu yang bekerja secara real-time di lintas perangkat.
+                                <strong class="text-white">ARCO DSP</strong> adalah sebuah mahakarya platform manajemen operasional dan sumber daya manusia yang dirancang dengan presisi tinggi untuk menjawab tantangan pengawasan disiplin di lingkungan kerja modern. Mengusung filosofi <em>kecepatan, akurasi, keamanan berlapis, dan estetika eksekutif</em>, sistem ini menyatukan seluruh alur monitoring kehadiran, evaluasi sanksi (SP &amp; Konseling), hingga administrasi cuti ke dalam satu ekosistem terpadu yang bekerja secara real-time di lintas perangkat layaknya aplikasi native.
                             </p>
-                            <p class="text-slate-300 text-xs sm:text-sm">
-                                Didukung oleh arsitektur <span class="text-sky-300 font-semibold">Four-Core Engine</span> (Penyimpanan Lokal, Cloud Firestore, Google Apps Script Drive, dan EmailJS Gateway), setiap data yang Anda catat akan tersinkronisasi secara instan, terlindungi dengan sistem keamanan berlapis, dan siap diakses kapan saja dengan tampilan yang responsif layaknya aplikasi native.
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                Setiap keputusan manajerial membutuhkan data yang bersih, cepat dijangkau, dan bebas dari manipulasi. Oleh karena itu, ARCO DSP dibangun dengan pemisahan hak akses ketat berbasis peran serta isolasi lingkup departemen, memastikan bahwa setiap pimpinan operasional, admin, hingga PIC hanya berinteraksi dengan data yang relevan dengan tanggung jawabnya.
                             </p>
                         </div>
 
-                        <div class="pt-2 text-left space-y-3">
-                            <p class="text-center text-[10px] font-mono uppercase tracking-[0.26em] text-sky-300/80">Ekosistem Fitur &amp; Kapabilitas Utama</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-sky-300"><i class="ph-duotone ph-squares-four text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Monitoring Absensi</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Analisis visual tepat waktu vs terlambat, grafik tren harian interaktif, kalkulasi toleransi shift otomatis, serta indikator kedisiplinan menyeluruh.</p>
+                        <!-- PILAR EKOSISTEM FITUR -->
+                        <div class="pt-2 text-left space-y-4">
+                            <div class="text-center space-y-1">
+                                <p class="text-[10px] font-mono uppercase tracking-[0.26em] text-sky-300/85">Pilar Utama &amp; Kapabilitas Sistem</p>
+                                <h4 class="font-display font-bold text-lg sm:text-xl text-white">Dirancang untuk Presisi Operasional Lintas Departemen</h4>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-sky-300"><i class="ph-duotone ph-squares-four text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">Monitoring Absensi</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Analisis visual tepat waktu vs terlambat, grafik tren harian interaktif, kalkulasi toleransi shift otomatis, serta dukungan penuh periode cut-off dari November 2026 hingga Desember 2030.</p>
                                 </div>
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-emerald-300"><i class="ph-duotone ph-shield-warning text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">HRD Command Center</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Pengelolaan terpusat untuk 7 departemen aktif, deteksi dini peringatan <em>Langganan Punishment</em>, serta ringkasan status SP 1–3, Konseling, dan Cuti.</p>
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-emerald-300"><i class="ph-duotone ph-shield-warning text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">HRD Command Center</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Pengelolaan terpusat untuk 7 departemen aktif, deteksi dini peringatan <em>Langganan Punishment</em>, serta ringkasan status SP 1–3, Konseling, dan Cuti secara menyeluruh.</p>
                                 </div>
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-amber-300"><i class="ph-duotone ph-folder-open text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Arsip &amp; Bukti Digital</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Unggah langsung bukti surat SP dan foto situasi lapangan ke Google Drive, dilengkapi riwayat lengkap yang dapat dicari serta diekspor ke PDF, Excel, dan CSV.</p>
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-amber-300"><i class="ph-duotone ph-folder-open text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">Arsip &amp; Bukti Digital</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Unggah langsung bukti surat SP, foto situasi lapangan, dan dokumen cuti ke Google Drive, dilengkapi riwayat pencarian cepat serta ekspor laporan ke CSV, Excel, dan PDF.</p>
                                 </div>
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-indigo-300"><i class="ph-duotone ph-bell-ringing text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Alarm Briefing</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Pengingat alarm dering &amp; getar otomatis briefing pagi setiap pukul 07:00 WITA untuk menjaga kedisiplinan dan keselamatan kerja.</p>
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-indigo-300"><i class="ph-duotone ph-lock-key text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">Keamanan Multi-Peran</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Proteksi akses berbasis Keypass terenkripsi dengan validasi peran <em>Masuk Sebagai</em>. Hak akses Developer, PJO, Admin, dan PIC dipisahkan dengan ketat demi menjaga integritas data.</p>
                                 </div>
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-cyan-300"><i class="ph-duotone ph-map-pin-line text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Live Monitoring &amp; Maps</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Pantau perangkat yang sedang online, status instalasi aplikasi (PWA), riwayat log akses, serta titik koordinat lokasi yang terhubung langsung dengan Google Maps.</p>
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-cyan-300"><i class="ph-duotone ph-device-mobile-camera text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">Pengalaman Native</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Antarmuka responsif dengan navigasi bawah mengambang (<em>floating pill</em>), transisi halus tanpa jeda, dan optimasi sentuh agar terasa ringan serta nyaman di layar ponsel maupun desktop.</p>
                                 </div>
-                                <div class="about-exec-card rounded-2xl p-4 space-y-1.5">
-                                    <div class="flex items-center gap-2 text-rose-300"><i class="ph-duotone ph-lock-key text-xl"></i><p class="text-xs font-bold uppercase tracking-wider">Keamanan &amp; Multi-Role</p></div>
-                                    <p class="text-xs text-slate-300 leading-relaxed">Proteksi akses berbasis Keypass terenkripsi dengan pembagian hak akses ketat untuk Developer, Admin, dan PIC agar integritas data selalu terjaga.</p>
+                                <div class="about-exec-card rounded-2xl p-5 space-y-2">
+                                    <div class="flex items-center gap-2.5 text-rose-300"><i class="ph-duotone ph-activity text-2xl"></i><p class="text-xs font-bold uppercase tracking-wider">Audit &amp; Transparansi</p></div>
+                                    <p class="text-xs text-slate-300 leading-relaxed">Pencatatan riwayat aktivitas pengguna secara real-time, deteksi status perangkat aktif, dan pemantauan operasional terpadu untuk memastikan akuntabilitas penuh.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="about-storage-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-                            <div class="space-y-1 text-center sm:text-left">
-                                <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-sky-300">Arsitektur Four-Core Terintegrasi</p>
-                                <p class="text-xs text-slate-300">Menyatukan kekuatan penyimpanan lokal, cloud database real-time, repositori dokumen otomatis, dan gateway notifikasi email.</p>
+                        <!-- ARSITEKTUR FOUR-CORE -->
+                        <div class="about-storage-card rounded-2xl p-6 space-y-4 text-left">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="space-y-1">
+                                    <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-sky-300">Arsitektur Four-Core Terintegrasi</p>
+                                    <p class="text-xs sm:text-sm text-slate-200">Menyatukan empat mesin utama agar data tetap cepat diakses, aman tersimpan, dan tersinkronisasi secara instan.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-2 shrink-0">
+                                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-sky-400/25 text-[10px] font-mono font-bold text-sky-200">LOCAL CACHE</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-emerald-400/25 text-[10px] font-mono font-bold text-emerald-200">FIREBASE</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-amber-400/25 text-[10px] font-mono font-bold text-amber-200">DRIVE GAS</span>
+                                    <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-indigo-400/25 text-[10px] font-mono font-bold text-indigo-200">EMAILJS</span>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap justify-center gap-2 shrink-0">
-                                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-sky-400/25 text-[10px] font-mono font-bold text-sky-200">LOCAL CACHE</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-emerald-400/25 text-[10px] font-mono font-bold text-emerald-200">FIREBASE</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-amber-400/25 text-[10px] font-mono font-bold text-amber-200">DRIVE GAS</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-indigo-400/25 text-[10px] font-mono font-bold text-indigo-200">EMAILJS</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-white/10 text-[11px] text-slate-300 leading-relaxed">
+                                <div><strong class="text-sky-300 block mb-0.5">1. Local Cache</strong>Menyimpan salinan sementara di perangkat agar perpindahan menu dan pemuatan awal terasa instan.</div>
+                                <div><strong class="text-emerald-300 block mb-0.5">2. Firebase Cloud</strong>Menjadi tulang punggung database real-time yang menyamakan data di seluruh perangkat dalam hitungan detik.</div>
+                                <div><strong class="text-amber-300 block mb-0.5">3. Google Drive GAS</strong>Menangani unggahan dan pengarsipan otomatis bukti surat SP, foto situasi, serta dokumen pendukung cuti.</div>
+                                <div><strong class="text-indigo-300 block mb-0.5">4. EmailJS Gateway</strong>Mengirimkan notifikasi instan ke kotak masuk HRD setiap kali ada pencatatan sanksi atau cuti baru.</div>
                             </div>
                         </div>
 
-                        <div class="pt-5 border-t border-white/10 space-y-1.5">
-                            <p class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.2em]">Dirancang &amp; Dikembangkan dengan Dedikasi Penuh</p>
-                            <p class="h7w-watermark text-xs sm:text-sm font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-emerald-300">Created by H7W</p>
+                        <div class="pt-6 border-t border-white/10 space-y-2">
+                            <p class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.22em]">Dirancang &amp; Dikembangkan dengan Dedikasi Penuh</p>
+                            <p class="h7w-watermark text-sm sm:text-base font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-emerald-300">Created by H7W</p>
+                            <p class="text-[10px] font-mono text-slate-500">ARCO DSP &bull; Executive Attendance &amp; HRD Command Center</p>
                         </div>
                     </div>
                 </div>
@@ -1008,7 +1264,8 @@
             <button class="mobile-menu-link" onclick="switchSection('departments'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-buildings"></i><span>Indikator Dept</span></button>
             <button class="mobile-menu-link" onclick="switchSection('hrd-history-punishment'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-clock-counter-clockwise"></i><span>History SP</span></button>
             <button class="mobile-menu-link" onclick="switchSection('hrd-history-cuti'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-calendar-check"></i><span>History Cuti</span></button>
-            <button class="mobile-menu-link col-span-2" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi</span></button>
+            <button class="mobile-menu-link" onclick="switchSection('guide'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-book-open-text"></i><span>Buku Panduan</span></button>
+            <button class="mobile-menu-link" onclick="switchSection('about'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-info"></i><span>Tentang Aplikasi</span></button>
             <button id="mobileDevMenuBtn" class="mobile-menu-link hidden col-span-2" onclick="switchSection('dev'); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-shield-check"></i><span>Panel Developer</span></button>
             <button class="mobile-menu-link danger col-span-2" onclick="logout(); toggleMobileQuickMenu(false);"><i class="ph-duotone ph-sign-out"></i><span>Keluar / Ganti Akun</span></button>
         </div>
@@ -1028,6 +1285,20 @@
             <div id="modalBody" class="p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50/50"></div>
         </div>
     </div>
+    <div id="editKeypassModal" class="fixed inset-0 z-[125] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 class="font-display font-bold text-lg text-slate-900">Ubah Keypass (Developer)</h3>
+            <input type="hidden" id="editKpId">
+            <div class="space-y-3">
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Kode Keypass Baru</label><input id="editKpCode" type="text" class="w-full px-3 py-2 rounded-xl border text-sm font-mono font-bold"></div>
+                <div><label class="block text-xs font-bold text-slate-600 mb-1">Label Pengguna</label><input id="editKpLabel" type="text" class="w-full px-3 py-2 rounded-xl border text-sm"></div>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeModal('editKeypassModal')" class="flex-1 py-2.5 rounded-xl border text-xs font-bold">Batal</button>
+                <button onclick="saveEditedKeypass()" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
     <div id="confirmDeleteModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
             <h3 class="font-heading font-bold text-base">Hapus Data?</h3>
@@ -1044,28 +1315,12 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { initializeFirestore, setLogLevel, collection, addDoc, getDocs, doc, setDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // ==================== WITA CLOCK & BRIEFING ALARM ====================
-        const BRIEFING_KEY = "arco_dsp_last_briefing_date";
-        let audioCtx = null;
+        // ==================== WITA LIVE CLOCK (TANPA ALARM) ====================
         function getWitaNow() {
             const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
             const map = {}; parts.forEach(p => { map[p.type] = p.value; });
-            return { dateKey: `${map.year}-${map.month}-${map.day}`, hour: parseInt(map.hour, 10), minute: parseInt(map.minute, 10), timeStr: `${map.hour}:${map.minute}:${map.second}` };
+            return { dateKey: `${map.year}-${map.month}-${map.day}`, timeStr: `${map.hour}:${map.minute}:${map.second}` };
         }
-        function playAlarmSound() {
-            try {
-                const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
-                if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === 'suspended') audioCtx.resume();
-                const now = audioCtx.currentTime;
-                [0, 0.35, 0.7].forEach(offset => {
-                    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(880, now + offset); osc.frequency.exponentialRampToValueAtTime(660, now + offset + 0.25);
-                    gain.gain.setValueAtTime(0.001, now + offset); gain.gain.exponentialRampToValueAtTime(0.32, now + offset + 0.05); gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.28);
-                    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now + offset); osc.stop(now + offset + 0.3);
-                });
-            } catch (_) {}
-        }
-        function vibratePhone(pattern = [400, 150, 400, 150, 600]) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {} }
         let topAlertTimer = null;
         window.showTopAlert = function(title, body, meta = "ARCO DSP") {
             const banner = document.getElementById('topAlertBanner');
@@ -1073,31 +1328,19 @@
             document.getElementById('topAlertBody').textContent = body;
             document.getElementById('topAlertMeta').textContent = meta;
             banner.classList.add('show'); clearTimeout(topAlertTimer);
-            topAlertTimer = setTimeout(() => banner.classList.remove('show'), 9000);
+            topAlertTimer = setTimeout(() => banner.classList.remove('show'), 7000);
         };
         window.dismissTopAlert = () => document.getElementById('topAlertBanner')?.classList.remove('show');
-        function sendSystemNotification(title, body) {
-            if (!('Notification' in window) || Notification.permission !== 'granted') return;
-            try { new Notification(title, { body, icon: './arco-dsp-icon-192.png', tag: 'arco-dsp-' + Date.now() }); } catch (_) {}
-        }
-        window.triggerBriefingAlarm = function(isTest = false) {
-            playAlarmSound(); vibratePhone();
-            showTopAlert("Ayo Briefing!", "Semangat pagi, saatnya briefing. Utamakan keselamatan & kerja kompak.", isTest ? "UJI ALARM • 07:00 WITA" : "PENGINGAT HARIAN • 07:00 WITA");
-            sendSystemNotification("Ayo Briefing!", "Saatnya briefing pagi.");
-        };
         function updateHeaderClock() {
             const wita = getWitaNow();
             const c = document.getElementById('headerLiveClock'), d = document.getElementById('headerLiveDate');
             if (c) c.textContent = `${wita.timeStr} WITA`;
             if (d) d.textContent = new Date().toLocaleDateString('id-ID', { timeZone: 'Asia/Makassar', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-            if (wita.hour === 7 && wita.minute === 0 && localStorage.getItem(BRIEFING_KEY) !== wita.dateKey) {
-                localStorage.setItem(BRIEFING_KEY, wita.dateKey); window.triggerBriefingAlarm(false);
-            }
         }
         updateHeaderClock(); setInterval(updateHeaderClock, 1000);
 
-        // ==================== PERMISSIONS & PRESENCE ====================
-        const PERM_PROMPT_KEY = "arco_dsp_perm_done_v1";
+        // ==================== PERMISSIONS (LOKASI & NOTIFIKASI, TANPA ALARM) ====================
+        const PERM_PROMPT_KEY = "arco_dsp_perm_done_v2";
         let currentCoords = { lat: null, lng: null };
         function updatePermBadges() {
             const nBadge = document.getElementById('permBadgeNotif'), gBadge = document.getElementById('permBadgeGeo');
@@ -1106,14 +1349,51 @@
         }
         window.closePermissionModal = () => { document.getElementById('permissionModal')?.classList.add('hidden'); localStorage.setItem(PERM_PROMPT_KEY, '1'); };
         window.requestAllAppPermissions = async () => {
-            playAlarmSound(); vibratePhone([120, 60, 120]);
             if ('Notification' in window && Notification.permission !== 'granted') { try { await Notification.requestPermission(); } catch (_) {} }
-            if ('geolocation' in navigator) navigator.geolocation.getCurrentPosition(pos => { currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude }; updatePermBadges(); syncUserPresence(); }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
-            updatePermBadges(); setTimeout(() => { closePermissionModal(); showToast("Izin sistem aktif!"); }, 500);
+            if ('geolocation' in navigator) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                    updatePermBadges();
+                    syncUserPresence();
+                }, () => {}, { enableHighAccuracy: true, timeout: 10000 });
+            }
+            updatePermBadges();
+            setTimeout(() => { closePermissionModal(); showToast("Izin notifikasi & lokasi aktif!"); }, 450);
         };
         function getDeviceId() { let id = localStorage.getItem("arco_dsp_device_id"); if (!id) { id = "dev_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("arco_dsp_device_id", id); } return id; }
-        function isStandaloneInstalled() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem("arco_dsp_installed") === "1"; }
-        function getDeviceLabel() { const ua = navigator.userAgent; if (/Android/i.test(ua)) return "Android HP"; if (/iPhone|iPad/i.test(ua)) return "iPhone / iOS"; if (/Windows/i.test(ua)) return "Windows PC"; return "Web Browser"; }
+        function isStandaloneInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches ||
+                   window.matchMedia('(display-mode: minimal-ui)').matches ||
+                   window.navigator.standalone === true ||
+                   localStorage.getItem("arco_dsp_installed") === "1";
+        }
+        function getDeviceLabel() {
+            const ua = navigator.userAgent;
+            if (/Android/i.test(ua)) return "Android HP";
+            if (/iPhone|iPad/i.test(ua)) return "iPhone / iOS";
+            if (/Windows/i.test(ua)) return "Windows PC";
+            if (/Macintosh/i.test(ua)) return "MacOS";
+            return "Web Browser";
+        }
+
+        // ==================== CUSTOM DROPDOWN "MASUK SEBAGAI" ====================
+        window.toggleRoleDropdown = () => {
+            const menu = document.getElementById('roleDropdownMenu');
+            const caret = document.getElementById('roleDropdownCaret');
+            const isOpen = menu.classList.contains('open');
+            menu.classList.toggle('open', !isOpen);
+            menu.classList.toggle('closed', isOpen);
+            caret.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        };
+        window.selectLoginRole = (roleCode, label, sub, iconClass, gradClass) => {
+            document.getElementById('loginRoleSelect').value = roleCode;
+            document.getElementById('selectedRoleLabel').textContent = label;
+            document.getElementById('selectedRoleSub').textContent = sub;
+            document.getElementById('selectedRoleIcon').className = `ph-duotone ${iconClass} text-lg`;
+            document.getElementById('selectedRoleIconBox').className = `w-9 h-9 rounded-lg bg-gradient-to-br ${gradClass} flex items-center justify-center text-white shrink-0 shadow-md`;
+            document.getElementById('loginError').classList.add('hidden');
+            toggleRoleDropdown();
+        };
 
         // ==================== FIREBASE & EXTERNAL CONFIG ====================
         const firebaseConfig = {
@@ -1141,7 +1421,18 @@
         async function syncUserPresence() {
             if (!db) return;
             const id = getDeviceId();
-            try { await setDoc(doc(db, "arco_dsp_presence", id), { id, label: window.currentUser?.label || "Pengunjung", role: window.currentUser?.role || "GUEST", installed: isStandaloneInstalled(), device: getDeviceLabel(), lat: currentCoords.lat, lng: currentCoords.lng, lastSeen: Date.now() }, { merge: true }); } catch (_) {}
+            try {
+                await setDoc(doc(db, "arco_dsp_presence", id), {
+                    id,
+                    label: window.currentUser?.label || "Pengunjung",
+                    role: window.currentUser?.role || "GUEST",
+                    installed: isStandaloneInstalled(),
+                    device: getDeviceLabel(),
+                    lat: currentCoords.lat,
+                    lng: currentCoords.lng,
+                    lastSeen: Date.now()
+                }, { merge: true });
+            } catch (_) {}
         }
         function renderDevPresence() {
             const tbody = document.getElementById('devPresenceTableBody'); if (!tbody) return;
@@ -1151,28 +1442,87 @@
             tbody.innerHTML = [...presenceList].sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).map(u => {
                 const isOnline = (now - (u.lastSeen || 0)) < 180000;
                 const hasGeo = typeof u.lat === 'number' && typeof u.lng === 'number';
-                return `<tr><td class="p-3 font-bold">${u.label || 'Anonim'}<span class="block text-[10px] font-mono text-brand-600">${u.role || 'GUEST'}</span></td><td class="p-3">${isOnline ? '<span class="text-emerald-600 font-bold">Online</span>' : '<span class="text-slate-400">Offline</span>'}</td><td class="p-3">${u.installed ? 'Terinstall' : 'Browser'}</td><td class="p-3">${u.device || '-'}</td><td class="p-3 text-right">${hasGeo ? `<a href="https://www.google.com/maps?q=${u.lat},${u.lng}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Buka Maps</a>` : '-'}</td></tr>`;
-            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada perangkat.</td></tr>`;
+                return `<tr>
+                    <td class="p-3 font-bold">${u.label || 'Anonim'}<span class="block text-[10px] font-mono text-brand-600">${u.role || 'GUEST'}</span></td>
+                    <td class="p-3">${isOnline ? '<span class="inline-flex items-center gap-1 text-emerald-600 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Online</span>' : '<span class="text-slate-400">Offline</span>'}</td>
+                    <td class="p-3">${u.installed ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-[10px]">Terinstall</span>' : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px]">Web</span>'}</td>
+                    <td class="p-3">${u.device || '-'}</td>
+                    <td class="p-3 text-right">${hasGeo ? `<a href="https://www.google.com/maps?q=${u.lat},${u.lng}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Buka Maps</a>` : '<span class="text-slate-400">-</span>'}</td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada perangkat terdeteksi.</td></tr>`;
         }
 
-        // ==================== CORE STATE ====================
-        const TRICORE_CACHE_KEY = "arco_dsp_tricore_snapshot_v1";
+        // ==================== CORE STATE & KEYPASSES ====================
+        const TRICORE_CACHE_KEY = "arco_dsp_tricore_snapshot_v2";
+        const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+        // SCOPE DEPARTEMEN UNTUK SETIAP PIC
+        const ROLE_DEPT_SCOPES = {
+            PIC_LAUNDRY: ["LAUNDRY"],
+            PIC_KITCHEN: ["COOK & BAKERY"],
+            PIC_PRODUCT: ["WAITRESS", "PACKER"]
+        };
+        const isPICRole = (role) => String(role || '').startsWith('PIC');
+        function getAllowedDeptsForCurrentUser() {
+            const role = window.currentUser?.role;
+            return ROLE_DEPT_SCOPES[role] || null; // null = akses semua departemen
+        }
+        function isDeptAllowed(deptName) {
+            const allowed = getAllowedDeptsForCurrentUser();
+            if (!allowed) return true;
+            return allowed.includes(String(deptName || '').trim().toUpperCase());
+        }
+
         const DEFAULT_KEYPASSES = [
-            { id: "kp_admin", code: "A1", role: "ADMIN", label: "Admin Utama", active: true, locked: false },
-            { id: "kp_pic", code: "PIC", role: "PIC", label: "PIC Kehadiran", active: true, locked: false },
             { id: "kp_dev", code: "Henvssevenway123@@@", role: "DEV", label: "Developer Master", active: true, locked: true },
-            { id: "kp_arco_dev", code: "ARCO-DEV-2026", role: "DEV", label: "Developer Master (H7W)", active: true, locked: true }
+            { id: "kp_arco_dev", code: "ARCO-DEV-2026", role: "DEV", label: "Developer Master (H7W)", active: true, locked: true },
+            { id: "kp_pjo", code: "A+", role: "PJO", label: "PJO Site", active: true, locked: false },
+            { id: "kp_admin", code: "A1", role: "ADMIN", label: "Admin Utama", active: true, locked: false },
+            { id: "kp_pic_laundry", code: "PIC777", role: "PIC_LAUNDRY", label: "PIC Laundry", active: true, locked: false },
+            { id: "kp_pic_product", code: "PIC0123", role: "PIC_PRODUCT", label: "PIC Product (Waitress & Packer)", active: true, locked: false },
+            { id: "kp_pic_kitchen", code: "PIC000", role: "PIC_KITCHEN", label: "PIC Kitchen (Bakery & Cook)", active: true, locked: false }
         ];
         function mergeWithDefaultKeypasses(list) {
             const map = new Map();
-            (Array.isArray(list) ? list : []).forEach(kp => { if (kp?.code) map.set(String(kp.code).trim().toUpperCase(), { ...kp, code: String(kp.code).trim() }); });
-            DEFAULT_KEYPASSES.forEach(defKp => { const k = defKp.code.toUpperCase(); if (!map.has(k)) map.set(k, { ...defKp }); else if (defKp.locked) map.set(k, { ...map.get(k), role: "DEV", active: true, locked: true }); });
+            (Array.isArray(list) ? list : []).forEach(kp => { if (kp?.id) map.set(kp.id, kp); else if (kp?.code) map.set(String(kp.code).trim().toUpperCase(), kp); });
+            DEFAULT_KEYPASSES.forEach(defKp => {
+                if (!map.has(defKp.id)) map.set(defKp.id, { ...defKp });
+                else if (defKp.locked) map.set(defKp.id, { ...map.get(defKp.id), role: "DEV", active: true, locked: true });
+            });
             return Array.from(map.values());
         }
-        function saveLocalCore() { try { localStorage.setItem(TRICORE_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), periodsData: window.periodsData, rawVaultData: (window.rawVaultData || []).slice(0, 1500), settings: window.settings, keypasses: mergeWithDefaultKeypasses(window.keypasses), accessLogs: (window.accessLogs || []).slice(0, 200) })); } catch (_) {} }
+        function saveLocalCore() {
+            try {
+                localStorage.setItem(TRICORE_CACHE_KEY, JSON.stringify({
+                    savedAt: Date.now(),
+                    periodsData: window.periodsData,
+                    rawVaultData: (window.rawVaultData || []).slice(0, 1500),
+                    settings: window.settings,
+                    keypasses: mergeWithDefaultKeypasses(window.keypasses),
+                    accessLogs: (window.accessLogs || []).slice(0, 300)
+                }));
+            } catch (_) {}
+        }
         function loadLocalCore() { try { const r = localStorage.getItem(TRICORE_CACHE_KEY); return r ? JSON.parse(r) : null; } catch (_) { return null; } }
 
-        const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        // ==================== GENERATOR PERIODE CUT-OFF (NOV 2026 s/d DES 2030) ====================
+        function ensureCutoffPeriodsUntil2030() {
+            const startYear = 2026, startMonth = 12; // 26 Nov 2026 - 25 Des 2026
+            const endYear = 2030, endMonth = 12;
+            let y = startYear, m = startMonth;
+            while (y < endYear || (y === endYear && m <= endMonth)) {
+                const id = `${y}-${String(m).padStart(2, '0')}`;
+                if (!window.periodsData[id]) {
+                    let prevM = m - 1, prevY = y;
+                    if (prevM === 0) { prevM = 12; prevY = y - 1; }
+                    const label = `${MONTH_NAMES[m - 1]} ${y} (26 ${MONTH_NAMES[prevM - 1]} ${prevY} - 25 ${MONTH_NAMES[m - 1]} ${y})`;
+                    window.periodsData[id] = { label, rows: [] };
+                }
+                m++;
+                if (m > 12) { m = 1; y++; }
+            }
+        }
+
         const DEFAULT_SCHEDULES = {
             Laundry: { shifts: [{ name: "Shift 1", in: "07:00" }, { name: "Shift 2", in: "14:00" }] },
             Kitchen: { shifts: [{ name: "Shift 1", in: "06:00" }, { name: "Shift 2", in: "14:00" }] },
@@ -1203,7 +1553,7 @@
         window.periodsData = {}; window.rawVaultData = [];
         window.settings = { jamMasuk: "07:00", toleransiMenit: 10, schedules: JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)) };
         window.keypasses = mergeWithDefaultKeypasses([]); window.accessLogs = [];
-        window.activePeriodId = ""; window.currentUser = null; window.parsedUploadRows = [];
+        window.activePeriodId = "2026-12"; window.currentUser = null; window.parsedUploadRows = [];
 
         let employees = [], punishments = [], cutis = [], notifications = [];
         let activeEmpDeptFilter = "ALL", deleteTarget = { id: null, type: null, label: null };
@@ -1217,10 +1567,28 @@
             if (Array.isArray(localSnap.accessLogs)) window.accessLogs = localSnap.accessLogs;
             window.keypasses = mergeWithDefaultKeypasses(localSnap.keypasses);
         }
-        if (!Object.keys(window.periodsData).length) window.periodsData["2026-12"] = { label: "Des 2026 (26 Nov 2026 - 25 Des 2026)", rows: [] };
+        ensureCutoffPeriodsUntil2030();
 
-        // NORMALISASI DATA PUNISHMENT / CUTI
-        const getTodayStr = () => new Date().toISOString().split('T')[0];
+        // ==================== LOG AKTIVITAS KEYPASS ====================
+        function recordActivityLog(actionText) {
+            if (!window.currentUser) return;
+            const wita = getWitaNow();
+            const entry = {
+                id: "log_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                tanggal: wita.dateKey,
+                jam: wita.timeStr,
+                label: window.currentUser.label,
+                role: window.currentUser.role,
+                action: actionText
+            };
+            window.accessLogs.unshift(entry);
+            if (window.accessLogs.length > 300) window.accessLogs = window.accessLogs.slice(0, 300);
+            saveLocalCore();
+            if (db) { addDoc(collection(db, "arco_dsp_activity_logs"), { ...entry, ts: Date.now() }).catch(() => {}); }
+            if (window.currentUser.role === 'DEV') renderDevSection();
+        }
+
+        // NORMALISASI DATA
         const formatDateID = (s) => { if (!s) return "-"; const [y, m, d] = String(s).split("-"); return (y && m && d) ? `${d} ${MONTH_NAMES[parseInt(m) - 1]} ${y}` : s; };
         const getEmpName = (rec) => String(rec.employeeName || rec.employee || rec.name || "").trim();
         const getEmpDept = (rec) => {
@@ -1250,13 +1618,14 @@
         const SECTION_TITLES = {
             dashboard: "Dashboard Kehadiran", punctuality: "Terlambat dan Tepat Waktu",
             departments: "Indikator Departemen", table: "Data Log Kehadiran", upload: "Upload Data ARCO", raw: "Data Mentah (Raw Vault)",
-            settings: "Pengaturan Jam Shift", dev: "Panel Developer & Live Maps", about: "Tentang Aplikasi — ARCO DSP",
+            settings: "Pengaturan Jam Shift", dev: "Panel Developer & Monitoring Real-Time", guide: "Buku Panduan Pengguna", about: "Tentang Aplikasi — ARCO DSP",
             "hrd-dashboard": "HRD Command Center", "hrd-inbox": "Kotak Masuk HRD", "hrd-input-punishment": "Input Punishment (SP)",
-            "hrd-input-cuti": "Input Cuti Karyawan", "hrd-history-punishment": "History Punishment (SP)", "hrd-history-cuti": "History Cuti", "hrd-employees": "Daftar Karyawan (7 Dept)"
+            "hrd-input-cuti": "Input Cuti Karyawan", "hrd-history-punishment": "History Punishment (SP)", "hrd-history-cuti": "History Cuti", "hrd-employees": "Daftar Karyawan"
         };
         window.switchSection = function(id) {
             if (!window.currentUser) { document.body.classList.add('is-logged-out'); document.getElementById('loginOverlay').classList.remove('hidden'); return; }
             if (id === 'dev' && window.currentUser.role !== 'DEV') return showToast("Akses khusus Developer!", "error");
+            if ((id === 'raw' || id === 'upload') && isPICRole(window.currentUser.role)) return showToast("Mode PIC tidak diizinkan mengubah Data Mentah / Upload!", "error");
             document.querySelectorAll('.section-panel').forEach(s => s.classList.add('hidden'));
             document.getElementById(`section-${id}`)?.classList.remove('hidden');
             document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -1266,8 +1635,6 @@
             document.getElementById('pageTitle').textContent = SECTION_TITLES[id] || "ARCO DSP";
             if (window.innerWidth < 1024) { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('mobileBackdrop').classList.add('hidden'); }
             window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
             if (id === 'dev') { renderDevSection(); renderDevPresence(); }
             if (id === 'hrd-employees') renderEmployeesUI();
             if (id === 'hrd-history-punishment') renderHistoryPunishment();
@@ -1278,29 +1645,62 @@
 
         window.handleLogin = async (e) => {
             e.preventDefault();
+            const selectedRole = document.getElementById('loginRoleSelect').value;
             const val = document.getElementById('keypassInput').value.trim();
             window.keypasses = mergeWithDefaultKeypasses(window.keypasses);
             const found = window.keypasses.find(k => k.code === val && k.active !== false);
-            if (!found) { document.getElementById('loginError').classList.remove('hidden'); return; }
-            document.getElementById('loginError').classList.add('hidden');
+
+            const errBox = document.getElementById('loginError');
+            const errTxt = document.getElementById('loginErrorText');
+
+            if (!found) {
+                errTxt.textContent = "Keypass tidak valid atau sedang dinonaktifkan.";
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (found.role !== selectedRole) {
+                errTxt.textContent = `Akses ditolak! Keypass tidak sesuai dengan pilihan "Masuk Sebagai".`;
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
             window.currentUser = { ...found };
             document.body.classList.remove('is-logged-out');
             document.getElementById('loginOverlay').classList.add('hidden');
-            applyRolePermissions(); refreshAllUI(); syncUserPresence(); showToast(`Selamat datang, ${found.label}`);
+            applyRolePermissions();
+            recordActivityLog(`Login berhasil sebagai ${found.label}`);
+            refreshAllUI();
+            syncUserPresence();
+            showToast(`Selamat datang, ${found.label}`);
         };
-        window.logout = () => { window.currentUser = null; document.body.classList.add('is-logged-out'); document.getElementById('keypassInput').value = ''; document.getElementById('loginOverlay').classList.remove('hidden'); };
+        window.logout = () => {
+            if (window.currentUser) recordActivityLog("Logout dari sistem");
+            window.currentUser = null;
+            document.body.classList.add('is-logged-out');
+            document.getElementById('keypassInput').value = '';
+            document.getElementById('loginOverlay').classList.remove('hidden');
+        };
         function applyRolePermissions() {
             if (!window.currentUser) return;
-            const role = window.currentUser.role, isPIC = role === 'PIC', isDEV = role === 'DEV';
-            document.getElementById('roleBadge').textContent = `${role} • ${window.currentUser.label}`;
+            const role = window.currentUser.role, isPIC = isPICRole(role), isDEV = role === 'DEV';
+            const allowed = getAllowedDeptsForCurrentUser();
+            document.getElementById('roleBadge').textContent = `${window.currentUser.label}`;
             document.getElementById('picNoticeBanner').classList.toggle('hidden', !isPIC);
+            if (isPIC && allowed) {
+                document.getElementById('picNoticeText').innerHTML = `Mode <strong>${window.currentUser.label}</strong>: Hanya menampilkan anggota departemen <strong>${allowed.join(' & ')}</strong>. Tidak dapat mengubah data mentah maupun menarik/export data.`;
+            }
             document.getElementById('exportButtonsGroup').classList.toggle('hidden', isPIC);
             document.getElementById('btnExportPunishmentAll')?.classList.toggle('hidden', isPIC);
+            document.getElementById('nav-raw').classList.toggle('hidden', isPIC);
+            document.getElementById('nav-upload').classList.toggle('hidden', isPIC);
+            document.getElementById('btnClearAllRaw')?.classList.toggle('hidden', isPIC);
+            document.getElementById('formAddEmployee')?.classList.toggle('hidden', isPIC);
             document.getElementById('nav-dev').classList.toggle('hidden', !isDEV);
             document.getElementById('mobileDevMenuBtn')?.classList.toggle('hidden', !isDEV);
         }
 
-        // ==================== ABSENSI RENDER ====================
+        // ==================== ABSENSI RENDER (TERFILTER SESUAI LINGKUP PIC) ====================
         function toMinutes(t) { if (!t || !String(t).includes(':')) return null; const [h, m] = String(t).slice(0, 5).split(':').map(Number); return isNaN(h) ? null : h * 60 + m; }
         function evaluateShift(dept, scanIn) {
             const scanMin = toMinutes(scanIn); if (scanMin === null) return { shiftName: "-", isLate: false, lateMinutes: 0 };
@@ -1312,20 +1712,27 @@
             let raw = scanMin - (toMinutes(best.in) ?? 420); if (raw < -720) raw += 1440;
             return { shiftName: best.name, isLate: raw > tol, lateMinutes: raw > tol ? raw : 0 };
         }
-        function getActivePeriodRows() { return window.periodsData[window.activePeriodId]?.rows || []; }
+        function getActivePeriodRows() {
+            const rows = window.periodsData[window.activePeriodId]?.rows || [];
+            if (!getAllowedDeptsForCurrentUser()) return rows;
+            return rows.filter(r => isDeptAllowed(r.dept));
+        }
         function populatePeriodSelect() {
+            ensureCutoffPeriodsUntil2030();
             const sel = document.getElementById('activePeriodSelect');
-            const ids = Object.keys(window.periodsData).sort().reverse();
-            if (!window.activePeriodId || !ids.includes(window.activePeriodId)) window.activePeriodId = ids[0] || "2026-12";
+            const ids = Object.keys(window.periodsData).sort();
+            if (!window.activePeriodId || !ids.includes(window.activePeriodId)) window.activePeriodId = "2026-12";
             sel.innerHTML = ids.map(id => `<option value="${id}" ${id === window.activePeriodId ? 'selected' : ''}>${window.periodsData[id]?.label || id}</option>`).join('');
             document.getElementById('heroCutOffText').textContent = window.periodsData[window.activePeriodId]?.label || window.activePeriodId;
         }
         window.handlePeriodChange = (v) => { window.activePeriodId = v; refreshAllUI(); };
-        function refreshAllUI() { populatePeriodSelect(); renderDashboard(); if (window.currentUser?.role === 'DEV') { renderDevSection(); renderDevPresence(); } }
+        function refreshAllUI() { populatePeriodSelect(); renderDashboard(); updateHRDDashboard(); renderEmployeesUI(); if (window.currentUser?.role === 'DEV') { renderDevSection(); renderDevPresence(); } }
         function renderDashboard() {
             const rows = getActivePeriodRows(); let hadir = 0, tepat = 0, telat = 0; const daily = {};
             rows.forEach(r => { if (!r.scanIn) return; hadir++; const ev = evaluateShift(r.dept, r.scanIn); if (!daily[r.date]) daily[r.date] = { on: 0, late: 0 }; if (ev.isLate) { telat++; daily[r.date].late++; } else { tepat++; daily[r.date].on++; } });
             const onPct = hadir ? Math.round((tepat / hadir) * 100) : 0, latePct = hadir ? Math.round((telat / hadir) * 100) : 0;
+            const visibleEmpCount = (employees.length ? employees : DEFAULT_EMPLOYEES).filter(e => isDeptAllowed(e.dept)).length;
+            document.getElementById('kpiTotalKaryawan').textContent = visibleEmpCount;
             document.getElementById('kpiHadir').textContent = hadir;
             document.getElementById('kpiTepat').textContent = tepat; document.getElementById('kpiTepatPct').textContent = `${onPct}%`;
             document.getElementById('kpiTelat').textContent = telat; document.getElementById('kpiTelatPct').textContent = `${latePct}%`;
@@ -1337,16 +1744,75 @@
             donutChartInstance = new Chart(document.getElementById('onTimeDonutChart'), { type: 'doughnut', data: { labels: ['Tepat', 'Telat'], datasets: [{ data: hadir ? [tepat, telat] : [1, 0], backgroundColor: hadir ? ['#10b981', '#f43f5e'] : ['#e2e8f0', '#f1f5f9'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, cutout: '72%' } });
         }
         window.renderPunctualitySection = () => {}; window.renderDepartmentsSection = () => {}; window.renderAttendanceTable = () => {}; window.renderRawDataTable = () => {}; window.renderSettingsSection = () => {};
+
+        // ==================== DEVELOPER PANEL (UBAH KEYPASS & MONITOR AKTIVITAS) ====================
         function renderDevSection() {
             window.keypasses = mergeWithDefaultKeypasses(window.keypasses);
-            document.getElementById('keypassTableBody').innerHTML = window.keypasses.map(k => `<tr><td class="p-3 font-mono font-bold">${k.code}</td><td class="p-3">${k.label}</td><td class="p-3">${k.role}</td><td class="p-3">${k.active !== false ? 'Aktif' : 'Nonaktif'}</td></tr>`).join('');
-            document.getElementById('accessLogCountBadge').textContent = `${window.accessLogs.length} Akses`;
-            document.getElementById('devAccessLogBody').innerHTML = window.accessLogs.map(l => `<tr><td class="p-2">${l.tanggal}</td><td class="p-2 font-bold">${l.jam}</td><td class="p-2">${l.label}</td><td class="p-2">${l.role}</td></tr>`).join('');
+            document.getElementById('keypassTableBody').innerHTML = window.keypasses.map(k => `<tr>
+                <td class="p-3 font-mono font-bold text-slate-900">${k.code}</td>
+                <td class="p-3 font-semibold">${k.label}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-brand-700 font-mono text-[10px] font-bold">${k.role}</span></td>
+                <td class="p-3">${k.active !== false ? '<span class="text-emerald-600 font-bold">Aktif</span>' : '<span class="text-rose-500 font-bold">Nonaktif</span>'}</td>
+                <td class="p-3 text-right whitespace-nowrap space-x-1">
+                    <button onclick="openEditKeypassModal('${k.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-[10px] font-bold">Ubah</button>
+                    ${k.locked ? '<span class="text-[10px] text-slate-400 font-mono">Master</span>' : `<button onclick="toggleKeypassActive('${k.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[10px] font-bold">${k.active !== false ? 'Nonaktifkan' : 'Aktifkan'}</button>`}
+                </td>
+            </tr>`).join('');
+            document.getElementById('devActivityTotal').textContent = window.accessLogs.length;
+            document.getElementById('accessLogCountBadge').textContent = `${window.accessLogs.length} Aktivitas`;
+            document.getElementById('devAccessLogBody').innerHTML = window.accessLogs.map(l => `<tr>
+                <td class="p-2 text-slate-500 whitespace-nowrap">${l.tanggal || '-'}</td>
+                <td class="p-2 font-bold whitespace-nowrap">${l.jam || '-'}</td>
+                <td class="p-2 font-semibold">${l.label || '-'}</td>
+                <td class="p-2"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-bold">${l.role || '-'}</span></td>
+                <td class="p-2 text-slate-700">${l.action || 'Akses sistem'}</td>
+            </tr>`).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada log aktivitas.</td></tr>`;
         }
-        window.addNewKeypass = (e) => { e.preventDefault(); window.keypasses.push({ id: "kp_" + Date.now(), code: document.getElementById('newKpCode').value.trim(), label: document.getElementById('newKpLabel').value.trim(), role: document.getElementById('newKpRole').value, active: true, locked: false }); saveLocalCore(); renderDevSection(); showToast("Keypass ditambahkan!"); };
-        window.clearAccessLogs = () => { window.accessLogs = []; saveLocalCore(); renderDevSection(); };
+        window.openEditKeypassModal = (kpId) => {
+            const kp = window.keypasses.find(k => k.id === kpId);
+            if (!kp) return;
+            document.getElementById('editKpId').value = kp.id;
+            document.getElementById('editKpCode').value = kp.code;
+            document.getElementById('editKpLabel').value = kp.label;
+            const modal = document.getElementById('editKeypassModal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        window.saveEditedKeypass = () => {
+            const id = document.getElementById('editKpId').value;
+            const newCode = document.getElementById('editKpCode').value.trim();
+            const newLabel = document.getElementById('editKpLabel').value.trim();
+            if (!newCode) return showToast("Kode keypass tidak boleh kosong!", "error");
+            const idx = window.keypasses.findIndex(k => k.id === id);
+            if (idx > -1) {
+                window.keypasses[idx].code = newCode;
+                window.keypasses[idx].label = newLabel || window.keypasses[idx].label;
+                saveLocalCore();
+                recordActivityLog(`Developer mengubah keypass ${window.keypasses[idx].role}`);
+                closeModal('editKeypassModal');
+                renderDevSection();
+                showToast("Keypass berhasil diperbarui!");
+            }
+        };
+        window.toggleKeypassActive = (kpId) => {
+            const idx = window.keypasses.findIndex(k => k.id === kpId);
+            if (idx > -1 && !window.keypasses[idx].locked) {
+                window.keypasses[idx].active = window.keypasses[idx].active === false ? true : false;
+                saveLocalCore();
+                recordActivityLog(`Developer mengubah status keypass ${window.keypasses[idx].label}`);
+                renderDevSection();
+            }
+        };
+        window.addNewKeypass = (e) => {
+            e.preventDefault();
+            window.keypasses.push({ id: "kp_" + Date.now(), code: document.getElementById('newKpCode').value.trim(), label: document.getElementById('newKpLabel').value.trim(), role: document.getElementById('newKpRole').value, active: true, locked: false });
+            saveLocalCore();
+            recordActivityLog("Developer menambah keypass baru");
+            renderDevSection();
+            showToast("Keypass ditambahkan!");
+        };
+        window.clearAccessLogs = () => { window.accessLogs = []; saveLocalCore(); renderDevSection(); showToast("Log aktivitas dibersihkan."); };
 
-        // ==================== HRD COMMAND CENTER ====================
+        // ==================== HRD COMMAND CENTER (TERFILTER SESUAI LINGKUP PIC) ====================
         async function sendEmailViaTemplate({ category, title, message, mediaUrl = "", situationMediaUrl = "" }) {
             return window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { to_email: EMAILJS_CONFIG.toEmail, title, category, time: new Date().toLocaleString('id-ID'), message, media_url: mediaUrl || "-", situation_media_url: situationMediaUrl || "-" }, { publicKey: EMAILJS_CONFIG.publicKey });
         }
@@ -1366,41 +1832,51 @@
             box.innerHTML = notifications.map(n => `<div class="p-3 ${n.isRead ? 'opacity-70' : 'bg-indigo-50/40'}"><b class="text-xs">${n.title || n.category || 'Notifikasi'}</b><p class="text-xs text-slate-600">${n.message || '-'}</p></div>`).join('') || `<p class="p-6 text-center text-xs text-slate-400">Kotak masuk kosong.</p>`;
         }
         function renderEmployeesUI() {
-            const list = employees.length ? employees : DEFAULT_EMPLOYEES;
-            const opts = `<option value="">-- Pilih Karyawan --</option>` + DEPARTMENTS.map(d => {
+            const baseList = employees.length ? employees : DEFAULT_EMPLOYEES;
+            const list = baseList.filter(e => isDeptAllowed(e.dept));
+            const visibleDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
+            const opts = `<option value="">-- Pilih Karyawan --</option>` + visibleDepts.map(d => {
                 const sub = list.filter(e => e.dept === d.name);
                 return sub.length ? `<optgroup label="${d.name}">${sub.map(e => `<option value="${e.name}">${e.name}</option>`).join('')}</optgroup>` : '';
             }).join('');
             ["p_employee", "c_employee"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
             const bar = document.getElementById("empDeptFilterBar");
-            if (bar) bar.innerHTML = `<button onclick="setEmpDeptFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === 'ALL' ? 'bg-brand-600 text-white' : 'bg-slate-100'}">Semua</button>` + DEPARTMENTS.map(d => `<button onclick="setEmpDeptFilter('${d.name}')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === d.name ? 'bg-brand-600 text-white' : 'bg-slate-100'}">${d.name}</button>`).join('');
+            if (bar) bar.innerHTML = `<button onclick="setEmpDeptFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === 'ALL' ? 'bg-brand-600 text-white' : 'bg-slate-100'}">Semua</button>` + visibleDepts.map(d => `<button onclick="setEmpDeptFilter('${d.name}')" class="px-3 py-1 rounded-full text-xs font-bold ${activeEmpDeptFilter === d.name ? 'bg-brand-600 text-white' : 'bg-slate-100'}">${d.name}</button>`).join('');
             const grid = document.getElementById("employeeGrid");
             if (grid) {
                 const filtered = activeEmpDeptFilter === "ALL" ? list : list.filter(e => e.dept === activeEmpDeptFilter);
-                grid.innerHTML = filtered.map(e => `<div class="p-3 rounded-xl border bg-white flex justify-between items-center"><div><b class="text-xs">${e.name}</b><p class="text-[10px] text-brand-600">${e.dept}${e.position ? ' • ' + e.position : ''}</p></div>${e.id ? `<button onclick="openDeleteModal('${e.id}','employee','${e.name}')" class="text-rose-500 text-xs font-bold">Hapus</button>` : ''}</div>`).join('');
+                const isPIC = isPICRole(window.currentUser?.role);
+                grid.innerHTML = filtered.map(e => `<div class="p-3 rounded-xl border bg-white flex justify-between items-center"><div><b class="text-xs">${e.name}</b><p class="text-[10px] text-brand-600">${e.dept}${e.position ? ' • ' + e.position : ''}</p></div>${(e.id && !isPIC) ? `<button onclick="openDeleteModal('${e.id}','employee','${e.name}')" class="text-rose-500 text-xs font-bold">Hapus</button>` : ''}</div>`).join('') || `<p class="text-xs text-slate-400">Tidak ada anggota di lingkup ini.</p>`;
             }
         }
         window.setEmpDeptFilter = (d) => { activeEmpDeptFilter = d; renderEmployeesUI(); };
 
         function updateHRDDashboard() {
-            const heroTotal = document.getElementById("hero-total-emp"); if (heroTotal) heroTotal.textContent = employees.length || DEFAULT_EMPLOYEES.length;
+            const visibleDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
+            const scopedPunishments = punishments.filter(p => isDeptAllowed(getEmpDept(p)));
+            const scopedCutis = cutis.filter(c => isDeptAllowed(getEmpDept(c)));
+            const visibleEmps = (employees.length ? employees : DEFAULT_EMPLOYEES).filter(e => isDeptAllowed(e.dept));
+
+            const heroDept = document.getElementById("hero-total-dept"); if (heroDept) heroDept.textContent = visibleDepts.length;
+            const heroTotal = document.getElementById("hero-total-emp"); if (heroTotal) heroTotal.textContent = visibleEmps.length;
+
             const normType = (t) => String(t || '').trim().toUpperCase();
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            setTxt('count-sp1', punishments.filter(p => normType(p.type) === 'SP 1' || normType(p.type) === 'SP1').length);
-            setTxt('count-sp2', punishments.filter(p => normType(p.type) === 'SP 2' || normType(p.type) === 'SP2').length);
-            setTxt('count-sp3', punishments.filter(p => normType(p.type) === 'SP 3' || normType(p.type) === 'SP3').length);
-            setTxt('count-konseling', punishments.filter(p => normType(p.type).includes('KONSELING')).length);
-            setTxt('count-cuti', cutis.length);
+            setTxt('count-sp1', scopedPunishments.filter(p => normType(p.type) === 'SP 1' || normType(p.type) === 'SP1').length);
+            setTxt('count-sp2', scopedPunishments.filter(p => normType(p.type) === 'SP 2' || normType(p.type) === 'SP2').length);
+            setTxt('count-sp3', scopedPunishments.filter(p => normType(p.type) === 'SP 3' || normType(p.type) === 'SP3').length);
+            setTxt('count-konseling', scopedPunishments.filter(p => normType(p.type).includes('KONSELING')).length);
+            setTxt('count-cuti', scopedCutis.length);
 
             const empCounts = {};
-            punishments.forEach(p => { const n = getEmpName(p); if (n) empCounts[n] = (empCounts[n] || 0) + 1; });
+            scopedPunishments.forEach(p => { const n = getEmpName(p); if (n) empCounts[n] = (empCounts[n] || 0) + 1; });
             const langTotal = Object.values(empCounts).filter(c => c >= 2).length;
             document.getElementById('langgananBanner')?.classList.toggle('hidden', langTotal === 0);
             setTxt('langgananCountBadge', langTotal);
 
             const deptGrid = document.getElementById('deptSummaryGrid'); if (!deptGrid) return;
-            deptGrid.innerHTML = DEPARTMENTS.map(d => {
-                const dp = punishments.filter(p => getEmpDept(p) === d.name.toUpperCase());
+            deptGrid.innerHTML = visibleDepts.map(d => {
+                const dp = scopedPunishments.filter(p => getEmpDept(p) === d.name.toUpperCase());
                 const sp1 = dp.filter(p => normType(p.type) === 'SP 1' || normType(p.type) === 'SP1').length;
                 const sp2 = dp.filter(p => normType(p.type) === 'SP 2' || normType(p.type) === 'SP2').length;
                 const sp3 = dp.filter(p => normType(p.type) === 'SP 3' || normType(p.type) === 'SP3').length;
@@ -1424,12 +1900,12 @@
         }
 
         window.openDeptPunishmentModal = (deptName) => {
+            if (!isDeptAllowed(deptName)) return showToast("Di luar lingkup departemen Anda!", "error");
             const modal = document.getElementById('detailModal'), titleEl = document.getElementById('modalTitle'), bodyEl = document.getElementById('modalBody');
             const items = punishments.filter(p => getEmpDept(p) === String(deptName).toUpperCase());
             titleEl.textContent = `Detail Punishment — ${deptName}`;
             bodyEl.innerHTML = items.length ? items.map(it => {
-                const name = getEmpName(it), imgUrl = it.mediaUrl || it.evidence || it.imageUrl || '';
-                const sitUrl = it.situationMediaUrl || '';
+                const name = getEmpName(it), imgUrl = it.mediaUrl || it.evidence || it.imageUrl || '', sitUrl = it.situationMediaUrl || '';
                 return `<div class="p-4 rounded-2xl bg-white border border-slate-200 space-y-2 shadow-sm">
                     <div class="flex items-start justify-between gap-3"><div><p class="font-bold text-sm text-slate-900">${name}</p><p class="text-xs text-slate-600 mt-0.5">${it.violation || it.reason || '-'}</p><p class="text-[11px] font-mono text-slate-400 mt-1">${formatDateID(getStartDate(it))} s/d ${formatDateID(getEndDate(it))}${it.issuer ? ' • Pemberi: ' + it.issuer : ''}</p></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 shrink-0">${it.type || 'Sanksi'}</span></div>
                     <div class="flex flex-wrap gap-2 pt-1">
@@ -1441,22 +1917,23 @@
             modal.classList.remove('hidden'); modal.classList.add('flex');
         };
         window.openDetailModal = (cat) => {
+            const scopedP = punishments.filter(p => isDeptAllowed(getEmpDept(p)));
+            const scopedC = cutis.filter(c => isDeptAllowed(getEmpDept(c)));
             document.getElementById("modalTitle").textContent = `Daftar ${cat}`;
             let html = "";
-            if (cat === "CUTI") html = cutis.map(c => `<div class="p-3 bg-white border rounded-xl"><b>${getEmpName(c)}</b> - ${c.type} (${formatDateID(getStartDate(c))} s/d ${formatDateID(getEndDate(c))})</div>`).join('');
-            else if (cat === "LANGGANAN") { const map = {}; punishments.forEach(p => { const n = getEmpName(p); if (n) (map[n] ||= []).push(p); }); html = Object.entries(map).filter(([_, l]) => l.length >= 2).map(([n, l]) => `<div class="p-3 bg-white border border-rose-200 rounded-xl"><b>${n} (${l.length}x Sanksi)</b></div>`).join(''); }
-            else html = punishments.filter(p => String(p.type || '').toUpperCase() === cat.toUpperCase()).map(p => `<div class="p-3 bg-white border rounded-xl"><b>${getEmpName(p)}</b><p class="text-xs">${p.violation || '-'}</p></div>`).join('');
+            if (cat === "CUTI") html = scopedC.map(c => `<div class="p-3 bg-white border rounded-xl"><b>${getEmpName(c)}</b> - ${c.type} (${formatDateID(getStartDate(c))} s/d ${formatDateID(getEndDate(c))})</div>`).join('');
+            else if (cat === "LANGGANAN") { const map = {}; scopedP.forEach(p => { const n = getEmpName(p); if (n) (map[n] ||= []).push(p); }); html = Object.entries(map).filter(([_, l]) => l.length >= 2).map(([n, l]) => `<div class="p-3 bg-white border border-rose-200 rounded-xl"><b>${n} (${l.length}x Sanksi)</b></div>`).join(''); }
+            else html = scopedP.filter(p => String(p.type || '').toUpperCase() === cat.toUpperCase()).map(p => `<div class="p-3 bg-white border rounded-xl"><b>${getEmpName(p)}</b><p class="text-xs">${p.violation || '-'}</p></div>`).join('');
             document.getElementById("modalBody").innerHTML = html || `<p class="text-center py-6 text-slate-400">Kosong</p>`;
             document.getElementById("detailModal").classList.remove("hidden"); document.getElementById("detailModal").classList.add("flex");
         };
 
-        // HISTORY PUNISHMENT DENGAN LAMPIRAN GOOGLE DRIVE
         window.renderHistoryPunishment = () => {
             const q = (document.getElementById("searchPunishment")?.value || "").toLowerCase();
-            const f = punishments.filter(p => `${getEmpName(p)} ${getEmpDept(p)} ${p.violation || ''}`.toLowerCase().includes(q));
+            const isPIC = isPICRole(window.currentUser?.role);
+            const f = punishments.filter(p => isDeptAllowed(getEmpDept(p)) && `${getEmpName(p)} ${getEmpDept(p)} ${p.violation || ''}`.toLowerCase().includes(q));
             document.getElementById("tablePunishmentBody").innerHTML = f.map(p => {
-                const imgUrl = p.mediaUrl || p.evidence || p.imageUrl || '';
-                const sitUrl = p.situationMediaUrl || '';
+                const imgUrl = p.mediaUrl || p.evidence || p.imageUrl || '', sitUrl = p.situationMediaUrl || '';
                 let linksHtml = '';
                 if (imgUrl) linksHtml += `<a href="${imgUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-brand-700 hover:bg-indigo-100 text-[10px] font-bold"><i class="ph-bold ph-file-image"></i>Surat</a>`;
                 if (sitUrl) linksHtml += `<a href="${sitUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-[10px] font-bold"><i class="ph-bold ph-camera"></i>Situasi</a>`;
@@ -1467,15 +1944,15 @@
                     <td class="p-3 min-w-[160px]">${p.violation || '-'}</td>
                     <td class="p-3 whitespace-nowrap">${formatDateID(getEndDate(p))}</td>
                     <td class="p-3"><div class="flex flex-wrap gap-1.5">${linksHtml}</div></td>
-                    <td class="p-3 text-right whitespace-nowrap"><button onclick="openDeleteModal('${p.id}','punishment','${getEmpName(p)}')" class="text-rose-600 hover:underline font-bold">Hapus</button></td>
+                    <td class="p-3 text-right whitespace-nowrap">${isPIC ? '<span class="text-slate-300 text-[10px]">View Only</span>' : `<button onclick="openDeleteModal('${p.id}','punishment','${getEmpName(p)}')" class="text-rose-600 hover:underline font-bold">Hapus</button>`}</td>
                 </tr>`;
             }).join('') || `<tr><td colspan="6" class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
 
-        // HISTORY CUTI DENGAN LAMPIRAN GOOGLE DRIVE
         window.renderHistoryCuti = () => {
             const q = (document.getElementById("searchCuti")?.value || "").toLowerCase();
-            const f = cutis.filter(c => `${getEmpName(c)} ${c.type || ''}`.toLowerCase().includes(q));
+            const isPIC = isPICRole(window.currentUser?.role);
+            const f = cutis.filter(c => isDeptAllowed(getEmpDept(c)) && `${getEmpName(c)} ${c.type || ''}`.toLowerCase().includes(q));
             document.getElementById("tableCutiBody").innerHTML = f.map(c => {
                 const docUrl = c.mediaUrl || c.evidence || c.imageUrl || '';
                 const linkHtml = docUrl
@@ -1486,7 +1963,7 @@
                     <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">${c.type || '-'}</span></td>
                     <td class="p-3 whitespace-nowrap">${formatDateID(getStartDate(c))} - ${formatDateID(getEndDate(c))}</td>
                     <td class="p-3">${linkHtml}</td>
-                    <td class="p-3 text-right whitespace-nowrap"><button onclick="openDeleteModal('${c.id}','cuti','${getEmpName(c)}')" class="text-rose-600 hover:underline font-bold">Hapus</button></td>
+                    <td class="p-3 text-right whitespace-nowrap">${isPIC ? '<span class="text-slate-300 text-[10px]">View Only</span>' : `<button onclick="openDeleteModal('${c.id}','cuti','${getEmpName(c)}')" class="text-rose-600 hover:underline font-bold">Hapus</button>`}</td>
                 </tr>`;
             }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Kosong</td></tr>`;
         };
@@ -1497,6 +1974,7 @@
             const mediaUrl = await uploadMediaFile(document.getElementById("p_media").files[0], "sp");
             const situationMediaUrl = await uploadMediaFile(document.getElementById("p_situation_media").files[0], "sp_sit");
             if (db) await addDoc(collection(db, "laundry_punishments"), { employeeName, dept, type, violation, startDate, endDate, issuer, mediaUrl, situationMediaUrl, createdAt: new Date().toISOString() });
+            recordActivityLog(`Input ${type} untuk ${employeeName}`);
             try { await sendEmailViaTemplate({ category: "Punishment", title: `Input ${type}: ${employeeName}`, message: violation, mediaUrl, situationMediaUrl }); } catch (_) {}
             document.getElementById("formPunishment").reset(); showToast("Punishment tersimpan!"); switchSection("hrd-dashboard");
         };
@@ -1505,26 +1983,36 @@
             const employeeName = document.getElementById("c_employee").value, type = document.getElementById("c_type").value, startDate = document.getElementById("c_start").value, endDate = document.getElementById("c_end").value, reason = document.getElementById("c_reason").value;
             const mediaUrl = await uploadMediaFile(document.getElementById("c_media").files[0], "cuti");
             if (db) await addDoc(collection(db, "laundry_cutis"), { employeeName, type, startDate, endDate, reason, mediaUrl, createdAt: new Date().toISOString() });
+            recordActivityLog(`Input ${type} untuk ${employeeName}`);
             try { await sendEmailViaTemplate({ category: "Cuti", title: `Cuti: ${employeeName}`, message: reason, mediaUrl }); } catch (_) {}
             document.getElementById("formCuti").reset(); showToast("Cuti tersimpan!"); switchSection("hrd-dashboard");
         };
         window.handleAddEmployee = async (e) => {
             e.preventDefault();
-            if (db) await addDoc(collection(db, "hrd_brcb_employees"), { name: document.getElementById("newEmployeeName").value.trim(), dept: document.getElementById("newEmployeeDept").value, position: "STAFF", createdAt: new Date().toISOString() });
+            if (isPICRole(window.currentUser?.role)) return showToast("Akses PIC tidak diizinkan!", "error");
+            const name = document.getElementById("newEmployeeName").value.trim();
+            if (db) await addDoc(collection(db, "hrd_brcb_employees"), { name, dept: document.getElementById("newEmployeeDept").value, position: "STAFF", createdAt: new Date().toISOString() });
+            recordActivityLog(`Menambah karyawan: ${name}`);
             document.getElementById("newEmployeeName").value = ""; showToast("Karyawan ditambahkan!");
         };
-        window.openDeleteModal = (id, type, label) => { deleteTarget = { id, type, label }; document.getElementById("deleteEmpText").textContent = `Hapus "${label}"?`; document.getElementById("confirmDeleteModal").classList.remove("hidden"); document.getElementById("confirmDeleteModal").classList.add("flex"); };
+        window.openDeleteModal = (id, type, label) => {
+            if (isPICRole(window.currentUser?.role)) return showToast("Mode PIC tidak dapat menghapus data!", "error");
+            deleteTarget = { id, type, label }; document.getElementById("deleteEmpText").textContent = `Hapus "${label}"?`; document.getElementById("confirmDeleteModal").classList.remove("hidden"); document.getElementById("confirmDeleteModal").classList.add("flex");
+        };
         window.executeDeleteTarget = async () => {
             if (!db || !deleteTarget.id) return;
             const col = deleteTarget.type === "punishment" ? "laundry_punishments" : deleteTarget.type === "cuti" ? "laundry_cutis" : "hrd_brcb_employees";
-            await deleteDoc(doc(db, col, deleteTarget.id)); closeModal("confirmDeleteModal"); showToast("Data dihapus.");
+            await deleteDoc(doc(db, col, deleteTarget.id));
+            recordActivityLog(`Menghapus ${deleteTarget.type}: ${deleteTarget.label}`);
+            closeModal("confirmDeleteModal"); showToast("Data dihapus.");
         };
         window.exportPunishmentPDF = () => {
-            if (window.currentUser?.role === 'PIC') return showToast("Akses PIC tidak dapat menarik data!", "error");
+            if (isPICRole(window.currentUser?.role)) return showToast("Akses PIC tidak dapat menarik data!", "error");
             const { jsPDF } = window.jspdf; const pdf = new jsPDF({ orientation: 'landscape' });
             pdf.text("LAPORAN HISTORIS SANKSI (SP) - ARCO DSP", 14, 15);
             pdf.autoTable({ startY: 22, head: [['No', 'Nama', 'Dept', 'Jenis', 'Pelanggaran', 'Berlaku s/d']], body: punishments.map((p, i) => [i + 1, getEmpName(p), getEmpDept(p), p.type, p.violation || '-', formatDateID(getEndDate(p))]) });
             pdf.save("Laporan_SP_ARCO_DSP.pdf");
+            recordActivityLog("Export Laporan SP (PDF)");
         };
 
         // ==================== INIT CLOUD LISTENERS ====================
@@ -1533,8 +2021,12 @@
             onSnapshot(collection(db, "laundry_punishments"), s => { punishments = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
             onSnapshot(collection(db, "laundry_cutis"), s => { cutis = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); }, () => {});
             onSnapshot(collection(db, "laundry_notifications"), s => { notifications = s.docs.map(d => ({ id: d.id, ...d.data() })); renderInboxUI(); }, () => {});
-            getDocs(collection(db, "arco_dsp_periods")).then(s => { s.forEach(d => window.periodsData[d.id] = d.data()); refreshAllUI(); }).catch(() => {});
+            getDocs(collection(db, "arco_dsp_periods")).then(s => { s.forEach(d => window.periodsData[d.id] = d.data()); ensureCutoffPeriodsUntil2030(); refreshAllUI(); }).catch(() => {});
             onSnapshot(collection(db, "arco_dsp_presence"), s => { presenceList = s.docs.map(d => ({ id: d.id, ...d.data() })); renderDevPresence(); }, () => {});
+            onSnapshot(collection(db, "arco_dsp_activity_logs"), s => {
+                const cloudLogs = s.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                if (cloudLogs.length) { window.accessLogs = cloudLogs; if (window.currentUser?.role === 'DEV') renderDevSection(); }
+            }, () => {});
         }
 
         syncUserPresence(); setInterval(syncUserPresence, 60000);
@@ -1545,9 +2037,10 @@
             if (splash) { splash.classList.add('splash-hide'); setTimeout(() => { splash.remove(); if (!localStorage.getItem(PERM_PROMPT_KEY)) { updatePermBadges(); document.getElementById('permissionModal')?.classList.remove('hidden'); } }, 680); }
         }, 1250);
 
-        // PWA
+        // PWA INSTALL TRACKING
         let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById('btnInstallPWA')?.classList.remove('hidden'); });
+        window.addEventListener('appinstalled', () => { localStorage.setItem("arco_dsp_installed", "1"); syncUserPresence(); showToast("Aplikasi ARCO DSP terinstall di perangkat!"); });
         window.installPWA = async () => { if (!deferredInstallPrompt) return showToast('Gunakan menu browser "Add to Home Screen".', 'warn'); deferredInstallPrompt.prompt(); deferredInstallPrompt = null; };
     </script>
 </body>
