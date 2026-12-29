@@ -1089,8 +1089,8 @@
                             <div><label class="block text-xs font-semibold mb-1">Pemberi Sanksi *</label><input type="text" id="p_issuer" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-3.5 rounded-2xl border border-dashed bg-slate-50 space-y-2"><label class="block text-xs font-bold">Foto Situasi (Opsional)</label><input type="file" id="p_situation_media" accept="image/*,application/pdf" class="w-full text-xs"></div>
-                            <div class="p-3.5 rounded-2xl border border-dashed bg-slate-50 space-y-2"><label class="block text-xs font-bold">Bukti Surat (Opsional)</label><input type="file" id="p_media" accept="image/*,application/pdf" class="w-full text-xs"></div>
+                            <div class="p-3.5 rounded-2xl border border-dashed border-rose-300 bg-rose-50/40 space-y-2"><label class="block text-xs font-bold text-slate-800">Foto Situasi <span class="text-rose-600">* (Wajib)</span></label><input type="file" id="p_situation_media" required accept="image/*,application/pdf" class="w-full text-xs"></div>
+                            <div class="p-3.5 rounded-2xl border border-dashed border-rose-300 bg-rose-50/40 space-y-2"><label class="block text-xs font-bold text-slate-800">Bukti Surat <span class="text-rose-600">* (Wajib)</span></label><input type="file" id="p_media" required accept="image/*,application/pdf" class="w-full text-xs"></div>
                         </div>
                         <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white font-semibold text-sm">Simpan Data dan Kirim EmailJS</button>
                     </form>
@@ -1111,7 +1111,7 @@
                             <div><label class="block text-xs font-semibold mb-1">Selesai Cuti *</label><input type="date" id="c_end" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
                         </div>
                         <div><label class="block text-xs font-semibold mb-1">Alasan Cuti *</label><textarea id="c_reason" required rows="3" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></textarea></div>
-                        <div><label class="block text-xs font-semibold mb-1">Dokumen Pendukung (Opsional)</label><input type="file" id="c_media" accept="image/*,application/pdf" class="w-full text-xs"></div>
+                        <div class="p-3.5 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 space-y-2"><label class="block text-xs font-bold text-slate-800">Dokumen Pendukung <span class="text-rose-600">* (Wajib)</span></label><input type="file" id="c_media" required accept="image/*,application/pdf" class="w-full text-xs"></div>
                         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm">Simpan Cuti</button>
                     </form>
                 </div>
@@ -2204,9 +2204,14 @@
 
         window.handlePunishmentSubmit = async (e) => {
             e.preventDefault();
+            const situationFile = document.getElementById("p_situation_media").files[0];
+            const evidenceFile = document.getElementById("p_media").files[0];
+            if (!situationFile || !evidenceFile) {
+                return showToast("Wajib melampirkan Foto Situasi dan Bukti Surat!", "error");
+            }
             const employeeName = document.getElementById("p_employee").value, dept = getEmpDept({ employeeName }), type = document.getElementById("p_type").value, violation = document.getElementById("p_violation").value, startDate = document.getElementById("p_start").value, endDate = document.getElementById("p_end").value, issuer = document.getElementById("p_issuer").value;
-            const mediaUrl = await uploadMediaFile(document.getElementById("p_media").files[0], "sp");
-            const situationMediaUrl = await uploadMediaFile(document.getElementById("p_situation_media").files[0], "sp_sit");
+            const mediaUrl = await uploadMediaFile(evidenceFile, "sp");
+            const situationMediaUrl = await uploadMediaFile(situationFile, "sp_sit");
             const nowIso = new Date().toISOString();
             if (db) {
                 await addDoc(collection(db, "laundry_punishments"), { employeeName, dept, type, violation, startDate, endDate, issuer, mediaUrl, situationMediaUrl, createdAt: nowIso });
@@ -2218,8 +2223,12 @@
         };
         window.handleCutiSubmit = async (e) => {
             e.preventDefault();
+            const docFile = document.getElementById("c_media").files[0];
+            if (!docFile) {
+                return showToast("Wajib melampirkan Dokumen Pendukung!", "error");
+            }
             const employeeName = document.getElementById("c_employee").value, dept = getEmpDept({ employeeName }), type = document.getElementById("c_type").value, startDate = document.getElementById("c_start").value, endDate = document.getElementById("c_end").value, reason = document.getElementById("c_reason").value;
-            const mediaUrl = await uploadMediaFile(document.getElementById("c_media").files[0], "cuti");
+            const mediaUrl = await uploadMediaFile(docFile, "cuti");
             const nowIso = new Date().toISOString();
             if (db) {
                 await addDoc(collection(db, "laundry_cutis"), { employeeName, dept, type, startDate, endDate, reason, mediaUrl, createdAt: nowIso });
