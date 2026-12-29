@@ -1219,21 +1219,139 @@
 
             <!-- ABOUT -->
             <section id="section-about" class="section-panel hidden space-y-6">
-                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-exec text-white rounded-b-[2.5rem] border-b border-x border-sky-400/30 overflow-hidden p-7 sm:p-12 text-center">
-                    <div class="relative z-10 max-w-5xl mx-auto space-y-8">
-                        <div class="fp-emblem-exec w-24 h-24 mx-auto rounded-full border border-sky-400/50 flex items-center justify-center">
-                            <i class="ph-duotone ph-fingerprint text-5xl text-sky-300"></i>
+                <!-- HERO EXECUTIVE -->
+                <div class="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8 relative about-hero-exec text-white rounded-b-[2.5rem] border-b border-x border-sky-400/30 overflow-hidden p-7 sm:p-12">
+                    <div class="login-grid-overlay absolute inset-0 opacity-35"></div>
+                    <div class="relative z-10 max-w-5xl mx-auto text-center space-y-6">
+                        <div class="relative w-24 h-24 mx-auto">
+                            <div class="finger-ring absolute inset-0 rounded-full border border-sky-400/50 pointer-events-none"></div>
+                            <div class="orbit-ring absolute -inset-2 rounded-full border border-dashed border-sky-400/40 pointer-events-none"></div>
+                            <div class="fp-emblem-exec w-24 h-24 rounded-full border border-sky-400/50 flex items-center justify-center relative overflow-hidden">
+                                <i class="ph-duotone ph-fingerprint text-5xl text-sky-300"></i>
+                                <div class="scanner-beam absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-sky-300 to-transparent"></div>
+                            </div>
                         </div>
                         <div class="space-y-2.5">
-                            <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.32em] text-sky-300/90">Four-Core Executive Architecture &bull; Site PAMA BRCB</p>
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[10px] font-mono font-bold uppercase tracking-[0.22em]">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 core-led"></span>
+                                Four-Core Executive Architecture &bull; Site PAMA BRCB
+                            </div>
                             <h3 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight">ARCO <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-400 to-emerald-300">DSP</span></h3>
-                            <p class="text-xs sm:text-sm font-mono text-sky-200/85 uppercase tracking-[0.2em]">Integrated Attendance &amp; HRD Command Center</p>
+                            <p class="text-xs sm:text-sm font-mono text-sky-200/90 uppercase tracking-[0.2em]">Integrated Attendance &amp; HRD Command Center</p>
+                            <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed pt-1">
+                                Platform terpadu untuk monitoring kehadiran karyawan berbasis mesin fingerprint, manajemen kedisiplinan (SP &amp; Konseling), administrasi cuti, radar kepatuhan QHSE, hingga kontrol lintas 7 departemen secara real-time.
+                            </p>
                         </div>
-                        <div class="pt-6 border-t border-white/10 space-y-2">
-                            <p class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.22em]">Dirancang &amp; Dikembangkan dengan Dedikasi Penuh</p>
-                            <p class="h7w-watermark text-sm sm:text-base font-bold uppercase text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-emerald-300">Created by H7W</p>
+                        <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                            <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-mono text-sky-200">Versi 4.0 Executive</span>
+                            <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-mono text-emerald-300">PWA Installable</span>
+                            <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-mono text-cyan-200">Real-Time Cloud Sync</span>
+                            <span class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 text-[10px] font-mono text-amber-200">Cut-Off 26 s/d 25 (2026–2030)</span>
                         </div>
                     </div>
+                </div>
+
+                <!-- ARSITEKTUR FOUR-CORE -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div>
+                            <h4 class="font-display font-extrabold text-slate-900 text-lg">Arsitektur Four-Core Storage &amp; Sync</h4>
+                            <p class="text-xs text-slate-500">Empat mesin inti yang menjaga kecepatan, keamanan, dan ketersediaan data ARCO DSP.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-slate-900 text-emerald-300 text-[10px] font-mono font-bold uppercase tracking-wider">4/4 Core Online</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="about-storage-card rounded-2xl p-5 text-white space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300"><i class="ph-duotone ph-hard-drives text-2xl"></i></span>
+                                <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">CORE 01</span>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-sm text-white">Local Snapshot Cache</h5>
+                                <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Penyimpanan lokal browser untuk akses instan tanpa loading lama dan ketahanan saat koneksi tidak stabil.</p>
+                            </div>
+                        </div>
+                        <div class="about-storage-card rounded-2xl p-5 text-white space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300"><i class="ph-duotone ph-fire text-2xl"></i></span>
+                                <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">CORE 02</span>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-sm text-white">Firebase Cloud Firestore</h5>
+                                <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Sinkronisasi real-time lintas perangkat untuk data karyawan, SP, cuti, kotak masuk, presensi online, dan log aktivitas.</p>
+                            </div>
+                        </div>
+                        <div class="about-storage-card rounded-2xl p-5 text-white space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300"><i class="ph-duotone ph-google-drive-logo text-2xl"></i></span>
+                                <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">CORE 03</span>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-sm text-white">Google Drive (GAS)</h5>
+                                <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Integrasi Google Apps Script untuk pengarsipan aman bukti surat SP, foto situasi, dan dokumen pendukung cuti.</p>
+                            </div>
+                        </div>
+                        <div class="about-storage-card rounded-2xl p-5 text-white space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300"><i class="ph-duotone ph-envelope-simple-open text-2xl"></i></span>
+                                <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold">CORE 04</span>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-sm text-white">EmailJS Dispatch Engine</h5>
+                                <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Pengiriman notifikasi email otomatis ke pusat administrasi setiap ada pencatatan punishment maupun pengajuan cuti.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KAPABILITAS & 7 DEPARTEMEN -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="about-exec-card rounded-3xl p-6 text-white space-y-4">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+                            <span class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center"><i class="ph-duotone ph-cpu text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-base">Modul &amp; Kapabilitas Utama</h4>
+                                <p class="text-[11px] text-slate-400">Ekosistem terintegrasi dalam satu aplikasi</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-slate-200">
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i><span><strong>Dashboard Kehadiran &amp; Tren Harian</strong> dengan grafik interaktif Chart.js dan evaluasi otomatis per shift.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i><span><strong>HRD Command Center</strong> lengkap dengan deteksi otomatis <em>Langganan Punishment</em> (≥2x sanksi).</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i><span><strong>QHSE All-Dept Center</strong> khusus pemantauan skor kepatuhan, Zero-SP, dan matriks risiko K3 &amp; disiplin.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i><span><strong>Panel Developer &amp; Customer Service</strong> dengan monitoring perangkat online, status install HP, lokasi GPS, dan manajemen keypass.</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-emerald-400 text-base shrink-0 mt-0.5"></i><span><strong>Multi-Format Export</strong> laporan kehadiran &amp; histori SP ke format CSV, Excel (XLSX), dan PDF siap cetak.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="about-exec-card rounded-3xl p-6 text-white space-y-4">
+                        <div class="flex items-center gap-3 border-b border-white/10 pb-3">
+                            <span class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center"><i class="ph-duotone ph-buildings text-2xl"></i></span>
+                            <div>
+                                <h4 class="font-display font-bold text-base">Cakupan 7 Departemen &amp; Hak Akses</h4>
+                                <p class="text-[11px] text-slate-400">Site PAMA BRCB &bull; Role-Based Security</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-sky-400/25 text-[11px] font-semibold text-sky-200">SITE GENERAL SUPPORT</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-amber-400/25 text-[11px] font-semibold text-amber-200">COOK &amp; BAKERY</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-emerald-400/25 text-[11px] font-semibold text-emerald-200">PACKER</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-cyan-400/25 text-[11px] font-semibold text-cyan-200">WAITRESS</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-blue-400/25 text-[11px] font-semibold text-blue-200">DRIVER</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-slate-400/25 text-[11px] font-semibold text-slate-200">MAINTENANCE</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-violet-400/25 text-[11px] font-semibold text-violet-200">LAUNDRY</span>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2.5 text-[11px]">
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><p class="font-bold text-sky-300">All Department</p><p class="text-slate-400 text-[10px] mt-0.5">Developer, PJO, Admin, QHSE</p></div>
+                            <div class="p-3 rounded-xl bg-white/5 border border-white/10"><p class="font-bold text-violet-300">Scoped PIC</p><p class="text-slate-400 text-[10px] mt-0.5">PIC Laundry, Kitchen, Product</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER WATERMARK -->
+                <div class="about-exec-card rounded-3xl p-6 text-center space-y-2">
+                    <p class="text-[10px] font-mono text-slate-400 uppercase tracking-[0.24em]">Dirancang &amp; Dikembangkan dengan Dedikasi Penuh</p>
+                    <p class="h7w-watermark text-base sm:text-lg font-extrabold uppercase text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-blue-300 to-emerald-300">Created by H7W</p>
+                    <p class="text-[10px] font-mono text-slate-500">&copy; 2026–2030 ARCO DSP &bull; All Rights Reserved</p>
                 </div>
             </section>
         </main>
