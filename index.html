@@ -97,173 +97,50 @@
     </script>
 
     <style>
-        /* === NATIVE APP EXPERIENCE (OPTIMIZED & LIGHTWEIGHT) === */
-        * {
-            -webkit-tap-highlight-color: transparent;
-            box-sizing: border-box;
-        }
-        html, body {
-            overscroll-behavior: none;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        button, a, .nav-item, .mobile-tab-btn {
-            touch-action: manipulation;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        button:active, .mobile-tab-btn:active {
-            transform: scale(0.97);
-        }
-
-        body {
-            background-color: #f4f6fb;
-            color: #0f172a;
-            overflow-x: hidden;
-            min-height: 100vh;
-            min-height: 100dvh;
-        }
-
-        body.is-logged-out {
-            overflow: hidden !important;
-            height: 100dvh !important;
-            max-height: 100dvh !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-        }
-        body.is-logged-out #sidebar,
-        body.is-logged-out #mobileBackdrop,
-        body.is-logged-out .mobile-bottom-nav,
-        body.is-logged-out .mobile-nav-backdrop,
-        body.is-logged-out .mobile-quick-menu {
-            display: none !important;
-            opacity: 0 !important;
-            visibility: hidden !important;
-            pointer-events: none !important;
-        }
-        body.is-logged-out .main-content {
-            display: none !important;
-            margin-left: 0 !important;
-        }
-        #loginOverlay {
-            position: fixed;
-            inset: 0;
-            width: 100vw; height: 100dvh; min-height: 100vh;
-            display: flex; align-items: center; justify-content: center;
-            padding: 1rem; overflow-y: auto; z-index: 9999;
-        }
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+        html, body { overscroll-behavior: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        button, a, .nav-item, .mobile-tab-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        button:active, .mobile-tab-btn:active { transform: scale(0.97); }
+        body { background-color: #f4f6fb; color: #0f172a; overflow-x: hidden; min-height: 100vh; min-height: 100dvh; }
+        body.is-logged-out { overflow: hidden !important; height: 100dvh !important; max-height: 100dvh !important; padding: 0 !important; margin: 0 !important; position: fixed; inset: 0; width: 100%; }
+        body.is-logged-out #sidebar, body.is-logged-out #mobileBackdrop, body.is-logged-out .mobile-bottom-nav, body.is-logged-out .mobile-nav-backdrop, body.is-logged-out .mobile-quick-menu { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+        body.is-logged-out .main-content { display: none !important; margin-left: 0 !important; }
+        #loginOverlay { position: fixed; inset: 0; width: 100vw; height: 100dvh; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto; z-index: 9999; }
         #loginOverlay.hidden { display: none !important; }
-
-        #topAlertBanner {
-            position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%;
-            transform: translate(-50%, -140%); z-index: 10100;
-            width: min(94vw, 460px);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-            opacity: 0; pointer-events: none;
-        }
+        #topAlertBanner { position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%; transform: translate(-50%, -140%); z-index: 10100; width: min(94vw, 460px); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; opacity: 0; pointer-events: none; }
         #topAlertBanner.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-
-        #permissionModal {
-            position: fixed; inset: 0; z-index: 10020;
-            background: rgba(2, 6, 23, 0.85);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            display: flex; align-items: center; justify-content: center; padding: 1rem;
-        }
+        #permissionModal { position: fixed; inset: 0; z-index: 10020; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
         #permissionModal.hidden { display: none !important; }
-
-        /* SIDEBAR AUTO-HIDE */
-        .sidebar {
-            width: 276px;
-            transition: width 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
-            will-change: width, transform;
-            box-shadow: 10px 0 30px -16px rgba(15, 23, 42, 0.14);
-        }
+        .sidebar { width: 276px; transition: width 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease; will-change: width, transform; box-shadow: 10px 0 30px -16px rgba(15, 23, 42, 0.14); }
         @media (min-width: 1024px) {
-            .sidebar {
-                width: 78px;
-                background: #ffffff;
-            }
-            .sidebar:hover, .sidebar.pinned {
-                width: 276px;
-                box-shadow: 20px 0 48px -12px rgba(15, 23, 42, 0.20);
-            }
-            .sidebar .nav-text,
-            .sidebar .brand-text,
-            .sidebar .footer-text,
-            .sidebar .nav-group-label {
-                opacity: 0; transform: translateX(-6px);
-                transition: opacity 0.18s ease, transform 0.2s ease;
-                white-space: nowrap; pointer-events: none;
-            }
-            .sidebar:hover .nav-text, .sidebar.pinned .nav-text,
-            .sidebar:hover .brand-text, .sidebar.pinned .brand-text,
-            .sidebar:hover .footer-text, .sidebar.pinned .footer-text,
-            .sidebar:hover .nav-group-label, .sidebar.pinned .nav-group-label {
-                opacity: 1; transform: translateX(0); pointer-events: auto;
-            }
+            .sidebar { width: 78px; background: #ffffff; }
+            .sidebar:hover, .sidebar.pinned { width: 276px; box-shadow: 20px 0 48px -12px rgba(15, 23, 42, 0.20); }
+            .sidebar .nav-text, .sidebar .brand-text, .sidebar .footer-text, .sidebar .nav-group-label { opacity: 0; transform: translateX(-6px); transition: opacity 0.18s ease, transform 0.2s ease; white-space: nowrap; pointer-events: none; }
+            .sidebar:hover .nav-text, .sidebar.pinned .nav-text, .sidebar:hover .brand-text, .sidebar.pinned .brand-text, .sidebar:hover .footer-text, .sidebar.pinned .footer-text, .sidebar:hover .nav-group-label, .sidebar.pinned .nav-group-label { opacity: 1; transform: translateX(0); pointer-events: auto; }
             .main-content { margin-left: 78px; transition: margin-left 0.28s ease; }
             .sidebar.pinned ~ .main-content { margin-left: 276px; }
         }
-
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        .glass-header {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0d9488 100%);
-            box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.45);
-            padding-top: env(safe-area-inset-top);
-        }
-        .hacker-grid-subtle {
-            background-image:
-                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
+        .glass-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0d9488 100%); box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.45); padding-top: env(safe-area-inset-top); }
+        .hacker-grid-subtle { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px); background-size: 20px 20px; }
         .num-tabular { font-variant-numeric: tabular-nums; }
-        .nav-item.active {
-            background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45);
-        }
+        .nav-item.active { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: #ffffff; box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45); }
         .nav-item.active i { color: #ffffff !important; }
         .section-panel { animation: fadeUpFast 0.2s ease-out; }
         @keyframes fadeUpFast { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes corePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
         .core-led { animation: corePulse 2.2s ease-in-out infinite; }
-
-        .login-bg {
-            background:
-                radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.38) 0%, transparent 48%),
-                radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.28) 0%, transparent 48%),
-                #020617;
-        }
-        .login-grid-overlay {
-            background-image:
-                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-            background-size: 40px 40px; pointer-events: none;
-        }
+        .login-bg { background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.38) 0%, transparent 48%), radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.28) 0%, transparent 48%), #020617; }
+        .login-grid-overlay { background-image: linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
         @keyframes scanLine { 0% { transform: translateY(-6px); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(90px); opacity: 0; } }
         .scanner-beam { animation: scanLine 2.4s ease-in-out infinite; }
-
-        .role-dropdown-menu {
-            transform-origin: top center;
-            transition: opacity 0.18s ease, transform 0.2s ease;
-        }
+        .role-dropdown-menu { transform-origin: top center; transition: opacity 0.18s ease, transform 0.2s ease; }
         .role-dropdown-menu.closed { opacity: 0; transform: translateY(-6px) scale(0.98); pointer-events: none; }
         .role-dropdown-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-
-        #appSplashScreen {
-            position: fixed; inset: 0; z-index: 10050;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.25) 0%, transparent 45%), #020617;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
-        }
+        #appSplashScreen { position: fixed; inset: 0; z-index: 10050; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, rgba(37, 99, 235, 0.25) 0%, transparent 45%), #020617; transition: opacity 0.45s ease, visibility 0.45s ease; }
         #appSplashScreen.splash-hide { opacity: 0; visibility: hidden; pointer-events: none; }
         .splash-logo-stage { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
         .splash-orbit-outer { position: absolute; inset: -6px; border-radius: 9999px; border: 1.5px solid transparent; border-top-color: rgba(56, 189, 248, 0.9); animation: orbitSpin 2s linear infinite; }
@@ -275,120 +152,40 @@
         @keyframes splashShimmer { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
         @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .h7w-watermark { font-family: 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.28em; }
-
-        .luxury-card {
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-        }
-        .card-3d {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.08);
-        }
-        .card-3d:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14);
-        }
-        /* === HISTORY CARDS === */
-        .history-3d-card {
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.95);
-            box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.10);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .history-3d-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.16);
-        }
+        .luxury-card { background: #ffffff; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08); }
+        .card-3d { transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.08); }
+        .card-3d:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14); }
+        .history-3d-card { background: #ffffff; border: 1px solid rgba(226, 232, 240, 0.95); box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.10); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .history-3d-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.16); }
         .history-3d-card.is-sp { border-left: 5px solid #f43f5e; }
         .history-3d-card.is-konseling { border-left: 5px solid #0ea5e9; }
         .history-3d-card.is-cuti { border-left: 5px solid #10b981; }
-
-        .dept-3d-card {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12);
-            overflow: hidden;
-        }
+        .dept-3d-card { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12); overflow: hidden; }
         .dept-3d-card:hover { transform: translateY(-2px); }
         .dept-3d-card.is-alert { border-color: rgba(244, 63, 94, 0.45); }
-
-        .about-hero-exec {
-            background: linear-gradient(135deg, #020617 0%, #0b1930 42%, #102a5c 76%, #172554 100%);
-            box-shadow: 0 20px 50px -18px rgba(2, 6, 23, 0.65);
-        }
+        .about-hero-exec { background: linear-gradient(135deg, #020617 0%, #0b1930 42%, #102a5c 76%, #172554 100%); box-shadow: 0 20px 50px -18px rgba(2, 6, 23, 0.65); }
         .modal-backdrop { background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px); }
-
-        .rekap-glass-3d {
-            background: #ffffff;
-            border: 1px solid rgba(5, 150, 105, 0.24);
-            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
-        }
+        .rekap-glass-3d { background: #ffffff; border: 1px solid rgba(5, 150, 105, 0.24); box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08); }
         .rekap-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
         .rekap-scrollbar::-webkit-scrollbar-track { background: rgba(226, 232, 240, 0.7); border-radius: 999px; }
         .rekap-scrollbar::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #059669, #0d9488); border-radius: 999px; }
-
         .mobile-bottom-nav, .mobile-nav-backdrop, .mobile-quick-menu { display: none; }
         @media (max-width: 1023px) {
             body { min-height: 100dvh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
             body:not(.is-logged-out) #sidebar { display: flex !important; width: 272px !important; z-index: 100 !important; }
             .main-content { margin-left: 0 !important; }
-
-            header.glass-header {
-                height: auto !important;
-                min-height: 60px !important;
-                padding: calc(8px + env(safe-area-inset-top)) 10px 8px 10px !important;
-                gap: 8px !important;
-                flex-wrap: nowrap !important;
-            }
-            header.glass-header #roleBadge {
-                max-width: 148px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-                font-size: 9px !important; padding: 2px 7px !important;
-            }
-            header.glass-header #pageTitle {
-                font-size: 13px !important; line-height: 1.2 !important;
-                white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-            }
-            header.glass-header #activePeriodSelect {
-                max-width: 118px !important; padding: 7px 22px 7px 26px !important; font-size: 10px !important;
-            }
-
+            header.glass-header { height: auto !important; min-height: 60px !important; padding: calc(8px + env(safe-area-inset-top)) 10px 8px 10px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+            header.glass-header #roleBadge { max-width: 148px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px !important; padding: 2px 7px !important; }
+            header.glass-header #pageTitle { font-size: 13px !important; line-height: 1.2 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            header.glass-header #activePeriodSelect { max-width: 118px !important; padding: 7px 22px 7px 26px !important; font-size: 10px !important; }
             main.flex-1 { padding: 10px 10px calc(104px + env(safe-area-inset-bottom)) !important; }
-            main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]),
-            .section-panel.space-y-6 > :not([hidden]) ~ :not([hidden]),
-            .section-panel.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem !important; }
-
-            .mobile-bottom-nav {
-                display: grid !important;
-                grid-template-columns: repeat(5, minmax(0, 1fr));
-                position: fixed; z-index: 85;
-                left: 12px; right: 12px; max-width: 440px; margin: 0 auto;
-                bottom: calc(12px + env(safe-area-inset-bottom));
-                min-height: 62px; padding: 6px;
-                border: 1px solid rgba(255, 255, 255, 0.22);
-                border-radius: 26px;
-                background: rgba(15, 23, 42, 0.94);
-                box-shadow: 0 12px 30px -10px rgba(2, 6, 23, 0.55);
-            }
-            .mobile-tab-btn {
-                display: flex; flex-direction: column; align-items: center; justify-content: center;
-                gap: 3px; border: 0; border-radius: 20px; color: #94a3b8; background: transparent;
-                font: 700 9px/1.1 Inter, sans-serif;
-            }
+            main.flex-1.space-y-6 > :not([hidden]) ~ :not([hidden]), .section-panel.space-y-6 > :not([hidden]) ~ :not([hidden]), .section-panel.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem !important; }
+            .mobile-bottom-nav { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; z-index: 85; left: 12px; right: 12px; max-width: 440px; margin: 0 auto; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 62px; padding: 6px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 26px; background: rgba(15, 23, 42, 0.94); box-shadow: 0 12px 30px -10px rgba(2, 6, 23, 0.55); }
+            .mobile-tab-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; border-radius: 20px; color: #94a3b8; background: transparent; font: 700 9px/1.1 Inter, sans-serif; }
             .mobile-tab-btn i { font-size: 20px; line-height: 1; }
-            .mobile-tab-btn.active {
-                color: #ffffff;
-                background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
-            }
+            .mobile-tab-btn.active { color: #ffffff; background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%); }
             .mobile-nav-backdrop { display: block; position: fixed; inset: 0; z-index: 89; background: rgba(15, 23, 42, .45); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-            .mobile-quick-menu {
-                display: block; position: fixed; z-index: 95;
-                left: 12px; right: 12px; max-width: 440px; margin: 0 auto;
-                bottom: calc(84px + env(safe-area-inset-bottom));
-                max-height: min(76dvh, 600px); overflow-y: auto; padding: 14px;
-                border: 1px solid #e2e8f0; border-radius: 24px; background: #ffffff;
-                box-shadow: 0 20px 50px -20px rgba(15, 23, 42, .35);
-                transform: translateY(14px); opacity: 0; pointer-events: none; transition: all .2s ease;
-            }
+            .mobile-quick-menu { display: block; position: fixed; z-index: 95; left: 12px; right: 12px; max-width: 440px; margin: 0 auto; bottom: calc(84px + env(safe-area-inset-bottom)); max-height: min(76dvh, 600px); overflow-y: auto; padding: 14px; border: 1px solid #e2e8f0; border-radius: 24px; background: #ffffff; box-shadow: 0 20px 50px -20px rgba(15, 23, 42, .35); transform: translateY(14px); opacity: 0; pointer-events: none; transition: all .2s ease; }
             body.mobile-menu-open .mobile-nav-backdrop { opacity: 1; pointer-events: auto; }
             body.mobile-menu-open .mobile-quick-menu { opacity: 1; transform: translateY(0); pointer-events: auto; }
             .mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
@@ -607,10 +404,8 @@
                 <button onclick="switchSection('departments')" id="nav-departments" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-buildings text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Indikator Dept</span></button>
                 <button onclick="switchSection('table')" id="nav-table" class="nav-item w-full flex items-center px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap overflow-hidden"><i class="ph-duotone ph-table text-2xl flex-shrink-0 text-slate-500"></i><span class="nav-text ml-3.5 font-semibold text-sm">Data Log Kehadiran</span></button>
 
-                <!-- MENU EKSKLUSIF ADMIN, DEV & PJO: REKAP ABSENSI -->
                 <button onclick="switchSection('rekap-absensi')" id="nav-rekap-absensi" class="nav-item hidden w-full flex items-center px-3.5 py-2.5 rounded-xl text-emerald-700 bg-emerald-50/80 hover:bg-emerald-100 transition-all whitespace-nowrap overflow-hidden border border-emerald-200/80"><i class="ph-duotone ph-file-xls text-2xl flex-shrink-0 text-emerald-600"></i><span class="nav-text ml-3.5 font-bold text-sm">Rekap Absensi</span></button>
 
-                <!-- MENU EKSKLUSIF QHSE -->
                 <button onclick="switchSection('qhse')" id="nav-qhse" class="nav-item hidden w-full flex items-center px-3.5 py-2.5 rounded-xl text-teal-700 bg-teal-50/70 hover:bg-teal-100 transition-all whitespace-nowrap overflow-hidden border border-teal-200/70"><i class="ph-duotone ph-shield-checkered text-2xl flex-shrink-0 text-teal-600"></i><span class="nav-text ml-3.5 font-bold text-sm">QHSE All-Dept Center</span></button>
 
                 <p class="nav-group-label px-3.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-teal-600">HRD Command Center</p>
@@ -718,7 +513,7 @@
                 </div>
             </section>
 
-            <!-- ==================== FITUR REKAP ABSENSI (TERINTEGRASI JAM MASUK & KALIBRASI FINGERSPOT) ==================== -->
+            <!-- REKAP ABSENSI -->
             <section id="section-rekap-absensi" class="section-panel hidden space-y-6">
                 <div class="about-hero-exec rounded-3xl p-5 sm:p-7 text-white relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -737,7 +532,6 @@
                     </div>
                 </div>
 
-                <!-- Sub-tab 1: Upload -->
                 <div id="rekapViewUpload" class="space-y-5">
                     <div class="rekap-glass-3d rounded-3xl p-6 sm:p-10">
                         <div id="rekapDropZone" onclick="document.getElementById('rekapFileInput').click()" class="group border-2 border-dashed border-emerald-500/40 hover:border-emerald-600 bg-emerald-50/30 hover:bg-emerald-50/60 rounded-2xl p-8 sm:p-12 text-center transition-all cursor-pointer">
@@ -770,7 +564,6 @@
                     </div>
                 </div>
 
-                <!-- Sub-tab 2: Arsip Cloud -->
                 <div id="rekapViewSaved" class="hidden space-y-5">
                     <div class="rekap-glass-3d rounded-3xl p-5 sm:p-7 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
@@ -785,7 +578,6 @@
                     </div>
                 </div>
 
-                <!-- Sub-tab 3: Tabel Ringkasan + Indikator Ketercapaian per Dept -->
                 <div id="rekapViewSummary" class="hidden space-y-5">
                     <div id="rekapNoDataSummary" class="rekap-glass-3d rounded-3xl p-10 text-center">
                         <p class="font-bold text-slate-800 text-sm mb-1">Belum Ada Data untuk Diringkas</p>
@@ -801,7 +593,6 @@
                             <div class="rekap-glass-3d rounded-2xl p-4"><p class="text-[10px] font-mono font-bold uppercase text-slate-500">Total Terlambat</p><p id="rekapStatIncomplete" class="font-display text-2xl font-bold text-rose-600 mt-1">0</p></div>
                         </div>
 
-                        <!-- INDIKATOR KETERCAPAIAN PER DEPARTMENT (INTEGRASI ARSIP) -->
                         <div class="rekap-glass-3d rounded-2xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
                                 <h4 class="font-display font-bold text-slate-900 text-sm">Indikator Ketercapaian On-Time per Departemen (Terkalibrasi Aturan Jam Masuk)</h4>
@@ -848,7 +639,7 @@
                 </div>
             </section>
 
-            <!-- SECTION EKSKLUSIF: QHSE ALL-DEPT COMMAND CENTER -->
+            <!-- QHSE -->
             <section id="section-qhse" class="section-panel hidden space-y-6">
                 <div class="about-hero-exec rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -865,30 +656,12 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="card-3d bg-white rounded-2xl p-5 border border-teal-200/80">
-                        <p class="text-[10px] font-bold uppercase text-teal-600">Total Departemen</p>
-                        <h4 id="qhseTotalDepts" class="font-display font-extrabold text-3xl text-slate-900 mt-1">7</h4>
-                        <p class="text-[11px] text-slate-500 mt-1">Pantauan Aktif Site</p>
-                    </div>
-                    <div class="card-3d bg-white rounded-2xl p-5 border border-emerald-200/80">
-                        <p class="text-[10px] font-bold uppercase text-emerald-600">Zero-SP Departemen</p>
-                        <h4 id="qhseZeroSpDepts" class="font-display font-extrabold text-3xl text-emerald-700 mt-1">0</h4>
-                        <p class="text-[11px] text-slate-500 mt-1">Bersih dari Sanksi Aktif</p>
-                    </div>
-                    <div class="card-3d bg-white rounded-2xl p-5 border border-rose-200/80">
-                        <p class="text-[10px] font-bold uppercase text-rose-600">Dept Perlu Atensi</p>
-                        <h4 id="qhseRiskDepts" class="font-display font-extrabold text-3xl text-rose-600 mt-1">0</h4>
-                        <p class="text-[11px] text-slate-500 mt-1">Memiliki SP / Telat Tinggi</p>
-                    </div>
-                    <div class="card-3d bg-white rounded-2xl p-5 border border-indigo-200/80">
-                        <p class="text-[10px] font-bold uppercase text-indigo-600">Total Kasus Sanksi</p>
-                        <h4 id="qhseTotalSp" class="font-display font-extrabold text-3xl text-indigo-700 mt-1">0</h4>
-                        <p class="text-[11px] text-slate-500 mt-1">All Department</p>
-                    </div>
+                    <div class="card-3d bg-white rounded-2xl p-5 border border-teal-200/80"><p class="text-[10px] font-bold uppercase text-teal-600">Total Departemen</p><h4 id="qhseTotalDepts" class="font-display font-extrabold text-3xl text-slate-900 mt-1">7</h4><p class="text-[11px] text-slate-500 mt-1">Pantauan Aktif Site</p></div>
+                    <div class="card-3d bg-white rounded-2xl p-5 border border-emerald-200/80"><p class="text-[10px] font-bold uppercase text-emerald-600">Zero-SP Departemen</p><h4 id="qhseZeroSpDepts" class="font-display font-extrabold text-3xl text-emerald-700 mt-1">0</h4><p class="text-[11px] text-slate-500 mt-1">Bersih dari Sanksi Aktif</p></div>
+                    <div class="card-3d bg-white rounded-2xl p-5 border border-rose-200/80"><p class="text-[10px] font-bold uppercase text-rose-600">Dept Perlu Atensi</p><h4 id="qhseRiskDepts" class="font-display font-extrabold text-3xl text-rose-600 mt-1">0</h4><p class="text-[11px] text-slate-500 mt-1">Memiliki SP / Telat Tinggi</p></div>
+                    <div class="card-3d bg-white rounded-2xl p-5 border border-indigo-200/80"><p class="text-[10px] font-bold uppercase text-indigo-600">Total Kasus Sanksi</p><h4 id="qhseTotalSp" class="font-display font-extrabold text-3xl text-indigo-700 mt-1">0</h4><p class="text-[11px] text-slate-500 mt-1">All Department</p></div>
                 </div>
-
                 <div class="luxury-card rounded-2xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                         <h4 class="font-display font-bold text-slate-900 text-base">Matriks Kepatuhan &amp; Risiko All Department</h4>
@@ -929,7 +702,7 @@
                 </div>
             </section>
 
-            <!-- TABLE: DATA LOG KEHADIRAN (TERINTEGRASI LANGSUNG DENGAN RINGKASAN REKAP ABSENSI) -->
+            <!-- DATA LOG KEHADIRAN -->
             <section id="section-table" class="section-panel hidden space-y-5">
                 <div class="rekap-glass-3d rounded-3xl overflow-hidden">
                     <div class="p-4 sm:p-5 border-b border-slate-200 bg-white space-y-3">
@@ -1004,7 +777,6 @@
                     <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-emerald-950 to-slate-900 text-white border border-emerald-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-emerald-300">Terinstall di HP (Real)</p><h3 id="devInstalledCount" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Deteksi Standalone / PWA</p></div>
                     <div class="card-3d rounded-2xl p-5 bg-gradient-to-br from-sky-950 to-slate-900 text-white border border-cyan-400/30"><p class="text-[10px] font-mono uppercase tracking-widest text-cyan-300">Total Log Aktivitas</p><h3 id="devActivityTotal" class="font-display font-extrabold text-3xl mt-2 num-tabular">0</h3><p class="text-[11px] text-slate-300 mt-1">Pantauan real-time keypass</p></div>
                 </div>
-
                 <div class="luxury-card rounded-2xl p-5 space-y-4 border-2 border-sky-200/80">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                         <div>
@@ -1015,7 +787,6 @@
                     </div>
                     <div id="devCsMessagesList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
                 </div>
-
                 <div class="luxury-card rounded-2xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3"><h3 class="font-display font-bold text-slate-900 text-base">Monitoring Pengguna Online, Status Install Real &amp; Lokasi Maps</h3><span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">LIVE SYNC</span></div>
                     <div class="overflow-x-auto border rounded-2xl"><table class="w-full text-left text-xs"><thead class="bg-slate-900 text-slate-200 font-mono text-[10px] uppercase"><tr><th class="p-3">Pengguna / Role</th><th class="p-3">Status</th><th class="p-3">Install di HP</th><th class="p-3">Perangkat</th><th class="p-3 text-right">Lokasi</th></tr></thead><tbody id="devPresenceTableBody" class="divide-y"></tbody></table></div>
@@ -1098,11 +869,66 @@
                     <button onclick="openDetailModal('LANGGANAN')" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold shrink-0">Lihat Daftar</button>
                 </div>
                 <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-                    <div onclick="openDetailModal('SP 1')" class="luxury-card card-3d rounded-2xl p-4 cursor-pointer"><p class="text-[10px] font-bold text-amber-600 uppercase">SP 1 (Berlaku)</p><h3 id="count-sp1" class="font-heading text-2xl font-extrabold mt-1">0</h3></div>
-                    <div onclick="openDetailModal('SP 2')" class="luxury-card card-3d rounded-2xl p-4 cursor-pointer"><p class="text-[10px] font-bold text-orange-600 uppercase">SP 2 (Berlaku)</p><h3 id="count-sp2" class="font-heading text-2xl font-extrabold mt-1">0</h3></div>
-                    <div onclick="openDetailModal('SP 3')" class="luxury-card card-3d rounded-2xl p-4 cursor-pointer"><p class="text-[10px] font-bold text-rose-600 uppercase">SP 3 (Berlaku)</p><h3 id="count-sp3" class="font-heading text-2xl font-extrabold mt-1">0</h3></div>
-                    <div onclick="openDetailModal('Konseling')" class="luxury-card card-3d rounded-2xl p-4 cursor-pointer"><p class="text-[10px] font-bold text-sky-600 uppercase">Konseling</p><h3 id="count-konseling" class="font-heading text-2xl font-extrabold mt-1">0</h3></div>
-                    <div onclick="openDetailModal('CUTI')" class="luxury-card card-3d rounded-2xl p-4 cursor-pointer col-span-2 lg:col-span-1"><p class="text-[10px] font-bold text-emerald-600 uppercase">Cuti Aktif</p><h3 id="count-cuti" class="font-heading text-2xl font-extrabold mt-1">0</h3></div>
+                    <div onclick="openDetailModal('SP 1')" class="group relative rounded-2xl p-4 sm:p-5 cursor-pointer bg-gradient-to-br from-amber-50 via-white to-amber-100/70 border border-amber-300/80 shadow-[0_10px_22px_-6px_rgba(245,158,11,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_16px_28px_-8px_rgba(245,158,11,0.45)] transition-all duration-200 overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full bg-amber-400/20 blur-xl"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-lg bg-amber-500 text-white text-[9px] font-mono font-extrabold tracking-wider shadow-sm">LEVEL 1</span>
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md"><i class="ph-bold ph-warning text-base"></i></div>
+                        </div>
+                        <p class="relative text-[10px] font-bold text-amber-800 uppercase tracking-wide mt-3">SP 1 (Berlaku)</p>
+                        <div class="relative flex items-baseline justify-between mt-1">
+                            <h3 id="count-sp1" class="font-heading text-3xl font-extrabold text-amber-700 num-tabular">0</h3>
+                            <span class="text-[10px] font-bold text-amber-600/80">Sanksi</span>
+                        </div>
+                    </div>
+                    <div onclick="openDetailModal('SP 2')" class="group relative rounded-2xl p-4 sm:p-5 cursor-pointer bg-gradient-to-br from-orange-50 via-white to-orange-100/70 border border-orange-300/80 shadow-[0_10px_22px_-6px_rgba(249,115,22,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_16px_28px_-8px_rgba(249,115,22,0.45)] transition-all duration-200 overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full bg-orange-400/20 blur-xl"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white text-[9px] font-mono font-extrabold tracking-wider shadow-sm">LEVEL 2</span>
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-400 to-red-500 text-white flex items-center justify-center shadow-md"><i class="ph-bold ph-warning-octagon text-base"></i></div>
+                        </div>
+                        <p class="relative text-[10px] font-bold text-orange-800 uppercase tracking-wide mt-3">SP 2 (Berlaku)</p>
+                        <div class="relative flex items-baseline justify-between mt-1">
+                            <h3 id="count-sp2" class="font-heading text-3xl font-extrabold text-orange-700 num-tabular">0</h3>
+                            <span class="text-[10px] font-bold text-orange-600/80">Sanksi</span>
+                        </div>
+                    </div>
+                    <div onclick="openDetailModal('SP 3')" class="group relative rounded-2xl p-4 sm:p-5 cursor-pointer bg-gradient-to-br from-rose-50 via-white to-rose-100/70 border border-rose-300/80 shadow-[0_10px_22px_-6px_rgba(244,63,94,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_16px_28px_-8px_rgba(244,63,94,0.45)] transition-all duration-200 overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full bg-rose-400/20 blur-xl"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[9px] font-mono font-extrabold tracking-wider shadow-sm">LEVEL 3</span>
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-red-700 text-white flex items-center justify-center shadow-md"><i class="ph-bold ph-siren text-base"></i></div>
+                        </div>
+                        <p class="relative text-[10px] font-bold text-rose-800 uppercase tracking-wide mt-3">SP 3 (Berlaku)</p>
+                        <div class="relative flex items-baseline justify-between mt-1">
+                            <h3 id="count-sp3" class="font-heading text-3xl font-extrabold text-rose-700 num-tabular">0</h3>
+                            <span class="text-[10px] font-bold text-rose-600/80">Sanksi</span>
+                        </div>
+                    </div>
+                    <div onclick="openDetailModal('Konseling')" class="group relative rounded-2xl p-4 sm:p-5 cursor-pointer bg-gradient-to-br from-sky-50 via-white to-sky-100/70 border border-sky-300/80 shadow-[0_10px_22px_-6px_rgba(14,165,233,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_16px_28px_-8px_rgba(14,165,233,0.45)] transition-all duration-200 overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full bg-sky-400/20 blur-xl"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[9px] font-mono font-extrabold tracking-wider shadow-sm">PEMBINAAN</span>
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center shadow-md"><i class="ph-bold ph-chats-circle text-base"></i></div>
+                        </div>
+                        <p class="relative text-[10px] font-bold text-sky-800 uppercase tracking-wide mt-3">Konseling</p>
+                        <div class="relative flex items-baseline justify-between mt-1">
+                            <h3 id="count-konseling" class="font-heading text-3xl font-extrabold text-sky-700 num-tabular">0</h3>
+                            <span class="text-[10px] font-bold text-sky-600/80">Sesi</span>
+                        </div>
+                    </div>
+                    <div onclick="openDetailModal('CUTI')" class="group relative rounded-2xl p-4 sm:p-5 cursor-pointer col-span-2 lg:col-span-1 bg-gradient-to-br from-emerald-50 via-white to-emerald-100/70 border border-emerald-300/80 shadow-[0_10px_22px_-6px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_16px_28px_-8px_rgba(16,185,129,0.45)] transition-all duration-200 overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 rounded-full bg-emerald-400/20 blur-xl"></div>
+                        <div class="relative flex items-center justify-between">
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[9px] font-mono font-extrabold tracking-wider shadow-sm">IZIN RESMI</span>
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-md"><i class="ph-bold ph-calendar-check text-base"></i></div>
+                        </div>
+                        <p class="relative text-[10px] font-bold text-emerald-800 uppercase tracking-wide mt-3">Cuti Aktif</p>
+                        <div class="relative flex items-baseline justify-between mt-1">
+                            <h3 id="count-cuti" class="font-heading text-3xl font-extrabold text-emerald-700 num-tabular">0</h3>
+                            <span class="text-[10px] font-bold text-emerald-600/80">Orang</span>
+                        </div>
+                    </div>
                 </div>
                 <div id="deptSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
             </section>
@@ -1254,6 +1080,18 @@
             <div id="modalBody" class="p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50/50"></div>
         </div>
     </div>
+    <div id="evidenceModal" class="fixed inset-0 z-[135] hidden items-center justify-center p-4 modal-backdrop">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+                <h3 id="evidenceModalTitle" class="font-heading font-bold text-base truncate">Pratinjau Dokumen</h3>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="evidenceOpenNewTab" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold flex items-center gap-1.5"><i class="ph-bold ph-arrow-square-out"></i><span>Tab Baru</span></a>
+                    <button onclick="closeModal('evidenceModal')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white"><i class="ph-bold ph-x"></i></button>
+                </div>
+            </div>
+            <div id="evidenceModalBody" class="p-4 overflow-y-auto flex-1 bg-slate-100 flex items-center justify-center min-h-[320px]"></div>
+        </div>
+    </div>
     <div id="editEmployeeModal" class="fixed inset-0 z-[125] hidden items-center justify-center p-4 modal-backdrop">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
@@ -1330,7 +1168,7 @@
         <i id="toastIcon" class="ph-fill ph-check-circle text-emerald-400 text-xl"></i><span id="toastMessage" class="text-xs sm:text-sm font-semibold">Berhasil!</span>
     </div>
 
-    <!-- ==================== SCRIPT LOGIKA REKAP ABSENSI (TERINTEGRASI JAM MASUK, FUZZY CALIBRATION & DATA LOG KEHADIRAN) ==================== -->
+    <!-- ==================== SCRIPT LOGIKA REKAP ABSENSI (PEMBACA JAM EXCEL AKURAT) ==================== -->
     <script>
         let rekapWorkbook = null;
         let rekapProcessedData = [];
@@ -1342,7 +1180,7 @@
         let rekapDeleteTargetId = null;
         let rekapEditTargetId = null;
 
-        // Normalisasi string untuk kalibrasi nama (hapus tanda baca, gelar singkat, spasi ganda)
+        // Normalisasi string untuk kalibrasi nama
         function normalizeNameForMatch(str) {
             return String(str || '')
                 .toLowerCase()
@@ -1352,7 +1190,6 @@
                 .trim();
         }
 
-        // Hitung jarak Levenshtein untuk toleransi typo
         function levenshteinDistance(a, b) {
             if (a === b) return 0;
             if (!a.length) return b.length;
@@ -1369,7 +1206,6 @@
             return matrix[b.length][a.length];
         }
 
-        // Skor kemiripan nama (0 - 1) mendukung singkatan, kata parsial, dan typo
         function nameSimilarityScore(rawA, rawB) {
             const a = normalizeNameForMatch(rawA);
             const b = normalizeNameForMatch(rawB);
@@ -1394,7 +1230,6 @@
             return Math.max(tokenScore, levScore);
         }
 
-        // Kalibrasi nama dari Fingerspot dengan Daftar Karyawan (Anti-Duplikasi)
         window.calibrateEmployeeName = function(rawName, rawDept) {
             const masterList = typeof window.getAllEmployees === 'function' ? window.getAllEmployees() : [];
             const cleanRaw = String(rawName || '').trim();
@@ -1405,38 +1240,17 @@
             let bestScore = 0;
             for (const emp of masterList) {
                 const score = nameSimilarityScore(cleanRaw, emp.name);
-                if (score > bestScore) {
-                    bestScore = score;
-                    bestEmp = emp;
-                }
+                if (score > bestScore) { bestScore = score; bestEmp = emp; }
             }
             if (bestEmp && bestScore >= 0.72) {
-                return {
-                    name: bestEmp.name,
-                    dept: String(bestEmp.dept || rawDept || 'LAINNYA').trim().toUpperCase(),
-                    matched: true,
-                    score: bestScore
-                };
+                return { name: bestEmp.name, dept: String(bestEmp.dept || rawDept || 'LAINNYA').trim().toUpperCase(), matched: true, score: bestScore };
             }
-            return {
-                name: cleanRaw,
-                dept: String(rawDept || 'LAINNYA').trim().toUpperCase(),
-                matched: false,
-                score: bestScore
-            };
+            return { name: cleanRaw, dept: String(rawDept || 'LAINNYA').trim().toUpperCase(), matched: false, score: bestScore };
         };
 
         function rekapSwitchTab(tab) {
-            const views = {
-                upload: document.getElementById('rekapViewUpload'),
-                saved: document.getElementById('rekapViewSaved'),
-                summary: document.getElementById('rekapViewSummary')
-            };
-            const btns = {
-                upload: document.getElementById('rekapTabUpload'),
-                saved: document.getElementById('rekapTabSaved'),
-                summary: document.getElementById('rekapTabSummary')
-            };
+            const views = { upload: document.getElementById('rekapViewUpload'), saved: document.getElementById('rekapViewSaved'), summary: document.getElementById('rekapViewSummary') };
+            const btns = { upload: document.getElementById('rekapTabUpload'), saved: document.getElementById('rekapTabSaved'), summary: document.getElementById('rekapTabSummary') };
             Object.keys(views).forEach(k => {
                 if (!views[k] || !btns[k]) return;
                 if (k === tab) {
@@ -1456,30 +1270,58 @@
             return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 0;
         }
 
+        /**
+         * PEMBACA JAM EXCEL AKURAT:
+         * - Mendukung string "07:05", "07.05", "07:05:23", "7:05 AM/PM"
+         * - Mendukung teks gabungan dalam satu sel (mis. "07:00\n16:00" atau "07:00 16:00")
+         * - Mendukung serial number Excel (pecahan hari 0..1) tanpa error timezone
+         * - Menghindari angka non-jam (mis. "1.5" atau "12") ikut terbaca sebagai jam
+         */
         function rekapExtractAllTimesFromCell(val) {
-            if (val === null || val === undefined) return [];
+            if (val === null || val === undefined || val === '') return [];
+
+            // 1. Jika berupa objek Date (fallback bila cellDates aktif)
             if (val instanceof Date && !isNaN(val.getTime())) {
                 return [`${String(val.getHours()).padStart(2, '0')}:${String(val.getMinutes()).padStart(2, '0')}`];
             }
+
+            // 2. Jika berupa angka serial Excel (pecahan waktu 0.0 s/d < 1.0 atau tanggal+waktu)
             if (typeof val === 'number' && !isNaN(val)) {
-                const frac = val % 1;
-                if (frac > 0) {
-                    let totalMinutes = Math.round(frac * 24 * 60) % 1440;
-                    return [`${String(Math.floor(totalMinutes / 60)).padStart(2, '0')}:${String(totalMinutes % 60).padStart(2, '0')}`];
+                const frac = Math.abs(val % 1);
+                if (frac > 1e-7 && frac < 1) {
+                    const totalSeconds = Math.round(frac * 86400);
+                    const totalMinutes = Math.floor(totalSeconds / 60) % 1440;
+                    const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+                    const mm = String(totalMinutes % 60).padStart(2, '0');
+                    return [`${hh}:${mm}`];
                 }
                 return [];
             }
+
+            // 3. Jika berupa teks / tampilan sel Excel (cell.w)
             const str = String(val).trim();
-            if (!str || str === '-') return [];
-            const timeRegex = /(\d{1,2})\s*[:.,]\s*(\d{2})(?:\s*[:.,]\s*\d{2})?(?:\s*(am|pm))?/gi;
+            if (!str || str === '-' || str === '--:--') return [];
+
+            // Regex ketat: wajib 2 digit menit setelah ":" atau "." (atau "," jika diikuti am/pm)
+            // Mendukung beberapa jam dalam satu sel yang dipisah spasi, newline, koma, strip, atau ";"
+            const timeRegex = /(?:^|[^\d])([01]?\d|2[0-3])\s*([:.])\s*([0-5]\d)(?:\s*[:.]\s*([0-5]\d))?(?:\s*(am|pm))?(?=$|[^\d])/gi;
             const results = [];
             let match;
             while ((match = timeRegex.exec(str)) !== null) {
                 let h = parseInt(match[1], 10);
-                const m = parseInt(match[2], 10);
-                const ampm = match[3] ? match[3].toLowerCase() : '';
+                const sep = match[2];
+                const m = parseInt(match[3], 10);
+                const ampm = match[5] ? match[5].toLowerCase() : '';
+
+                // Jika pemisah titik (.) tanpa AM/PM dan jam hanya 1 digit tanpa nol depan (mis. 1.25 / 2.50),
+                // biasanya itu angka desimal durasi bukan jam absensi Fingerspot.
+                if (sep === '.' && !ampm && match[1].length === 1 && !/^\d{1,2}\.\d{2}\s*(am|pm)?$/i.test(str)) {
+                    continue;
+                }
+
                 if (ampm === 'pm' && h < 12) h += 12;
                 if (ampm === 'am' && h === 12) h = 0;
+
                 if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
                     results.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
                 }
@@ -1500,6 +1342,11 @@
             return { text: `${Math.floor(diff / 60)}j ${String(diff % 60).padStart(2, '0')}m`, minutes: diff };
         }
 
+        /**
+         * MEMBACA SEL SHEET EXCEL:
+         * Mengutamakan teks terformat asli Excel (cell.w) apabila berbentuk jam yang valid,
+         * sehingga angka yang tampil di layar Excel (mis. "07:05") dibaca persis "07:05".
+         */
         function rekapReadSheetRows(ws) {
             if (!ws || !ws['!ref']) return [];
             const range = XLSX.utils.decode_range(ws['!ref']);
@@ -1508,10 +1355,19 @@
                 const row = [];
                 for (let c = range.s.c; c <= range.e.c; c++) {
                     const cell = ws[XLSX.utils.encode_cell({ r, c })];
-                    if (!cell) row.push('');
-                    else {
-                        const wStr = cell.w != null ? String(cell.w).trim() : '';
-                        row.push((wStr && !/^#+$/.test(wStr)) ? wStr : (cell.v != null ? cell.v : ''));
+                    if (!cell) {
+                        row.push('');
+                        continue;
+                    }
+                    const wStr = cell.w != null ? String(cell.w).trim() : '';
+                    const isMasked = /^#+$/.test(wStr);
+                    // Jika teks tampilan (w) ada dan tidak terpotong "###", gunakan w agar persis tulisan di Excel
+                    if (wStr && !isMasked) {
+                        row.push(wStr);
+                    } else if (cell.v != null) {
+                        row.push(cell.v);
+                    } else {
+                        row.push('');
                     }
                 }
                 rows.push(row);
@@ -1577,10 +1433,13 @@
                         times.push(...rekapExtractAllTimesFromCell(row[c]));
                     }
                     let clockIn = '', clockOut = '';
-                    if (times.length === 1) clockIn = times[0];
-                    else if (times.length >= 2) {
-                        const s = [...times].sort((a, b) => rekapTimeToMinutes(a) - rekapTimeToMinutes(b));
-                        clockIn = s[0]; clockOut = s[s.length - 1];
+                    if (times.length === 1) {
+                        clockIn = times[0];
+                    } else if (times.length >= 2) {
+                        // Urutkan kronologis dan buang duplikat jam yang persis sama
+                        const uniqueSorted = [...new Set(times)].sort((a, b) => rekapTimeToMinutes(a) - rekapTimeToMinutes(b));
+                        clockIn = uniqueSorted[0];
+                        clockOut = uniqueSorted.length >= 2 ? uniqueSorted[uniqueSorted.length - 1] : '';
                     }
                     let status = 'Lengkap';
                     if (!clockIn && !clockOut) status = 'Tidak Hadir';
@@ -1601,7 +1460,7 @@
             reader.onload = function(e) {
                 try {
                     const data = new Uint8Array(e.target.result);
-                    rekapWorkbook = XLSX.read(data, { type: 'array', cellDates: false, cellNF: true, cellText: true });
+                    rekapWorkbook = XLSX.read(data, { type: 'array', cellDates: false, cellNF: true, cellText: true, raw: false });
                     let combined = [];
                     rekapWorkbook.SheetNames.forEach(sn => {
                         const rows = rekapReadSheetRows(rekapWorkbook.Sheets[sn]);
@@ -1625,7 +1484,6 @@
             reader.readAsArrayBuffer(file);
         }
 
-        // Kalibrasi, deduplikasi, evaluasi jam masuk per departemen, dan SINKRONISASI KE DATA LOG KEHADIRAN
         function rekapFinalizeData(records) {
             const dedupMap = new Map();
             let calibratedCount = 0;
@@ -1638,12 +1496,7 @@
 
                 const existing = dedupMap.get(key);
                 if (!existing) {
-                    dedupMap.set(key, {
-                        ...rec,
-                        dept: cal.dept,
-                        name: cal.name,
-                        calibrated: cal.matched
-                    });
+                    dedupMap.set(key, { ...rec, dept: cal.dept, name: cal.name, calibrated: cal.matched });
                 } else {
                     const newIn = (rec.clockIn && rec.clockIn !== '-') ? rec.clockIn : existing.clockIn;
                     const newOut = (rec.clockOut && rec.clockOut !== '-') ? rec.clockOut : existing.clockOut;
@@ -1672,7 +1525,6 @@
 
             rekapProcessedData.sort((a, b) => a.name.localeCompare(b.name) || a.dept.localeCompare(b.dept) || a.date.localeCompare(b.date));
 
-            // SINKRONISASI LANGSUNG KE DATA LOG KEHADIRAN (periodsData[activePeriodId].rows)
             if (window.periodsData && window.activePeriodId && window.periodsData[window.activePeriodId]) {
                 window.periodsData[window.activePeriodId].rows = rekapProcessedData.map((r, i) => ({
                     pin: r.pin || String(i + 1),
@@ -1710,7 +1562,6 @@
             document.getElementById('rekapLoadedFileMeta').textContent = `${rekapProcessedData.length} baris unik dari ${uniqueEmps.size} karyawan (${calibratedCount} terkalibrasi)`;
             document.getElementById('rekapCalibrationInfo').textContent = `${uniqueEmps.size} Karyawan Unik • Terkalibrasi Daftar Karyawan`;
 
-            // Render Indikator Ketercapaian per Department
             const deptGrid = document.getElementById('rekapDeptIndicatorGrid');
             if (deptGrid) {
                 deptGrid.innerHTML = uniqueDepts.map(dept => {
@@ -1739,8 +1590,6 @@
             badge.textContent = uniqueEmps.size; badge.classList.remove('hidden');
 
             rekapFilterAndRender();
-
-            // Perbarui Dashboard, Terlambat/Tepat, Indikator Dept, dan Data Log Kehadiran dari data log ini
             if (typeof window.refreshAllUI === 'function') window.refreshAllUI();
         }
 
@@ -1775,8 +1624,13 @@
         };
 
         function rekapExtractDay(dateStr) {
-            const m = String(dateStr || '').match(/\b([1-9]|[12][0-9]|3[01])\b/);
-            return m ? parseInt(m[1], 10) : null;
+            const s = String(dateStr || '').trim();
+            // Prioritaskan angka 1-2 digit di awal teks tanggal (mendukung "01 Sen", "1 Sen", "01/12/2026", dsb.)
+            const lead = s.match(/^0?([1-9]|[12][0-9]|3[01])\b/);
+            if (lead) return parseInt(lead[1], 10);
+            // Fallback: cari angka 1-31 (dengan atau tanpa nol di depan) di dalam teks tanggal
+            const any = s.match(/\b0?([1-9]|[12][0-9]|3[01])\b/);
+            return any ? parseInt(any[1], 10) : null;
         }
 
         function rekapEscapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
@@ -1930,7 +1784,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { initializeFirestore, setLogLevel, collection, addDoc, getDocs, doc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // WITA LIVE CLOCK
         function getWitaNow() {
             const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
             const map = {}; parts.forEach(p => { map[p.type] = p.value; });
@@ -1954,7 +1807,6 @@
         }
         updateHeaderClock(); setInterval(updateHeaderClock, 1000);
 
-        // PERMISSIONS
         const PERM_PROMPT_KEY = "arco_dsp_perm_done_v2";
         let currentCoords = { lat: null, lng: null };
         function updatePermBadges() {
@@ -1987,7 +1839,6 @@
             return "Web Browser";
         }
 
-        // CUSTOM DROPDOWN
         window.toggleRoleDropdown = () => {
             const menu = document.getElementById('roleDropdownMenu');
             const caret = document.getElementById('roleDropdownCaret');
@@ -2006,7 +1857,6 @@
             toggleRoleDropdown();
         };
 
-        // FIREBASE INIT
         const firebaseConfig = {
             apiKey: "AIzaSyAZF_Jn2A1CQo7Ydt4EyUYwYh2z2oeuZvs",
             authDomain: "arco-dsp.firebaseapp.com",
@@ -2026,7 +1876,6 @@
             db = initializeFirestore(app, { experimentalForceLongPolling: true, useFetchStreams: false });
         } catch (_) {}
 
-        // ==================== FIRESTORE UNTUK REKAP ABSENSI (ADMIN) ====================
         const REKAP_COLLECTION = "h7w_attendance_archives";
 
         window.rekapLoadArchives = async function() {
@@ -2152,7 +2001,6 @@
             }).join('') || `<tr><td colspan="5" class="p-6 text-center text-slate-400">Belum ada perangkat terdeteksi.</td></tr>`;
         }
 
-        // CORE STATE & KEYPASSES
         const TRICORE_CACHE_KEY = "arco_dsp_tricore_snapshot_v2";
         const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
         const ROLE_DEPT_SCOPES = { PIC_LAUNDRY: ["LAUNDRY"], PIC_KITCHEN: ["COOK & BAKERY"], PIC_PRODUCT: ["WAITRESS", "PACKER"] };
@@ -2464,7 +2312,6 @@
             document.getElementById('mobileRekapMenuBtn')?.classList.toggle('hidden', !isCore);
         }
 
-        // ABSENSI RENDER & EVALUASI SHIFT
         function toMinutes(t) { if (!t || !String(t).includes(':')) return null; const [h, m] = String(t).slice(0, 5).split(':').map(Number); return isNaN(h) ? null : h * 60 + m; }
         window.evaluateShift = function(dept, scanIn) {
             const scanMin = toMinutes(scanIn); if (scanMin === null) return { shiftName: "-", isLate: false, lateMinutes: 0 };
@@ -2515,9 +2362,7 @@
 
             const labels = Object.keys(daily).sort();
             const ctx1 = document.getElementById('dailyTrendChart');
-            if (ctx1 && window.Chart) {
-                renderTrendChart3D(ctx1, labels, daily);
-            }
+            if (ctx1 && window.Chart) { renderTrendChart3D(ctx1, labels, daily); }
             const ctx2 = document.getElementById('onTimeDonutChart');
             if (ctx2 && window.Chart) {
                 if (donutChartInstance) donutChartInstance.destroy();
@@ -2525,7 +2370,6 @@
             }
         }
 
-        // OPSI 4 BENTUK KURVA TREN 3D
         let currentTrendChartType = localStorage.getItem('arco_dsp_trend_chart_type') || 'wave';
         if (!['wave', 'step', 'pulse', 'ribbon'].includes(currentTrendChartType)) currentTrendChartType = 'wave';
 
@@ -2541,20 +2385,15 @@
             renderDashboard();
         };
 
-        // Plugin neon glow & kedalaman 3D khusus kurva
         const shadow3DPlugin = {
             id: 'shadow3DPlugin',
             beforeDatasetDraw(chart, args) {
                 const { ctx } = chart;
                 ctx.save();
                 ctx.shadowColor = args.index === 0 ? 'rgba(16, 185, 129, 0.72)' : 'rgba(244, 63, 94, 0.72)';
-                ctx.shadowBlur = 16;
-                ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 6;
+                ctx.shadowBlur = 16; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 6;
             },
-            afterDatasetDraw(chart) {
-                chart.ctx.restore();
-            }
+            afterDatasetDraw(chart) { chart.ctx.restore(); }
         };
 
         function renderTrendChart3D(canvas, labels, daily) {
@@ -2565,26 +2404,16 @@
                 if (t === currentTrendChartType) btn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all bg-slate-900 text-white shadow';
                 else btn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all text-slate-600 hover:text-slate-900';
             });
-
             const ctx = canvas.getContext('2d');
             const xLabels = labels.length ? labels.map(d => d.slice(0, 6)) : ['Belum Ada'];
             const onData = labels.length ? labels.map(d => daily[d].on) : [0];
             const lateData = labels.length ? labels.map(d => daily[d].late) : [0];
-
             const gradGreen = ctx.createLinearGradient(0, 0, 0, 260);
-            gradGreen.addColorStop(0, 'rgba(52, 211, 153, 0.65)');
-            gradGreen.addColorStop(0.6, 'rgba(16, 185, 129, 0.22)');
-            gradGreen.addColorStop(1, 'rgba(5, 150, 105, 0.02)');
-
+            gradGreen.addColorStop(0, 'rgba(52, 211, 153, 0.65)'); gradGreen.addColorStop(0.6, 'rgba(16, 185, 129, 0.22)'); gradGreen.addColorStop(1, 'rgba(5, 150, 105, 0.02)');
             const gradRose = ctx.createLinearGradient(0, 0, 0, 260);
-            gradRose.addColorStop(0, 'rgba(251, 113, 133, 0.65)');
-            gradRose.addColorStop(0.6, 'rgba(244, 63, 94, 0.22)');
-            gradRose.addColorStop(1, 'rgba(190, 18, 60, 0.02)');
-
+            gradRose.addColorStop(0, 'rgba(251, 113, 133, 0.65)'); gradRose.addColorStop(0.6, 'rgba(244, 63, 94, 0.22)'); gradRose.addColorStop(1, 'rgba(190, 18, 60, 0.02)');
             const commonOptions = {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
+                responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { position: 'top', labels: { color: '#e2e8f0', usePointStyle: true, boxWidth: 8, font: { weight: 'bold', size: 11 } } },
                     tooltip: { backgroundColor: 'rgba(2, 6, 23, 0.94)', titleColor: '#38bdf8', bodyColor: '#f8fafc', borderColor: 'rgba(56, 189, 248, 0.35)', borderWidth: 1, padding: 10, cornerRadius: 10 }
@@ -2594,10 +2423,7 @@
                     y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.12)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
                 }
             };
-
-            let datasets = [];
-            let options = commonOptions;
-
+            let datasets = [], options = commonOptions;
             if (currentTrendChartType === 'wave') {
                 datasets = [
                     { label: 'Tepat Waktu', data: onData, borderColor: '#34d399', backgroundColor: gradGreen, fill: true, tension: 0.48, borderWidth: 3.5, pointRadius: 4, pointHoverRadius: 7, pointBackgroundColor: '#064e3b', pointBorderColor: '#6ee7b7', pointBorderWidth: 2.5 },
@@ -2614,35 +2440,24 @@
                     { label: 'Terlambat', data: lateData, borderColor: '#f43f5e', backgroundColor: 'rgba(244, 63, 94, 0.14)', fill: true, tension: 0, borderWidth: 3.5, pointRadius: 5, pointHoverRadius: 8, pointBackgroundColor: '#0f172a', pointBorderColor: '#fda4af', pointBorderWidth: 3 }
                 ];
             } else {
-                // 3D Ribbon (Stacked smooth curves)
                 datasets = [
                     { label: 'Tepat Waktu', data: onData, borderColor: '#6ee7b7', backgroundColor: gradGreen, fill: 'origin', tension: 0.42, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#34d399' },
                     { label: 'Terlambat', data: lateData, borderColor: '#fda4af', backgroundColor: gradRose, fill: '-1', tension: 0.42, borderWidth: 3, pointRadius: 3, pointBackgroundColor: '#fb7185' }
                 ];
-                options = {
-                    ...commonOptions,
-                    scales: {
-                        x: commonOptions.scales.x,
-                        y: { ...commonOptions.scales.y, stacked: true }
-                    }
-                };
+                options = { ...commonOptions, scales: { x: commonOptions.scales.x, y: { ...commonOptions.scales.y, stacked: true } } };
             }
-
-            dailyChartInstance = new Chart(canvas, {
-                type: 'line',
-                data: { labels: xLabels, datasets },
-                options,
-                plugins: [shadow3DPlugin]
-            });
+            dailyChartInstance = new Chart(canvas, { type: 'line', data: { labels: xLabels, datasets }, options, plugins: [shadow3DPlugin] });
         }
 
-        // Buka link dokumen/foto langsung di tab baru tanpa modal pratinjau
         window.openEvidencePreview = (url, title) => {
-            if (!url) {
-                showToast(`Link ${title || 'dokumen'} belum tersedia.`, "warn");
-                return;
-            }
-            window.open(url, '_blank', 'noopener,noreferrer');
+            const modal = document.getElementById('evidenceModal'), body = document.getElementById('evidenceModalBody'), titleEl = document.getElementById('evidenceModalTitle'), newTab = document.getElementById('evidenceOpenNewTab');
+            if (!modal || !body) return;
+            titleEl.textContent = title || 'Pratinjau Dokumen';
+            if (url && /^https?:\/\//i.test(url)) { newTab.href = url; newTab.classList.remove('hidden'); } else { newTab.classList.add('hidden'); }
+            if (!url) body.innerHTML = `<div class="text-center p-6 text-slate-500 text-xs">File dokumen belum tersedia atau tidak dilampirkan.</div>`;
+            else if (url.startsWith('data:application/pdf') || /\.pdf(\?|$)/i.test(url)) body.innerHTML = `<iframe src="${url}" class="w-full h-[65vh] rounded-xl bg-white border"></iframe>`;
+            else body.innerHTML = `<img src="${url}" alt="${title}" class="max-w-full max-h-[68vh] rounded-xl shadow-md object-contain bg-white" onerror="this.outerHTML='<div class=\\'p-6 text-center text-xs text-rose-600\\'>Tidak dapat menampilkan gambar pratinjau.</div>'">`;
+            modal.classList.remove('hidden'); modal.classList.add('flex');
         };
 
         window.handlePunishmentSubmit = async (e) => {
@@ -2652,22 +2467,8 @@
             if (!fSit || !fDoc) return showToast("Foto Situasi & Bukti Surat WAJIB dilampirkan!", "error");
             const empName = document.getElementById('p_employee').value;
             const emp = window.getAllEmployees().find(x => x.name === empName) || { dept: "LAINNYA" };
-            const situationUrl = await readMediaAsDataUrl(fSit);
-            const docUrl = await readMediaAsDataUrl(fDoc);
-            const payload = {
-                employeeName: empName,
-                dept: emp.dept,
-                type: document.getElementById('p_type').value,
-                violation: document.getElementById('p_violation').value.trim(),
-                startDate: document.getElementById('p_start').value,
-                endDate: document.getElementById('p_end').value,
-                issuer: document.getElementById('p_issuer').value.trim(),
-                situationFileName: fSit.name,
-                situationUrl,
-                mediaFileName: fDoc.name,
-                mediaUrl: docUrl,
-                createdAt: Date.now()
-            };
+            const situationUrl = await readMediaAsDataUrl(fSit), docUrl = await readMediaAsDataUrl(fDoc);
+            const payload = { employeeName: empName, dept: emp.dept, type: document.getElementById('p_type').value, violation: document.getElementById('p_violation').value.trim(), startDate: document.getElementById('p_start').value, endDate: document.getElementById('p_end').value, issuer: document.getElementById('p_issuer').value.trim(), situationFileName: fSit.name, situationUrl, mediaFileName: fDoc.name, mediaUrl: docUrl, createdAt: Date.now() };
             if (db) {
                 await addDoc(collection(db, "arco_dsp_punishments"), payload);
                 await addDoc(collection(db, "arco_dsp_notifications"), { title: `Input ${payload.type}: ${payload.employeeName}`, message: payload.violation, createdAt: Date.now(), read: false });
@@ -2683,408 +2484,120 @@
             const empName = document.getElementById('c_employee').value;
             const emp = window.getAllEmployees().find(x => x.name === empName) || { dept: "LAINNYA" };
             const mediaUrl = await readMediaAsDataUrl(fDoc);
-            const payload = {
-                employeeName: empName,
-                dept: emp.dept,
-                type: document.getElementById('c_type').value,
-                startDate: document.getElementById('c_start').value,
-                endDate: document.getElementById('c_end').value,
-                reason: document.getElementById('c_reason').value.trim(),
-                mediaFileName: fDoc.name,
-                mediaUrl,
-                createdAt: Date.now()
-            };
-            if (db) {
-                await addDoc(collection(db, "arco_dsp_cuti"), payload);
-                await addDoc(collection(db, "arco_dsp_notifications"), { title: `Input Cuti: ${payload.employeeName}`, message: payload.reason, createdAt: Date.now(), read: false });
-            }
-            e.target.reset(); recordActivityLog(`Input cuti untuk ${payload.employeeName}`); showToast("Cuti & dokumen berhasil disimpan!");
+            const payload = { employeeName: empName, dept: emp.dept, type: document.getElementById('c_type').value, startDate: document.getElementById('c_start').value, endDate: document.getElementById('c_end').value, reason: document.getElementById('c_reason').value.trim(), mediaFileName: fDoc.name, mediaUrl, createdAt: Date.now() };
+            if (db) await addDoc(collection(db, "arco_dsp_cutis"), payload);
+            e.target.reset(); recordActivityLog(`Input Cuti (${payload.type}) untuk ${payload.employeeName}`); showToast("Cuti & dokumen tersimpan!");
         };
 
-        // Helper baca file menjadi DataURL (otomatis kompres ringan jika gambar besar agar aman disimpan di Firestore)
+        window.handleCustomerServiceSubmit = async (e) => {
+            e.preventDefault();
+            const cat = document.getElementById('cs_category').value, subj = document.getElementById('cs_subject').value.trim(), msg = document.getElementById('cs_message').value.trim();
+            if (!subj || !msg) return;
+            const wita = getWitaNow();
+            const payload = { category: cat, subject: subj, message: msg, senderLabel: window.currentUser?.label || 'Anonim', senderRole: window.currentUser?.role || 'GUEST', tanggal: wita.dateKey, jam: wita.timeStr, createdAt: Date.now(), read: false };
+            csMessages.unshift({ id: 'cs_' + Date.now(), ...payload });
+            window.saveLocalCore();
+            if (db) await addDoc(collection(db, "arco_dsp_cs_messages"), payload).catch(() => {});
+            e.target.reset();
+            recordActivityLog(`Mengirim masukan CS: ${subj}`);
+            showToast("Terima kasih! Masukan Anda telah terkirim ke Developer.");
+        };
+
+        function renderDevCsMessages() {
+            const list = document.getElementById('devCsMessagesList'), badge = document.getElementById('devCsCountBadge');
+            if (!list || !badge) return;
+            const sorted = [...csMessages].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            badge.textContent = `${sorted.length} Pesan`;
+            list.innerHTML = sorted.map(m => `<div class="p-3.5 rounded-2xl border bg-slate-50 space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-700 font-mono text-[10px] font-bold">${m.category || 'Pesan'}</span><span class="font-bold text-xs text-slate-900">${m.subject || '-'}</span></div>
+                    <div class="flex items-center gap-2"><span class="text-[10px] font-mono text-slate-500">${m.tanggal || ''} ${m.jam || ''}</span><button onclick="deleteCsMessage('${m.id}')" class="px-2 py-0.5 rounded bg-rose-50 text-rose-600 text-[10px] font-bold">Hapus</button></div>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed">${m.message || '-'}</p>
+                <p class="text-[10px] font-mono text-slate-500">Pengirim: <b>${m.senderLabel || '-'}</b> (${m.senderRole || '-'})</p>
+            </div>`).join('') || `<p class="text-center text-xs text-slate-400 py-4">Belum ada masukan Customer Service.</p>`;
+        }
+        window.deleteCsMessage = async (id) => {
+            csMessages = csMessages.filter(m => m.id !== id);
+            window.saveLocalCore();
+            if (db && id && !String(id).startsWith('cs_')) await deleteDoc(doc(db, "arco_dsp_cs_messages", id)).catch(() => {});
+            renderDevCsMessages(); showToast("Pesan CS dihapus.");
+        };
+
         function readMediaAsDataUrl(file) {
             return new Promise((resolve) => {
                 if (!file) return resolve('');
-                if (file.type && file.type.startsWith('image/') && file.size > 350 * 1024) {
+                if (file.type && file.type.startsWith('image/')) {
                     const reader = new FileReader();
                     reader.onload = (ev) => {
                         const img = new Image();
                         img.onload = () => {
-                            const maxW = 1024;
-                            const scale = Math.min(1, maxW / img.width);
-                            const canvas = document.createElement('canvas');
-                            canvas.width = Math.round(img.width * scale);
-                            canvas.height = Math.round(img.height * scale);
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            const maxW = 900; let w = img.width, h = img.height;
+                            if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+                            const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+                            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                             resolve(canvas.toDataURL('image/jpeg', 0.72));
                         };
                         img.onerror = () => resolve(ev.target.result || '');
                         img.src = ev.target.result;
                     };
-                    reader.onerror = () => resolve('');
                     reader.readAsDataURL(file);
                 } else {
-                    const reader = new FileReader();
-                    reader.onload = (ev) => resolve(ev.target.result || '');
-                    reader.onerror = () => resolve('');
-                    reader.readAsDataURL(file);
+                    const reader = new FileReader(); reader.onload = (ev) => resolve(ev.target.result || ''); reader.readAsDataURL(file);
                 }
             });
         }
 
-        function escapeAttr(val) {
-            return String(val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-        }
-
-        window.renderHistoryPunishment = () => {
-            const box = document.getElementById('tablePunishmentBody'); if (!box) return;
-            const q = (document.getElementById('searchPunishment')?.value || '').toLowerCase();
-            const tf = document.getElementById('filterPunishmentType')?.value || 'ALL';
-            const isPIC = isPICRole(window.currentUser?.role);
-            const list = punishments.filter(p => {
-                if (!isDeptAllowed(getEmpDept(p))) return false;
-                if (tf !== 'ALL' && p.type !== tf) return false;
-                return `${getEmpName(p)} ${getEmpDept(p)} ${p.violation || ''} ${p.type || ''}`.toLowerCase().includes(q);
-            });
-            box.innerHTML = list.map(p => {
-                const isSP = String(p.type).startsWith('SP');
-                const endD = getEndDate(p);
-                const isActive = endD ? new Date(endD) >= new Date() : false;
-                const sitUrl = p.situationUrl || p.situationMediaUrl || p.situationPhotoUrl || p.situationLink || p.fotoSituasiUrl || p.fotoSituasi || '';
-                const docUrl = p.mediaUrl || p.documentUrl || p.suratUrl || p.fileUrl || p.evidenceUrl || '';
-                const safeName = escapeAttr(getEmpName(p));
-                const safeSit = escapeAttr(sitUrl);
-                const safeDoc = escapeAttr(docUrl);
-                const exportBtn = !isPIC ? `<button onclick="exportPunishmentPDF('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-pdf"></i><span>PDF</span></button>` : '';
-                return `<div class="history-3d-card ${isSP ? 'is-sp' : 'is-konseling'} rounded-2xl p-5 space-y-3">
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <h4 class="font-display font-bold text-slate-900">${getEmpName(p)}</h4>
-                            <p class="text-[11px] font-mono text-slate-500">${getEmpDept(p)}</p>
-                        </div>
-                        <div class="flex flex-col items-end gap-1">
-                            <span class="px-2.5 py-1 rounded-xl text-[10px] font-bold ${isSP ? 'bg-rose-100 text-rose-700' : 'bg-sky-100 text-sky-700'}">${p.type}</span>
-                            <span class="text-[9px] font-mono font-bold ${isActive ? 'text-rose-600' : 'text-slate-400'}">${isActive ? 'AKTIF' : 'SELESAI'}</span>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">${p.violation || '-'}</p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                        <span>${formatDateID(getStartDate(p))} – ${formatDateID(endD)}</span>
-                        <span>Pemberi: <b class="text-slate-700">${p.issuer || '-'}</b></span>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${sitUrl ? `<button onclick="openEvidencePreview('${safeSit}', 'Foto Situasi - ${safeName}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-image"></i><span>Foto Situasi</span></button>` : ''}
-                            ${docUrl ? `<button onclick="openEvidencePreview('${safeDoc}', 'Bukti Surat - ${safeName}')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-text"></i><span>Bukti Surat</span></button>` : ''}
-                            ${exportBtn}
-                        </div>
-                        <button onclick="askDelete('${p.id}','punishment','${safeName}')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg text-xs font-bold">Hapus</button>
-                    </div>
-                </div>`;
-            }).join('') || `<p class="col-span-2 text-center py-8 text-xs text-slate-400">Belum ada data punishment pada lingkup Anda.</p>`;
-        };
-
-        window.exportPunishmentPDF = (targetId = 'ALL') => {
-            if (isPICRole(window.currentUser?.role)) return showToast("Export PDF hanya tersedia untuk Admin, PJO, QHSE & Developer!", "error");
-            const { jsPDF } = window.jspdf;
-            if (!jsPDF) return showToast("Library PDF belum siap.", "error");
-            const items = targetId === 'ALL' ? punishments.filter(p => isDeptAllowed(getEmpDept(p))) : punishments.filter(p => p.id === targetId);
-            if (!items.length) return showToast("Tidak ada data punishment untuk diekspor.", "warn");
-            const doc = new jsPDF({ orientation: targetId === 'ALL' ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
-            doc.setFontSize(14);
-            doc.text('ARCO DSP — LAPORAN PUNISHMENT & KONSELING (SP)', 14, 15);
-            doc.setFontSize(9);
-            doc.text(`Dicetak oleh: ${window.currentUser?.label || '-'}  |  Waktu: ${new Date().toLocaleString('id-ID')}`, 14, 21);
-            if (targetId !== 'ALL' && items[0]) {
-                const p = items[0];
-                doc.autoTable({
-                    startY: 28,
-                    theme: 'grid',
-                    head: [['Atribut', 'Detail']],
-                    body: [
-                        ['Nama Karyawan', getEmpName(p)],
-                        ['Departemen', getEmpDept(p)],
-                        ['Jenis Sanksi', p.type || '-'],
-                        ['Periode Berlaku', `${formatDateID(getStartDate(p))} s/d ${formatDateID(getEndDate(p))}`],
-                        ['Pemberi Sanksi', p.issuer || '-'],
-                        ['Detail Pelanggaran', p.violation || '-'],
-                        ['Lampiran Foto Situasi', p.situationFileName || (p.situationUrl ? 'Terlampir' : 'Tidak ada')],
-                        ['Lampiran Bukti Surat', p.mediaFileName || (p.mediaUrl ? 'Terlampir' : 'Tidak ada')]
-                    ]
-                });
-                doc.save(`ARCO_DSP_SP_${getEmpName(p).replace(/\s+/g, '_')}.pdf`);
-            } else {
-                doc.autoTable({
-                    startY: 26,
-                    head: [['No', 'Nama Karyawan', 'Departemen', 'Jenis', 'Mulai', 'Berakhir', 'Pemberi', 'Pelanggaran']],
-                    body: items.map((p, i) => [i + 1, getEmpName(p), getEmpDept(p), p.type || '-', formatDateID(getStartDate(p)), formatDateID(getEndDate(p)), p.issuer || '-', p.violation || '-']),
-                    styles: { fontSize: 8 }
-                });
-                doc.save('ARCO_DSP_Semua_History_Punishment.pdf');
-            }
-            showToast("PDF Punishment berhasil diunduh!");
-        };
-
-        window.renderHistoryCuti = () => {
-            const box = document.getElementById('tableCutiBody'); if (!box) return;
-            const q = (document.getElementById('searchCuti')?.value || '').toLowerCase();
-            const list = cutis.filter(c => isDeptAllowed(getEmpDept(c)) && `${getEmpName(c)} ${getEmpDept(c)} ${c.reason || ''}`.toLowerCase().includes(q));
-            box.innerHTML = list.map(c => {
-                const docUrl = c.mediaUrl || c.documentUrl || c.fileUrl || '';
-                const safeName = escapeAttr(getEmpName(c));
-                const safeDoc = escapeAttr(docUrl);
-                return `<div class="history-3d-card is-cuti rounded-2xl p-5 space-y-3">
-                    <div class="flex justify-between items-start gap-2">
-                        <div>
-                            <h4 class="font-display font-bold text-slate-900">${getEmpName(c)}</h4>
-                            <p class="text-[11px] font-mono text-slate-500">${getEmpDept(c)}</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-xl text-[10px] font-bold bg-emerald-100 text-emerald-700">${c.type || 'Cuti'}</span>
-                    </div>
-                    <p class="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">${c.reason || '-'}</p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
-                        <span>${formatDateID(getStartDate(c))} – ${formatDateID(getEndDate(c))}</span>
-                        <div class="flex items-center gap-2">
-                            ${docUrl ? `<button onclick="openEvidencePreview('${safeDoc}', 'Dokumen Cuti - ${safeName}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-text"></i><span>Dokumen</span></button>` : ''}
-                            <button onclick="askDelete('${c.id}','cuti','${safeName}')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg font-bold">Hapus</button>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('') || `<p class="col-span-2 text-center py-8 text-xs text-slate-400">Belum ada data cuti pada lingkup Anda.</p>`;
-        };
-        window.renderInboxUI = () => {
-            const box = document.getElementById('inboxList'); if (!box) return;
-            const unread = notifications.filter(n => !n.read).length;
-            const badge = document.getElementById('inboxBadge');
-            badge.textContent = unread; badge.classList.toggle('hidden', unread === 0);
-            box.innerHTML = notifications.map(n => `<div class="p-4 rounded-2xl border ${n.read ? 'bg-white' : 'bg-indigo-50/70 border-indigo-200'}"><div class="flex justify-between"><h4 class="font-bold text-sm text-slate-900">${n.title || 'Notifikasi'}</h4><span class="text-[10px] font-mono text-slate-400">${n.read ? 'Dibaca' : 'BARU'}</span></div><p class="text-xs text-slate-600 mt-1">${n.message || '-'}</p></div>`).join('') || `<p class="text-center py-8 text-xs text-slate-400">Kotak masuk kosong.</p>`;
-        };
-        window.markAllInboxAsRead = async () => {
-            if (!db) return;
-            const batch = writeBatch(db);
-            notifications.filter(n => !n.read).forEach(n => batch.update(doc(db, "arco_dsp_notifications", n.id), { read: true }));
-            await batch.commit(); showToast("Semua pesan ditandai dibaca.");
-        };
-        window.clearAllInboxMessages = async () => {
-            if (!isCoreKeypass(window.currentUser?.role)) return showToast("Hanya Admin, PJO, dan Developer yang dapat membersihkan Kotak Masuk!", "error");
-            if (!db) return showToast("Database belum terhubung.", "error");
-            if (!notifications.length) return showToast("Kotak masuk sudah kosong.", "warn");
-            try {
-                const batch = writeBatch(db);
-                notifications.forEach(n => { if (n.id) batch.delete(doc(db, "arco_dsp_notifications", n.id)); });
-                await batch.commit();
-                notifications = [];
-                renderInboxUI();
-                recordActivityLog("Membersihkan seluruh pesan Kotak Masuk HRD");
-                showToast("Kotak masuk HRD berhasil dibersihkan!");
-            } catch (_) {
-                showToast("Gagal membersihkan kotak masuk.", "error");
-            }
-        };
-        window.testEmailJSConnection = async () => {
-            if (!window.emailjs?.send) return showToast("EmailJS SDK belum siap.", "error");
-            await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { to_email: EMAILJS_CONFIG.toEmail, subject: "Uji Koneksi ARCO DSP", message: "EmailJS aktif!" });
-            showToast("Email uji berhasil dikirim!");
-        };
-
-        // DETAIL MODAL
-        window.openDetailModal = (type) => {
-            document.getElementById('modalTitle').textContent = `Detail ${type}`;
-            const body = document.getElementById('modalBody'), now = new Date();
-            let items = [];
-            if (type === 'CUTI') items = cutis.filter(c => isDeptAllowed(getEmpDept(c)) && getEndDate(c) && new Date(getEndDate(c)) >= now).map(c => ({ title: getEmpName(c), sub: getEmpDept(c), desc: c.reason, badge: c.type }));
-            else if (type === 'LANGGANAN') { const cnt = {}; punishments.filter(p => isDeptAllowed(getEmpDept(p))).forEach(p => { const n = getEmpName(p); cnt[n] = (cnt[n] || 0) + 1; }); items = Object.entries(cnt).filter(([, c]) => c >= 2).map(([n, c]) => ({ title: n, sub: 'Langganan SP', desc: `Total ${c} sanksi tercatat`, badge: `${c}x` })); }
-            else items = punishments.filter(p => isDeptAllowed(getEmpDept(p)) && p.type === type && getEndDate(p) && new Date(getEndDate(p)) >= now).map(p => ({ title: getEmpName(p), sub: getEmpDept(p), desc: p.violation, badge: p.type }));
-            body.innerHTML = items.map(i => `<div class="p-4 rounded-2xl bg-white border shadow-sm"><div class="flex justify-between"><h4 class="font-bold text-sm">${i.title}</h4><span class="px-2 py-0.5 rounded-lg bg-slate-100 text-[10px] font-bold">${i.badge}</span></div><p class="text-[11px] text-slate-500">${i.sub}</p><p class="text-xs text-slate-700 mt-1">${i.desc || '-'}</p></div>`).join('') || `<p class="text-center py-8 text-xs text-slate-400">Tidak ada data aktif.</p>`;
-            const m = document.getElementById('detailModal'); m.classList.remove('hidden'); m.classList.add('flex');
-        };
-
-        // EMPLOYEES UI
-        window.setEmpDeptFilter = (d) => { window.activeEmpDeptFilter = d; renderEmployeesUI(); };
-        window.renderEmployeesUI = () => {
-            const all = window.getAllEmployees().filter(e => isDeptAllowed(e.dept));
-            const opts = all.map(e => `<option value="${e.name}">${e.name} — ${e.dept}</option>`).join('');
-            const pe = document.getElementById('p_employee'), ce = document.getElementById('c_employee');
-            if (pe) pe.innerHTML = opts; if (ce) ce.innerHTML = opts;
-            const bar = document.getElementById('empDeptFilterBar');
-            const visibleDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
-            if (bar) bar.innerHTML = [`ALL`, ...visibleDepts.map(d => d.name)].map(d => `<button onclick="setEmpDeptFilter('${d}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border ${window.activeEmpDeptFilter === d ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600'}">${d === 'ALL' ? 'Semua' : d}</button>`).join('');
-            const grid = document.getElementById('employeeGrid');
-            const filtered = window.activeEmpDeptFilter === 'ALL' ? all : all.filter(e => e.dept === window.activeEmpDeptFilter);
-            const isPIC = isPICRole(window.currentUser?.role);
-            if (grid) grid.innerHTML = filtered.map(e => {
-                const safeId = escapeAttr(e.id || '');
-                const safeName = escapeAttr(e.name || '');
-                const safeDept = escapeAttr(e.dept || 'LAUNDRY');
-                const safePos = escapeAttr(e.position || '');
-                const safeOrig = escapeAttr(e._origKey || '');
-                return `<div class="p-3.5 rounded-2xl bg-slate-50 border flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-xs text-slate-900 truncate">${e.name}</h4>
-                        <p class="text-[10px] font-mono text-slate-500 truncate">${e.dept}${e.position ? ' &bull; ' + e.position : ''}</p>
-                    </div>
-                    ${!isPIC ? `<div class="flex items-center gap-1 shrink-0">
-                        <button onclick="openEditEmployeeModal('${safeId}','${safeName}','${safeDept}','${safePos}','${safeOrig}')" class="text-indigo-600 hover:bg-indigo-100 p-1.5 rounded-lg" title="Edit Karyawan"><i class="ph-bold ph-pencil-simple text-sm"></i></button>
-                        <button onclick="askDelete('${safeId}','employee','${safeName}','${safeOrig}')" class="text-rose-500 hover:bg-rose-100 p-1.5 rounded-lg" title="Hapus Karyawan"><i class="ph-bold ph-trash text-sm"></i></button>
-                    </div>` : ''}
-                </div>`;
-            }).join('') || `<p class="col-span-3 text-center py-6 text-xs text-slate-400">Tidak ada karyawan.</p>`;
-        };
-        let editingEmployeeOrigKey = '';
-        window.openEditEmployeeModal = (id, name, dept, position, origKey) => {
-            if (isPICRole(window.currentUser?.role)) return showToast("Akses edit karyawan hanya untuk Admin/PJO/Dev!", "error");
-            document.getElementById('editEmpId').value = id || '';
-            document.getElementById('editEmpOldName').value = name || '';
-            document.getElementById('editEmpName').value = name || '';
-            document.getElementById('editEmpDept').value = dept || 'SITE GENERAL SUPPORT';
-            document.getElementById('editEmpPosition').value = position || '';
-            editingEmployeeOrigKey = origKey || String(name || '').trim().toLowerCase();
-            const m = document.getElementById('editEmployeeModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        };
-        window.saveEditedEmployee = async () => {
-            const id = document.getElementById('editEmpId').value.trim();
-            const oldName = document.getElementById('editEmpOldName').value.trim();
-            const newName = document.getElementById('editEmpName').value.trim();
-            const newDept = document.getElementById('editEmpDept').value;
-            const newPos = document.getElementById('editEmpPosition').value.trim().toUpperCase();
-            if (!newName) return showToast("Nama karyawan wajib diisi!", "error");
-            const payload = { name: newName, dept: newDept, position: newPos };
-            if (id && db) {
-                await updateDoc(doc(db, "arco_dsp_employees", id), payload);
-            } else {
-                const origKey = editingEmployeeOrigKey || oldName.toLowerCase();
-                editedDefaultEmployees[origKey] = payload;
-                if (db) {
-                    const exist = employees.find(e => String(e.name || '').trim().toLowerCase() === oldName.toLowerCase());
-                    if (exist && exist.id) await updateDoc(doc(db, "arco_dsp_employees", exist.id), payload);
-                    else await addDoc(collection(db, "arco_dsp_employees"), { ...payload, createdAt: Date.now() });
-                }
-                window.saveLocalCore();
-            }
-            closeModal('editEmployeeModal');
-            recordActivityLog(`Edit data karyawan: ${oldName} → ${newName} (${newDept})`);
-            renderEmployeesUI();
-            window.refreshAllUI();
-            showToast("Data karyawan berhasil diperbarui!");
-        };
-        window.handleAddEmployee = async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('newEmployeeName').value.trim(), dept = document.getElementById('newEmployeeDept').value;
-            if (!name) return;
-            deletedDefaultEmployees = deletedDefaultEmployees.filter(k => k !== name.toLowerCase());
-            if (db) await addDoc(collection(db, "arco_dsp_employees"), { name, dept, createdAt: Date.now() });
-            e.target.reset(); recordActivityLog(`Tambah karyawan: ${name} (${dept})`); showToast("Karyawan ditambahkan!");
-        };
-        window.askDelete = (id, type, label, origKey = '') => {
-            deleteTarget = { id, type, label, origKey };
-            document.getElementById('deleteEmpText').textContent = `Hapus ${label}?`;
-            const m = document.getElementById('confirmDeleteModal'); m.classList.remove('hidden'); m.classList.add('flex');
-        };
-        window.executeDeleteTarget = async () => {
-            if (deleteTarget.type === 'punishment' && db && deleteTarget.id) await deleteDoc(doc(db, "arco_dsp_punishments", deleteTarget.id));
-            if (deleteTarget.type === 'cuti' && db && deleteTarget.id) await deleteDoc(doc(db, "arco_dsp_cuti", deleteTarget.id));
-            if (deleteTarget.type === 'employee') {
-                if (db && deleteTarget.id) await deleteDoc(doc(db, "arco_dsp_employees", deleteTarget.id));
-                const delKey = String(deleteTarget.origKey || deleteTarget.label || '').trim().toLowerCase();
-                if (delKey && !deletedDefaultEmployees.includes(delKey)) {
-                    deletedDefaultEmployees.push(delKey);
-                    delete editedDefaultEmployees[delKey];
-                    window.saveLocalCore();
-                }
-                renderEmployeesUI();
-                window.refreshAllUI();
-            }
-            if (deleteTarget.type === 'keypass') { window.keypasses = window.keypasses.filter(k => k.id !== deleteTarget.id); window.saveLocalCore(); renderDevSection(); }
-            if (deleteTarget.type === 'cs' && db && deleteTarget.id) await deleteDoc(doc(db, "arco_dsp_cs_messages", deleteTarget.id));
-            closeModal('confirmDeleteModal'); showToast("Data berhasil dihapus.");
-        };
-
-        // ==================== CUSTOMER SERVICE ====================
-        window.handleCustomerServiceSubmit = async (e) => {
-            e.preventDefault();
-            const payload = {
-                category: document.getElementById('cs_category').value,
-                subject: document.getElementById('cs_subject').value.trim(),
-                message: document.getElementById('cs_message').value.trim(),
-                senderLabel: window.currentUser?.label || "Pengguna",
-                senderRole: window.currentUser?.role || "USER",
-                createdAt: Date.now()
-            };
-            csMessages.unshift({ id: 'cs_' + Date.now(), ...payload });
-            window.saveLocalCore();
-            if (db) await addDoc(collection(db, "arco_dsp_cs_messages"), payload).catch(() => {});
-            e.target.reset();
-            recordActivityLog(`Kirim masukan CS: ${payload.subject}`);
-            showToast("Terima kasih! Masukan Anda telah dikirim ke Developer.");
-        };
-        function renderDevCsMessages() {
-            const box = document.getElementById('devCsMessagesList');
-            const badge = document.getElementById('devCsCountBadge');
-            if (!box) return;
-            if (badge) badge.textContent = `${csMessages.length} Pesan`;
-            box.innerHTML = csMessages.map(m => {
-                const dt = m.createdAt ? new Date(m.createdAt).toLocaleString('id-ID') : '-';
-                return `<div class="p-4 rounded-2xl bg-slate-50 border border-sky-200/70 space-y-1.5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-lg bg-sky-600 text-white text-[10px] font-bold">${m.category || 'Masukan'}</span><h4 class="font-bold text-xs text-slate-900">${m.subject || '-'}</h4></div>
-                        <div class="flex items-center gap-2"><span class="text-[10px] font-mono text-slate-400">${dt}</span><button onclick="askDelete('${m.id}','cs','${m.subject || 'pesan'}')" class="text-rose-500 text-[10px] font-bold">Hapus</button></div>
-                    </div>
-                    <p class="text-xs text-slate-700 leading-relaxed">${m.message || '-'}</p>
-                    <p class="text-[10px] font-mono text-indigo-600">Dari: ${m.senderLabel || '-'} (${m.senderRole || '-'})</p>
-                </div>`;
-            }).join('') || `<p class="text-center py-6 text-xs text-slate-400">Belum ada masukan Customer Service.</p>`;
-        }
-
-        // ==================== QHSE ALL-DEPT COMPLIANCE CENTER ====================
-        function renderQhseCenter() {
-            const matrix = document.getElementById('qhseDeptMatrix'); if (!matrix) return;
-            const rows = window.periodsData[window.activePeriodId]?.rows || [];
-            let zeroSp = 0, riskDepts = 0, totalSpActive = 0;
-            const now = new Date();
-            const cards = DEPARTMENTS.map(d => {
-                const dRows = rows.filter(r => String(r.dept).toUpperCase() === d.name && r.scanIn);
-                const dLate = dRows.filter(r => window.evaluateShift(r.dept, r.scanIn).isLate).length;
-                const dOnPct = dRows.length ? Math.round(((dRows.length - dLate) / dRows.length) * 100) : 100;
-                const dSp = punishments.filter(p => getEmpDept(p) === d.name && String(p.type).startsWith('SP') && getEndDate(p) && new Date(getEndDate(p)) >= now).length;
-                const dEmp = window.getAllEmployees().filter(e => String(e.dept).toUpperCase() === d.name).length;
-                totalSpActive += dSp;
-                if (dSp === 0) zeroSp++;
-                const isRisk = dSp > 0 || (dRows.length > 0 && dOnPct < 90);
-                if (isRisk) riskDepts++;
-                return `<div class="dept-3d-card ${isRisk ? 'is-alert' : ''} bg-white rounded-2xl p-4 border space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0"><h5 class="font-display font-bold text-slate-900 text-xs truncate">${d.name}</h5><p class="text-[10px] font-mono text-slate-400">${dEmp} Karyawan</p></div>
-                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${isRisk ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isRisk ? 'ATENSI' : 'AMAN'}</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 text-center text-[10px]">
-                        <div class="bg-slate-50 rounded-xl p-2"><p class="font-bold text-slate-900 text-sm">${dOnPct}%</p><span class="text-slate-400">On-Time</span></div>
-                        <div class="bg-rose-50 rounded-xl p-2"><p class="font-bold text-rose-700 text-sm">${dLate}</p><span class="text-rose-500">Telat</span></div>
-                        <div class="bg-amber-50 rounded-xl p-2"><p class="font-bold text-amber-700 text-sm">${dSp}</p><span class="text-amber-600">SP Aktif</span></div>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${isRisk ? 'bg-rose-500' : 'bg-teal-500'}" style="width:${dOnPct}%"></div></div>
+        function renderSettingsSection() {
+            const canEdit = isCoreKeypass(window.currentUser?.role);
+            document.getElementById('setToleransi').value = window.settings.toleransiMenit ?? 10;
+            document.getElementById('setToleransi').disabled = !canEdit;
+            document.getElementById('btnSaveSettings')?.classList.toggle('hidden', !canEdit);
+            const grid = document.getElementById('deptShiftSettingsGrid'); if (!grid) return;
+            const sched = window.settings.schedules || DEFAULT_SCHEDULES;
+            grid.innerHTML = DEPARTMENTS.map(d => {
+                const shifts = (sched[d.name]?.shifts) || DEFAULT_SCHEDULES[d.name].shifts;
+                return `<div class="rounded-2xl border p-4 bg-white space-y-3 shadow-sm">
+                    <div class="flex items-center gap-2 border-b pb-2"><span class="w-3 h-3 rounded-full bg-gradient-to-br ${d.color}"></span><h4 class="font-bold text-xs text-slate-900">${d.name}</h4></div>
+                    <div class="space-y-2">${shifts.map((s, idx) => `<div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-slate-600">${s.name}</span><input type="time" ${canEdit ? '' : 'disabled'} data-dept="${d.name}" data-idx="${idx}" value="${s.in}" class="dept-shift-input px-2.5 py-1 rounded-lg border text-xs font-mono font-bold bg-slate-50"></div>`).join('')}</div>
                 </div>`;
             }).join('');
-            matrix.innerHTML = cards;
-            document.getElementById('qhseTotalDepts').textContent = DEPARTMENTS.length;
-            document.getElementById('qhseZeroSpDepts').textContent = zeroSp;
-            document.getElementById('qhseRiskDepts').textContent = riskDepts;
-            document.getElementById('qhseTotalSp').textContent = totalSpActive;
-            const score = Math.max(0, Math.round(((DEPARTMENTS.length - riskDepts) / DEPARTMENTS.length) * 100));
-            document.getElementById('qhseComplianceScore').textContent = `${score}%`;
         }
-
-        // DEV PANEL & UBAH KEYPASS
-        window.addNewKeypass = (e) => {
+        window.saveSettings = async (e) => {
             e.preventDefault();
-            const code = document.getElementById('newKpCode').value.trim(), label = document.getElementById('newKpLabel').value.trim(), role = document.getElementById('newKpRole').value;
-            if (!code || !label) return;
-            window.keypasses.push({ id: "kp_" + Date.now(), code, label, role, active: true, locked: false });
-            window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "keypasses"), { list: window.keypasses }).catch(() => {});
-            e.target.reset(); renderDevSection(); showToast("Keypass baru ditambahkan!");
+            if (!isCoreKeypass(window.currentUser?.role)) return showToast("Hanya Admin, Developer, dan PJO yang dapat mengubah jadwal!", "error");
+            const newSched = JSON.parse(JSON.stringify(window.settings.schedules || DEFAULT_SCHEDULES));
+            document.querySelectorAll('.dept-shift-input').forEach(inp => {
+                const dept = inp.dataset.dept, idx = parseInt(inp.dataset.idx, 10);
+                if (!newSched[dept]) newSched[dept] = { shifts: JSON.parse(JSON.stringify(DEFAULT_SCHEDULES[dept].shifts)) };
+                if (newSched[dept].shifts[idx]) newSched[dept].shifts[idx].in = inp.value || "07:00";
+            });
+            window.settings = { ...window.settings, toleransiMenit: parseInt(document.getElementById('setToleransi').value, 10) || 10, jamMasuk: newSched["SITE GENERAL SUPPORT"]?.shifts?.[0]?.in || "07:00", schedules: newSched };
+            window.saveLocalCore();
+            if (db) await setDoc(doc(db, "arco_dsp_config", "settings"), window.settings, { merge: true }).catch(() => {});
+            recordActivityLog("Memperbarui jadwal shift & toleransi All Department");
+            if (typeof rekapProcessedData !== 'undefined' && rekapProcessedData.length) rekapFinalizeData(rekapProcessedData);
+            window.refreshAllUI();
+            showToast("Jadwal Shift All Department tersimpan & terkalibrasi ke Rekap Absensi!");
         };
-        window.openEditKeypass = (id) => {
+
+        function renderDevSection() {
+            window.keypasses = mergeWithDefaultKeypasses(window.keypasses);
+            const tbody = document.getElementById('keypassTableBody');
+            if (tbody) tbody.innerHTML = window.keypasses.map(kp => `<tr>
+                <td class="p-3 font-mono font-bold">${kp.code}</td><td class="p-3 font-semibold">${kp.label}</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-brand-700 font-bold text-[10px]">${kp.role}</span></td>
+                <td class="p-3">${kp.active !== false ? '<span class="text-emerald-600 font-bold">Aktif</span>' : '<span class="text-rose-600 font-bold">Nonaktif</span>'}</td>
+                <td class="p-3 text-right space-x-1">
+                    <button onclick="openEditKeypassModal('${kp.id}')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-bold text-[10px]">Edit</button>
+                    ${kp.locked ? '<span class="text-[10px] text-slate-400">Locked</span>' : `<button onclick="toggleKeypassStatus('${kp.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-[10px] font-bold">Toggle</button>`}
+                </td></tr>`).join('');
+            document.getElementById('devActivityTotal').textContent = window.accessLogs.length;
+            document.getElementById('accessLogCountBadge').textContent = `${window.accessLogs.length} Aktivitas`;
+            const lBody = document.getElementById('devAccessLogBody');
+            if (lBody) lBody.innerHTML = window.accessLogs.slice(0, 120).map(l => `<tr><td class="p-2">${l.tanggal}</td><td class="p-2 text-brand-700 font-bold">${l.jam}</td><td class="p-2 font-semibold">${l.label}</td><td class="p-2">${l.role}</td><td class="p-2">${l.action}</td></tr>`).join('') || `<tr><td colspan="5" class="p-4 text-center text-slate-400">Belum ada aktivitas.</td></tr>`;
+        }
+        window.openEditKeypassModal = (id) => {
             const kp = window.keypasses.find(k => k.id === id); if (!kp) return;
             document.getElementById('editKpId').value = kp.id;
             document.getElementById('editKpCode').value = kp.code;
@@ -3093,185 +2606,158 @@
         };
         window.saveEditedKeypass = () => {
             const id = document.getElementById('editKpId').value;
-            const newCode = document.getElementById('editKpCode').value.trim();
-            const newLabel = document.getElementById('editKpLabel').value.trim();
+            const code = document.getElementById('editKpCode').value.trim();
+            const label = document.getElementById('editKpLabel').value.trim();
+            if (!code || !label) return showToast("Kode dan Label wajib diisi!", "error");
             const kp = window.keypasses.find(k => k.id === id);
-            if (!kp || !newCode || !newLabel) return;
-            kp.code = newCode; kp.label = newLabel;
-            window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "keypasses"), { list: window.keypasses }).catch(() => {});
-            closeModal('editKeypassModal'); renderDevSection(); showToast("Keypass berhasil diperbarui!");
+            if (kp) { kp.code = code; kp.label = label; window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "keypasses"), { list: window.keypasses }).catch(() => {}); }
+            closeModal('editKeypassModal'); renderDevSection(); showToast("Keypass berhasil diubah!");
         };
-        window.toggleKeypassStatus = (id) => {
-            const kp = window.keypasses.find(k => k.id === id); if (!kp || kp.locked) return;
-            kp.active = kp.active === false ? true : false;
-            window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "keypasses"), { list: window.keypasses }).catch(() => {});
-            renderDevSection(); showToast(`Status keypass ${kp.label} diperbarui.`);
-        };
-        window.clearAccessLogs = () => { window.accessLogs = []; window.saveLocalCore(); renderDevSection(); showToast("Log aktivitas dibersihkan."); };
-        window.renderDevSection = () => {
-            const kpBody = document.getElementById('keypassTableBody');
-            if (kpBody) kpBody.innerHTML = window.keypasses.map(k => `<tr><td class="p-3 font-mono font-bold text-slate-800">${k.code}</td><td class="p-3 font-semibold">${k.label}</td><td class="p-3"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-mono text-[10px]">${k.role}</span></td><td class="p-3">${k.active !== false ? '<span class="text-emerald-600 font-bold">Aktif</span>' : '<span class="text-rose-500 font-bold">Nonaktif</span>'}</td><td class="p-3 text-right space-x-2"><button onclick="openEditKeypass('${k.id}')" class="text-indigo-600 font-bold hover:underline">Ubah</button>${!k.locked ? `<button onclick="toggleKeypassStatus('${k.id}')" class="text-amber-600 font-bold hover:underline">${k.active !== false ? 'Nonaktif' : 'Aktifkan'}</button><button onclick="askDelete('${k.id}','keypass','${k.label}')" class="text-rose-600 font-bold hover:underline">Hapus</button>` : '<span class="text-slate-400 text-[10px]">Master</span>'}</td></tr>`).join('');
-            const logBody = document.getElementById('devAccessLogBody');
-            document.getElementById('accessLogCountBadge').textContent = `${window.accessLogs.length} Aktivitas`;
-            document.getElementById('devActivityTotal').textContent = window.accessLogs.length;
-            if (logBody) logBody.innerHTML = window.accessLogs.map(l => `<tr><td class="p-2">${l.tanggal}</td><td class="p-2">${l.jam}</td><td class="p-2 font-bold">${l.label}</td><td class="p-2">${l.role}</td><td class="p-2">${l.action}</td></tr>`).join('');
-        };
+        window.addNewKeypass = (e) => { e.preventDefault(); const c = document.getElementById('newKpCode').value.trim(), l = document.getElementById('newKpLabel').value.trim(), r = document.getElementById('newKpRole').value; window.keypasses.push({ id: "kp_" + Date.now(), code: c, label: l, role: r, active: true, locked: false }); window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "keypasses"), { list: window.keypasses }).catch(() => {}); e.target.reset(); renderDevSection(); showToast("Keypass baru ditambahkan!"); };
+        window.toggleKeypassStatus = (id) => { const kp = window.keypasses.find(k => k.id === id); if (kp && !kp.locked) { kp.active = kp.active === false; window.saveLocalCore(); renderDevSection(); } };
+        window.clearAccessLogs = () => { window.accessLogs = []; window.saveLocalCore(); renderDevSection(); showToast("Log dibersihkan."); };
 
-        // SETTINGS: PENGATURAN JAM MASUK & SHIFT ALL DEPARTMENT (Admin, Dev, PJO)
-        window.renderSettingsSection = () => {
-            const tol = document.getElementById('setToleransi');
-            if (tol) tol.value = window.settings.toleransiMenit ?? 10;
-            const grid = document.getElementById('deptShiftSettingsGrid');
-            if (!grid) return;
-            const canEdit = isCoreKeypass(window.currentUser?.role);
-            const saveBtn = document.getElementById('btnSaveSettings');
-            if (saveBtn) saveBtn.classList.toggle('hidden', !canEdit);
-            const sched = window.settings.schedules || DEFAULT_SCHEDULES;
-            grid.innerHTML = DEPARTMENTS.map((d, di) => {
-                const shifts = (sched[d.name] && Array.isArray(sched[d.name].shifts)) ? sched[d.name].shifts : DEFAULT_SCHEDULES[d.name].shifts;
-                return `<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold text-slate-900 text-xs">${d.name}</h4>
-                        <span class="px-2 py-0.5 rounded bg-white border text-[9px] font-mono text-slate-500">${shifts.length} Shift</span>
+        function renderPunctualitySection() {
+            const rows = getActivePeriodRows(), q = (document.getElementById('punctualitySearch')?.value || '').toLowerCase(), df = document.getElementById('punctualityDeptFilter')?.value || 'ALL';
+            const sel = document.getElementById('punctualityDeptFilter');
+            if (sel) sel.innerHTML = `<option value="ALL">Semua Dept</option>` + DEPARTMENTS.filter(d => isDeptAllowed(d.name)).map(d => `<option value="${d.name}" ${df === d.name ? 'selected' : ''}>${d.name}</option>`).join('');
+            const map = new Map();
+            rows.forEach(r => { if (!r.scanIn) return; if (df !== 'ALL' && r.dept !== df) return; if (q && !`${r.name} ${r.pin}`.toLowerCase().includes(q)) return; const k = r.name; if (!map.has(k)) map.set(k, { name: r.name, dept: r.dept, hadir: 0, late: 0, lateMin: 0 }); const o = map.get(k); o.hadir++; const ev = window.evaluateShift(r.dept, r.scanIn); if (ev.isLate) { o.late++; o.lateMin += ev.lateMinutes; } });
+            const all = Array.from(map.values()), lates = all.filter(x => x.late > 0).sort((a, b) => b.lateMin - a.lateMin), onTimes = all.filter(x => x.late === 0);
+            const totFreq = lates.reduce((s, x) => s + x.late, 0), totMin = lates.reduce((s, x) => s + x.lateMin, 0);
+            document.getElementById('puncLateEmpCount').textContent = lates.length; document.getElementById('puncLateFreqTotal').textContent = totFreq; document.getElementById('puncLateMinutesTotal').textContent = `${totMin} mnt`; document.getElementById('puncLateHoursSub').textContent = `${Math.floor(totMin / 60)}j ${totMin % 60}m`; document.getElementById('puncOnTimeEmpCount').textContent = onTimes.length;
+            document.getElementById('puncLateBadge').textContent = `${lates.length} Org`; document.getElementById('puncOnTimeBadge').textContent = `${onTimes.length} Org`;
+            document.getElementById('puncLateTableBody').innerHTML = lates.map(x => `<tr><td class="p-3 font-bold">${x.name}<span class="block text-[10px] text-slate-400">${x.dept}</span></td><td class="p-3 text-right font-bold text-rose-600">${x.late}x (${x.lateMin}m)</td></tr>`).join('') || `<tr><td class="p-4 text-center text-slate-400">Tidak ada keterlambatan.</td></tr>`;
+            document.getElementById('puncOnTimeTableBody').innerHTML = onTimes.map(x => `<tr><td class="p-3 font-bold">${x.name}<span class="block text-[10px] text-slate-400">${x.dept}</span></td><td class="p-3 text-right font-bold text-emerald-600">${x.hadir} Hari</td></tr>`).join('') || `<tr><td class="p-4 text-center text-slate-400">Belum ada data.</td></tr>`;
+        }
+        function renderDepartmentsSection() {
+            const rows = getActivePeriodRows(), visibleDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
+            const allEmps = window.getAllEmployees();
+            document.getElementById('departmentCardsGrid').innerHTML = visibleDepts.map(d => {
+                const deptEmps = allEmps.filter(e => String(e.dept || '').trim().toUpperCase() === d.name);
+                const totalKaryawan = deptEmps.length;
+                const dr = rows.filter(r => String(r.dept).toUpperCase() === d.name && r.scanIn);
+                const uniqueFingerNames = new Set(dr.map(r => String(r.name || '').trim().toLowerCase()));
+                const tidakFinger = Math.max(0, totalKaryawan - uniqueFingerNames.size);
+                const late = dr.filter(r => window.evaluateShift(r.dept, r.scanIn).isLate).length;
+                const on = dr.length - late;
+                const denominator = dr.length + tidakFinger;
+                const pct = denominator ? Math.max(0, Math.round((on / denominator) * 100)) : 0;
+                const isGood = pct >= 90;
+                return `<div class="relative rounded-2xl p-5 bg-gradient-to-br from-white via-white to-slate-50 border ${isGood ? 'border-emerald-200/90' : 'border-rose-200/90'} shadow-[0_12px_26px_-8px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_34px_-10px_rgba(15,23,42,0.20)] transition-all duration-200 space-y-3.5 overflow-hidden">
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${d.color}"></div>
+                    <div class="flex items-start justify-between gap-2 pt-1">
+                        <div>
+                            <h4 class="font-display font-extrabold text-sm text-slate-900">${d.name}</h4>
+                            <p class="text-[11px] font-mono text-slate-500 mt-0.5">Total: <strong class="text-slate-900">${totalKaryawan}</strong> Karyawan</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-xl font-mono font-extrabold text-xs shadow-sm ${isGood ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'}">${pct}%</span>
                     </div>
-                    <div class="space-y-1.5">
-                        ${shifts.map((s, si) => `<div class="flex items-center justify-between gap-2 bg-white px-3 py-1.5 rounded-xl border">
-                            <span class="text-xs font-semibold text-slate-700">${s.name}</span>
-                            <input type="time" data-dept="${d.name}" data-shift="${si}" value="${s.in || '07:00'}" ${canEdit ? '' : 'disabled'} class="dept-shift-input bg-slate-50 border rounded-lg px-2 py-1 text-xs font-mono font-bold text-indigo-700">
-                        </div>`).join('')}
+                    <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
+                        <div class="p-2 rounded-xl bg-slate-100/90 border border-slate-200/70 shadow-inner"><b class="text-slate-900 text-sm">${dr.length}</b><span class="block text-[9px] font-bold text-slate-500 uppercase">Hadir</span></div>
+                        <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200/70 shadow-inner"><b class="text-emerald-700 text-sm">${on}</b><span class="block text-[9px] font-bold text-emerald-600 uppercase">Tepat</span></div>
+                        <div class="p-2 rounded-xl bg-rose-50 border border-rose-200/70 shadow-inner"><b class="text-rose-700 text-sm">${late}</b><span class="block text-[9px] font-bold text-rose-600 uppercase">Telat</span></div>
+                        <div class="p-2 rounded-xl bg-amber-50 border border-amber-200/70 shadow-inner"><b class="text-amber-700 text-sm">${tidakFinger}</b><span class="block text-[9px] font-bold text-amber-700 uppercase">Tdk Finger</span></div>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200/60">
+                        <div class="h-full bg-gradient-to-r ${d.color} transition-all duration-300" style="width:${pct}%"></div>
                     </div>
                 </div>`;
             }).join('');
-        };
-        window.saveSettings = async (e) => {
-            e.preventDefault();
-            if (!isCoreKeypass(window.currentUser?.role)) return showToast("Hanya Admin, Developer, dan PJO yang dapat mengubah pengaturan jam!", "error");
-            const tol = Number(document.getElementById('setToleransi').value) || 0;
-            const newSchedules = JSON.parse(JSON.stringify(window.settings.schedules || DEFAULT_SCHEDULES));
-            document.querySelectorAll('.dept-shift-input').forEach(inp => {
-                const dept = inp.getAttribute('data-dept');
-                const si = Number(inp.getAttribute('data-shift'));
-                if (newSchedules[dept] && newSchedules[dept].shifts[si]) {
-                    newSchedules[dept].shifts[si].in = inp.value || '07:00';
-                }
-            });
-            window.settings.toleransiMenit = tol;
-            window.settings.schedules = newSchedules;
-            window.settings.jamMasuk = newSchedules["SITE GENERAL SUPPORT"]?.shifts?.[0]?.in || "07:00";
-            window.saveLocalCore();
-            if (db) await setDoc(doc(db, "arco_dsp_config", "settings"), window.settings).catch(() => {});
-            recordActivityLog("Memperbarui jadwal jam masuk & shift All Department");
-            if (rekapProcessedData && rekapProcessedData.length && typeof rekapFinalizeData === 'function') {
-                rekapFinalizeData(rekapProcessedData);
-            }
-            window.refreshAllUI();
-            showToast("Jadwal shift All Department disimpan & langsung terkalibrasi ke Rekap Absensi!");
-        };
+        }
 
-        window.renderPunctualitySection = () => {
-            const rows = getActivePeriodRows();
-            const q = (document.getElementById('punctualitySearch')?.value || '').toLowerCase();
-            const map = new Map();
-            rows.forEach(r => { if (!r.scanIn) return; const ev = window.evaluateShift(r.dept, r.scanIn); const k = `${r.name}||${r.dept}`; if (!map.has(k)) map.set(k, { name: r.name, dept: r.dept, lateCount: 0, lateMins: 0, onCount: 0 }); const item = map.get(k); if (ev.isLate) { item.lateCount++; item.lateMins += ev.lateMinutes; } else item.onCount++; });
-            const arr = Array.from(map.values()).filter(x => `${x.name} ${x.dept}`.toLowerCase().includes(q));
-            const late = arr.filter(x => x.lateCount > 0), on = arr.filter(x => x.lateCount === 0);
-            document.getElementById('puncLateEmpCount').textContent = late.length;
-            document.getElementById('puncLateFreqTotal').textContent = late.reduce((s, x) => s + x.lateCount, 0);
-            const totMin = late.reduce((s, x) => s + x.lateMins, 0);
-            document.getElementById('puncLateMinutesTotal').textContent = `${totMin} mnt`;
-            document.getElementById('puncLateHoursSub').textContent = `${Math.floor(totMin / 60)}j ${totMin % 60}m`;
-            document.getElementById('puncOnTimeEmpCount').textContent = on.length;
-            document.getElementById('puncLateBadge').textContent = `${late.length} Org`;
-            document.getElementById('puncOnTimeBadge').textContent = `${on.length} Org`;
-            document.getElementById('puncLateTableBody').innerHTML = late.map(x => `<tr><td class="p-3 font-bold">${x.name}<span class="block text-[10px] text-slate-400">${x.dept}</span></td><td class="p-3 text-right font-mono text-rose-700 font-bold">${x.lateCount}x (${x.lateMins}m)</td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Tidak ada keterlambatan.</td></tr>`;
-            document.getElementById('puncOnTimeTableBody').innerHTML = on.map(x => `<tr><td class="p-3 font-bold">${x.name}<span class="block text-[10px] text-slate-400">${x.dept}</span></td><td class="p-3 text-right font-mono text-emerald-700 font-bold">${x.onCount} hari</td></tr>`).join('') || `<tr><td class="p-6 text-center text-slate-400">Belum ada data.</td></tr>`;
-        };
-
-        window.renderDepartmentsSection = () => {
-            const rows = getActivePeriodRows(), grid = document.getElementById('departmentCardsGrid'); if (!grid) return;
-            grid.innerHTML = DEPARTMENTS.filter(d => isDeptAllowed(d.name)).map(d => {
-                const dRows = rows.filter(r => String(r.dept).toUpperCase() === d.name && r.scanIn);
-                const late = dRows.filter(r => window.evaluateShift(r.dept, r.scanIn).isLate).length;
-                const onPct = dRows.length ? Math.round(((dRows.length - late) / dRows.length) * 100) : 0;
-                return `<div class="dept-3d-card bg-white rounded-2xl p-5 border"><h4 class="font-display font-bold text-slate-900 text-sm">${d.name}</h4><p class="text-xs text-slate-500 mt-1">Hadir: <b>${dRows.length}</b> &bull; Telat: <b class="text-rose-600">${late}</b></p><div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3"><div class="h-full bg-emerald-500" style="width:${onPct}%"></div></div><p class="text-right text-[11px] font-bold text-emerald-700 mt-1">${onPct}% On-Time</p></div>`;
+        function renderQhseCenter() {
+            const rows = getActivePeriodRows(), today = new Date().toISOString().split('T')[0];
+            let zeroSp = 0, riskDepts = 0, totalSpActive = 0, sumScore = 0;
+            const matrixHtml = DEPARTMENTS.map(d => {
+                const dr = rows.filter(r => String(r.dept).toUpperCase() === d.name && r.scanIn);
+                const late = dr.filter(r => window.evaluateShift(r.dept, r.scanIn).isLate).length;
+                const onPct = dr.length ? Math.round(((dr.length - late) / dr.length) * 100) : 100;
+                const spCount = punishments.filter(p => getEmpDept(p) === d.name && (getEndDate(p) >= today || !getEndDate(p))).length;
+                totalSpActive += spCount;
+                if (spCount === 0) zeroSp++;
+                const isRisk = spCount > 0 || onPct < 85;
+                if (isRisk) riskDepts++;
+                const score = Math.max(0, Math.min(100, Math.round((onPct * 0.7) + (spCount === 0 ? 30 : Math.max(0, 30 - spCount * 10)))));
+                sumScore += score;
+                return `<div class="rounded-2xl border ${isRisk ? 'border-rose-200 bg-rose-50/30' : 'border-emerald-200 bg-emerald-50/30'} p-4 space-y-3 shadow-sm">
+                    <div class="flex items-start justify-between gap-2"><div><h5 class="font-bold text-sm text-slate-900">${d.name}</h5><span class="inline-block mt-0.5 text-[10px] font-mono px-2 py-0.5 rounded-full ${isRisk ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'} font-bold">${isRisk ? 'PERLU ATENSI' : 'PATUH & AMAN'}</span></div><span class="font-display font-extrabold text-xl ${isRisk ? 'text-rose-600' : 'text-emerald-600'}">${score}%</span></div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="bg-white rounded-xl p-2 border"><b class="text-slate-900">${onPct}%</b><span class="block text-[9px] text-slate-400">On-Time</span></div><div class="bg-white rounded-xl p-2 border"><b class="text-rose-600">${spCount}</b><span class="block text-[9px] text-slate-400">SP Aktif</span></div><div class="bg-white rounded-xl p-2 border"><b class="text-amber-600">${late}</b><span class="block text-[9px] text-slate-400">Telat</span></div></div>
+                </div>`;
             }).join('');
-        };
+            document.getElementById('qhseTotalDepts').textContent = DEPARTMENTS.length;
+            document.getElementById('qhseZeroSpDepts').textContent = zeroSp;
+            document.getElementById('qhseRiskDepts').textContent = riskDepts;
+            document.getElementById('qhseTotalSp').textContent = totalSpActive;
+            document.getElementById('qhseComplianceScore').textContent = `${Math.round(sumScore / DEPARTMENTS.length)}%`;
+            document.getElementById('qhseDeptMatrix').innerHTML = matrixHtml;
+        }
 
-        // RENDER DATA LOG KEHADIRAN (TAMPILAN IDENTIK DENGAN RINGKASAN REKAP ABSENSI 1-31 & PER HARI)
-        window.renderAttendanceTable = () => {
-            const thead = document.getElementById('logTableHead');
-            const tbody = document.getElementById('logTableBody');
-            const empty = document.getElementById('logEmptyState');
-            const badge = document.getElementById('tableCountBadge');
-            if (!thead || !tbody) return;
-
-            const allRows = getActivePeriodRows();
+        function renderAttendanceTable() {
             const q = (document.getElementById('tableSearch')?.value || '').toLowerCase().trim();
             const df = document.getElementById('deptFilter')?.value || 'ALL';
             const sf = document.getElementById('statusFilter')?.value || 'ALL';
             const sortBy = document.getElementById('logSortSelect')?.value || 'name_asc';
+            const sel = document.getElementById('deptFilter');
+            if (sel) sel.innerHTML = `<option value="ALL">Semua Departemen</option>` + DEPARTMENTS.filter(d => isDeptAllowed(d.name)).map(d => `<option value="${d.name}" ${df === d.name ? 'selected' : ''}>${d.name}</option>`).join('');
 
-            // Populate dropdown filter departemen di Data Log Kehadiran
-            const deptSel = document.getElementById('deptFilter');
-            if (deptSel) {
-                const uniqueDepts = [...new Set(allRows.map(r => r.dept).filter(Boolean))].sort();
-                const currentVal = deptSel.value || 'ALL';
-                deptSel.innerHTML = '<option value="ALL">Semua Departemen</option>' + uniqueDepts.map(d => `<option value="${d}" ${d === currentVal ? 'selected' : ''}>${d}</option>`).join('');
-            }
-
-            const filtered = allRows.filter(r => {
-                if (df !== 'ALL' && r.dept !== df) return false;
+            let rows = getActivePeriodRows().filter(r => {
+                if (df !== 'ALL' && String(r.dept).toUpperCase() !== df) return false;
+                if (q && !`${r.name} ${r.dept} ${r.date}`.toLowerCase().includes(q)) return false;
                 const hasIn = !!(r.scanIn || (r.clockIn && r.clockIn !== '-'));
                 const ev = hasIn ? window.evaluateShift(r.dept, r.scanIn || r.clockIn) : { isLate: false };
                 if (sf === 'HADIR' && !hasIn) return false;
                 if (sf === 'EMPTY' && hasIn) return false;
                 if (sf === 'LATE' && (!hasIn || !ev.isLate)) return false;
                 if (sf === 'ONTIME' && (!hasIn || ev.isLate)) return false;
-                if (q && !`${r.name} ${r.dept} ${r.date}`.toLowerCase().includes(q)) return false;
                 return true;
             });
 
+            const thead = document.getElementById('logTableHead');
+            const tbody = document.getElementById('logTableBody');
+            const empty = document.getElementById('logEmptyState');
+            if (!thead || !tbody || !empty) return;
+
             if (logTableMode === 'monthly') {
                 const map = new Map();
-                filtered.forEach(it => {
+                rows.forEach(it => {
                     const key = `${it.dept}||${it.name}`;
                     if (!map.has(key)) map.set(key, { dept: it.dept, name: it.name, days: {}, totalHadir: 0, totalLate: 0, totalMinutes: 0 });
                     const e = map.get(key);
-                    const dm = String(it.date || '').match(/\b([1-9]|[12][0-9]|3[01])\b/);
+                    const ds = String(it.date || '').trim();
+                    const dm = ds.match(/^0?([1-9]|[12][0-9]|3[01])\b/) || ds.match(/\b0?([1-9]|[12][0-9]|3[01])\b/);
                     const d = dm ? parseInt(dm[1], 10) : null;
-                    const cIn = it.clockIn && it.clockIn !== '-' ? it.clockIn : (it.scanIn || '-');
-                    const cOut = it.clockOut && it.clockOut !== '-' ? it.clockOut : (it.scanOut || '-');
-                    const ev = cIn !== '-' ? window.evaluateShift(it.dept, cIn) : { isLate: false };
+                    const cin = it.scanIn || (it.clockIn && it.clockIn !== '-' ? it.clockIn : '');
+                    const cout = it.scanOut || (it.clockOut && it.clockOut !== '-' ? it.clockOut : '');
+                    const isP = !!(cin || cout);
+                    const ev = cin ? window.evaluateShift(it.dept, cin) : { isLate: false };
                     if (d) {
-                        const isP = cIn !== '-' || cOut !== '-';
                         const prev = e.days[d];
                         if (isP && (!prev || !prev.isPresent)) {
                             e.totalHadir++;
                             if (ev.isLate) e.totalLate++;
                         }
-                        e.days[d] = { in: cIn !== '-' ? cIn : (prev?.in || '-'), out: cOut !== '-' ? cOut : (prev?.out || '-'), isPresent: isP || (prev?.isPresent || false), isLate: ev.isLate };
+                        e.days[d] = { in: cin || prev?.in || '-', out: cout || prev?.out || '-', isPresent: isP || prev?.isPresent, isLate: ev.isLate };
                     }
                     e.totalMinutes += (it.workMinutes || 0);
                 });
-                const recapRows = Array.from(map.values()).sort((a, b) => {
+                const recap = Array.from(map.values()).sort((a, b) => {
                     if (sortBy === 'name_desc') return b.name.localeCompare(a.name);
                     if (sortBy === 'hadir_desc') return b.totalHadir - a.totalHadir;
                     if (sortBy === 'late_desc') return b.totalLate - a.totalLate;
                     if (sortBy === 'jam_desc') return b.totalMinutes - a.totalMinutes;
                     return a.name.localeCompare(b.name);
                 });
-
-                if (badge) badge.textContent = `${recapRows.length} Karyawan`;
-                if (!recapRows.length) { thead.innerHTML = ''; tbody.innerHTML = ''; if (empty) empty.classList.remove('hidden'); return; }
-                if (empty) empty.classList.add('hidden');
-
+                document.getElementById('tableCountBadge').textContent = `${recap.length} Karyawan`;
+                if (!recap.length) { thead.innerHTML = ''; tbody.innerHTML = ''; empty.classList.remove('hidden'); return; }
+                empty.classList.add('hidden');
                 let topH = '', subH = '';
                 for (let d = 1; d <= 31; d++) {
                     topH += `<th colspan="2" class="py-1.5 px-1 font-mono font-bold text-center border-l border-slate-700 bg-slate-900 text-emerald-300">${d}</th>`;
                     subH += `<th class="py-1 px-1 text-[9px] text-center border-l border-slate-200 text-emerald-800 bg-emerald-50 min-w-[34px]">M</th><th class="py-1 px-1 text-[9px] text-center border-l border-slate-200 text-rose-800 bg-rose-50 min-w-[34px]">K</th>`;
                 }
                 thead.innerHTML = `<tr class="bg-slate-900 text-white text-[10px] font-mono uppercase"><th rowspan="2" class="py-2 px-2 text-center">No</th><th rowspan="2" class="py-2 px-2">Dept</th><th rowspan="2" class="py-2 px-3 sticky left-0 bg-slate-900 z-20">Nama</th>${topH}<th rowspan="2" class="py-2 px-2 text-center bg-emerald-900">Hadir</th><th rowspan="2" class="py-2 px-2 text-center bg-rose-900">Telat</th><th rowspan="2" class="py-2 px-2 text-center bg-slate-800 text-amber-300">Total Jam</th></tr><tr class="bg-slate-100 text-[9px]">${subH}</tr>`;
-                tbody.innerHTML = recapRows.map((row, idx) => {
+                tbody.innerHTML = recap.map((row, idx) => {
                     let cells = '';
                     for (let d = 1; d <= 31; d++) {
                         const c = row.days[d];
@@ -3284,94 +2770,215 @@
                 return;
             }
 
-            if (badge) badge.textContent = `${filtered.length} Baris`;
-            if (!filtered.length) { thead.innerHTML = ''; tbody.innerHTML = ''; if (empty) empty.classList.remove('hidden'); return; }
-            if (empty) empty.classList.add('hidden');
-            thead.innerHTML = `<tr class="bg-slate-900 text-white text-[11px] font-mono uppercase"><th class="p-2.5 text-center">No</th><th class="p-2.5">Dept</th><th class="p-2.5">Nama</th><th class="p-2.5">Tanggal</th><th class="p-2.5 text-center">Shift</th><th class="p-2.5 text-center">Masuk</th><th class="p-2.5 text-center">Pulang</th><th class="p-2.5 text-center">Jam Kerja</th><th class="p-2.5 text-center">Indikator</th></tr>`;
-            tbody.innerHTML = filtered.slice(0, 600).map((r, i) => {
-                const cIn = r.clockIn && r.clockIn !== '-' ? r.clockIn : (r.scanIn || '-');
-                const cOut = r.clockOut && r.clockOut !== '-' ? r.clockOut : (r.scanOut || '-');
-                const ev = cIn !== '-' ? window.evaluateShift(r.dept, cIn) : { shiftName: '-', isLate: false, lateMinutes: 0 };
-                const statusLabel = cIn === '-' ? 'Tidak Tap' : (ev.isLate ? `Terlambat ${ev.lateMinutes}m` : 'Tepat Waktu');
-                const badgeCls = cIn === '-' ? 'bg-slate-100 text-slate-500' : (ev.isLate ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700');
-                return `<tr class="hover:bg-emerald-50/50"><td class="p-2 text-center font-mono">${i + 1}</td><td class="p-2 text-teal-800">${r.dept}</td><td class="p-2 font-bold">${r.name}</td><td class="p-2 font-mono">${r.date}</td><td class="p-2 text-center font-mono text-[10px]">${ev.shiftName}</td><td class="p-2 text-center font-mono font-bold ${ev.isLate ? 'text-rose-700' : 'text-emerald-700'}">${cIn}</td><td class="p-2 text-center font-mono text-teal-700 font-bold">${cOut}</td><td class="p-2 text-center font-mono font-bold text-amber-700">${r.workHours || '-'}</td><td class="p-2 text-center"><span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${badgeCls}">${statusLabel}</span></td></tr>`;
+            document.getElementById('tableCountBadge').textContent = `${rows.length} Baris`;
+            if (!rows.length) { thead.innerHTML = ''; tbody.innerHTML = ''; empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+            thead.innerHTML = `<tr class="bg-slate-900 text-white text-[11px] font-mono uppercase"><th class="p-2.5 text-center">No</th><th class="p-2.5">Dept</th><th class="p-2.5">Nama</th><th class="p-2.5">Tanggal</th><th class="p-2.5 text-center">Shift</th><th class="p-2.5 text-center">Masuk</th><th class="p-2.5 text-center">Pulang</th><th class="p-2.5 text-center">Jam Kerja</th><th class="p-2.5 text-center">Status</th></tr>`;
+            tbody.innerHTML = rows.slice(0, 500).map((r, i) => {
+                const cin = r.scanIn || (r.clockIn && r.clockIn !== '-' ? r.clockIn : '');
+                const cout = r.scanOut || (r.clockOut && r.clockOut !== '-' ? r.clockOut : '');
+                const ev = cin ? window.evaluateShift(r.dept, cin) : { shiftName: '-', isLate: false, lateMinutes: 0 };
+                const badge = !cin ? `<span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-[10px] font-bold">Tidak Tap</span>` : ev.isLate ? `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold">Telat ${ev.lateMinutes}m</span>` : `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[10px] font-bold">Tepat</span>`;
+                return `<tr class="hover:bg-emerald-50/50"><td class="p-2 text-center font-mono">${i + 1}</td><td class="p-2 text-teal-800">${r.dept}</td><td class="p-2 font-bold">${r.name}</td><td class="p-2 font-mono">${r.date}</td><td class="p-2 text-center font-mono text-[10px]">${ev.shiftName}</td><td class="p-2 text-center font-mono font-bold ${ev.isLate ? 'text-rose-700' : 'text-emerald-700'}">${cin || '-'}</td><td class="p-2 text-center font-mono font-bold text-teal-700">${cout || '-'}</td><td class="p-2 text-center font-mono font-bold text-amber-700">${r.workHours || '-'}</td><td class="p-2 text-center">${badge}</td></tr>`;
             }).join('');
-        };
-        window.exportAttendanceCSV = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Belum ada data.", "warn"); const csv = ["Nama,Departemen,Tanggal,Masuk,Pulang,Jam Kerja"].concat(rows.map(r => `"${r.name}","${r.dept}","${r.date}","${r.scanIn || ''}","${r.scanOut || ''}","${r.workHours || ''}"`)).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `ARCO_DSP_Log_${window.activePeriodId}.csv`; a.click(); };
-        window.exportAttendanceExcel = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Belum ada data.", "warn"); const ws = XLSX.utils.json_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Absensi"); XLSX.writeFile(wb, `ARCO_DSP_Log_${window.activePeriodId}.xlsx`); };
-        window.exportAttendancePDF = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Belum ada data.", "warn"); const { jsPDF } = window.jspdf; const doc = new jsPDF({ orientation: 'landscape' }); doc.text(`ARCO DSP - Data Log Kehadiran (${window.activePeriodId})`, 14, 15); doc.autoTable({ startY: 22, head: [['Nama', 'Dept', 'Tanggal', 'Masuk', 'Pulang', 'Jam Kerja']], body: rows.slice(0, 400).map(r => [r.name, r.dept, r.date, r.scanIn || '-', r.scanOut || '-', r.workHours || '-']) }); doc.save(`ARCO_DSP_Log_${window.activePeriodId}.pdf`); };
+        }
+        window.renderAttendanceTable = renderAttendanceTable;
+        window.exportAttendanceCSV = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Data kosong", "error"); const csv = ["Nama,Dept,Tanggal,Masuk,Pulang,Status"].concat(rows.map(r => `"${r.name}","${r.dept}","${r.date}","${r.scanIn || '-'}","${r.scanOut || '-'}","${r.status || '-'}"`)).join("\n"); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `ARCO_DSP_Log_${window.activePeriodId}.csv`; a.click(); };
+        window.exportAttendanceExcel = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Data kosong", "error"); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Data Log Kehadiran'); XLSX.writeFile(wb, `ARCO_DSP_Log_${window.activePeriodId}.xlsx`); };
+        window.exportAttendancePDF = () => { const rows = getActivePeriodRows(); if (!rows.length) return showToast("Data kosong", "error"); const { jsPDF } = window.jspdf; const doc = new jsPDF('landscape'); doc.text(`ARCO DSP - Data Log Kehadiran (${window.activePeriodId})`, 14, 15); doc.autoTable({ startY: 20, head: [['Nama', 'Dept', 'Tanggal', 'Masuk', 'Pulang', 'Jam Kerja']], body: rows.slice(0, 300).map(r => [r.name, r.dept, r.date, r.scanIn || '-', r.scanOut || '-', r.workHours || '-']) }); doc.save(`ARCO_DSP_Log_${window.activePeriodId}.pdf`); };
 
-        // HRD DASHBOARD
-        window.updateHRDDashboard = () => {
-            const visibleDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
-            const allEmp = window.getAllEmployees().filter(e => isDeptAllowed(e.dept));
-            document.getElementById('hero-total-dept').textContent = visibleDepts.length;
-            document.getElementById('hero-total-emp').textContent = allEmp.length;
-            const now = new Date();
-            let sp1 = 0, sp2 = 0, sp3 = 0, kons = 0, cutiAkt = 0; const counts = {};
-            punishments.filter(p => isDeptAllowed(getEmpDept(p))).forEach(p => { const n = getEmpName(p); counts[n] = (counts[n] || 0) + 1; if (getEndDate(p) && new Date(getEndDate(p)) >= now) { if (p.type === 'SP 1') sp1++; else if (p.type === 'SP 2') sp2++; else if (p.type === 'SP 3') sp3++; else kons++; } });
-            cutis.filter(c => isDeptAllowed(getEmpDept(c))).forEach(c => { if (getEndDate(c) && new Date(getEndDate(c)) >= now) cutiAkt++; });
-            document.getElementById('count-sp1').textContent = sp1; document.getElementById('count-sp2').textContent = sp2; document.getElementById('count-sp3').textContent = sp3; document.getElementById('count-konseling').textContent = kons; document.getElementById('count-cuti').textContent = cutiAkt;
-            const langganan = Object.values(counts).filter(c => c >= 2).length;
-            document.getElementById('langgananCountBadge').textContent = langganan;
-            document.getElementById('langgananBanner').classList.toggle('hidden', langganan === 0);
-            const grid = document.getElementById('deptSummaryGrid');
-            if (grid) grid.innerHTML = visibleDepts.map(d => {
-                const cnt = allEmp.filter(e => String(e.dept).toUpperCase() === d.name).length;
-                const dSp = punishments.filter(p => getEmpDept(p) === d.name).length;
-                return `<div class="dept-3d-card ${dSp > 0 ? 'is-alert' : ''} bg-white rounded-2xl p-4 border flex items-center justify-between"><div><h4 class="font-display font-bold text-slate-900 text-xs">${d.name}</h4><p class="text-[11px] text-slate-500 mt-0.5">${cnt} Anggota</p></div><span class="px-2.5 py-1 rounded-xl text-[10px] font-bold ${dSp > 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${dSp} SP</span></div>`;
+        function updateHRDDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            const visEmps = window.getAllEmployees().filter(e => isDeptAllowed(e.dept));
+            const visPuns = punishments.filter(p => isDeptAllowed(getEmpDept(p)));
+            const visCutis = cutis.filter(c => isDeptAllowed(getEmpDept(c)));
+            document.getElementById('hero-total-dept').textContent = DEPARTMENTS.filter(d => isDeptAllowed(d.name)).length;
+            document.getElementById('hero-total-emp').textContent = visEmps.length;
+            const activeP = visPuns.filter(p => getEndDate(p) >= today || !getEndDate(p));
+            document.getElementById('count-sp1').textContent = activeP.filter(p => p.type === 'SP 1').length;
+            document.getElementById('count-sp2').textContent = activeP.filter(p => p.type === 'SP 2').length;
+            document.getElementById('count-sp3').textContent = activeP.filter(p => p.type === 'SP 3').length;
+            document.getElementById('count-konseling').textContent = activeP.filter(p => p.type === 'Konseling').length;
+            document.getElementById('count-cuti').textContent = visCutis.filter(c => getStartDate(c) <= today && getEndDate(c) >= today).length;
+            const pMap = {}; visPuns.forEach(p => { const n = getEmpName(p); if (n) pMap[n] = (pMap[n] || 0) + 1; });
+            const langganan = Object.keys(pMap).filter(k => pMap[k] >= 2);
+            document.getElementById('langgananCountBadge').textContent = langganan.length;
+            document.getElementById('langgananBanner').classList.toggle('hidden', langganan.length === 0);
+            const opts = `<option value="">-- Pilih Karyawan --</option>` + visEmps.map(e => `<option value="${e.name}">${e.name} (${e.dept})</option>`).join('');
+            document.getElementById('p_employee').innerHTML = opts; document.getElementById('c_employee').innerHTML = opts;
+            document.getElementById('deptSummaryGrid').innerHTML = DEPARTMENTS.filter(d => isDeptAllowed(d.name)).map(d => {
+                const count = visEmps.filter(e => e.dept === d.name).length;
+                const spCount = activeP.filter(p => getEmpDept(p) === d.name).length;
+                return `<div class="dept-3d-card ${spCount > 0 ? 'is-alert' : ''} bg-white rounded-2xl border p-4"><h4 class="font-bold text-sm">${d.name}</h4><p class="text-xs text-slate-500 mt-1">${count} Karyawan &bull; <b class="${spCount ? 'text-rose-600' : 'text-emerald-600'}">${spCount} SP Aktif</b></p></div>`;
             }).join('');
+        }
+        window.openDetailModal = (type) => {
+            const modal = document.getElementById('detailModal'), body = document.getElementById('modalBody');
+            document.getElementById('modalTitle').textContent = `Detail ${type}`;
+            const today = new Date().toISOString().split('T')[0];
+            let items = [];
+            if (type === 'CUTI') items = cutis.filter(c => isDeptAllowed(getEmpDept(c)) && getStartDate(c) <= today && getEndDate(c) >= today);
+            else if (type === 'LANGGANAN') { const cnt = {}; punishments.filter(p => isDeptAllowed(getEmpDept(p))).forEach(p => { const n = getEmpName(p); if (n) cnt[n] = (cnt[n] || 0) + 1; }); items = Object.entries(cnt).filter(([, c]) => c >= 2).map(([n, c]) => ({ employeeName: n, type: `${c}x Sanksi` })); }
+            else items = punishments.filter(p => isDeptAllowed(getEmpDept(p)) && p.type === type && (getEndDate(p) >= today || !getEndDate(p)));
+            body.innerHTML = items.map(x => `<div class="p-3 rounded-xl bg-white border flex justify-between text-xs"><span class="font-bold">${getEmpName(x)}</span><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">${x.type}</span></div>`).join('') || `<p class="text-center text-xs text-slate-400 py-6">Tidak ada data.</p>`;
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        };
+        function renderInboxUI() {
+            const unread = notifications.filter(n => !n.read).length;
+            const b = document.getElementById('inboxBadge'); if (b) { b.textContent = unread; b.classList.toggle('hidden', unread === 0); }
+            document.getElementById('inboxList').innerHTML = notifications.map(n => `<div class="p-3.5 rounded-2xl border ${n.read ? 'bg-white' : 'bg-indigo-50/70 border-indigo-200'}"><p class="font-bold text-xs">${n.title || 'Notifikasi'}</p><p class="text-xs text-slate-600 mt-0.5">${n.message || ''}</p></div>`).join('') || `<p class="text-center text-xs text-slate-400 py-6">Kotak masuk kosong.</p>`;
+        }
+        window.markAllInboxAsRead = async () => { if (!db) return; const batch = writeBatch(db); notifications.forEach(n => { if (!n.read) batch.update(doc(db, "arco_dsp_notifications", n.id), { read: true }); }); await batch.commit().catch(() => {}); showToast("Semua pesan ditandai dibaca."); };
+        window.clearAllInboxMessages = async () => {
+            if (!isCoreKeypass(window.currentUser?.role)) return showToast("Akses hanya untuk Admin, Developer, dan PJO!", "error");
+            if (!notifications.length) return showToast("Kotak masuk sudah kosong.", "warn");
+            if (db) { const batch = writeBatch(db); notifications.forEach(n => batch.delete(doc(db, "arco_dsp_notifications", n.id))); await batch.commit().catch(() => {}); }
+            notifications = []; renderInboxUI(); recordActivityLog("Membersihkan seluruh Kotak Masuk HRD"); showToast("Kotak Masuk HRD berhasil dibersihkan!");
+        };
+        window.testEmailJSConnection = async () => { if (!window.emailjs?.send) return showToast("SDK belum siap", "error"); try { await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, { to_email: EMAILJS_CONFIG.toEmail, subject: "Uji Koneksi ARCO DSP", message: "EmailJS aktif!" }); showToast("Email uji berhasil dikirim!"); } catch (_) { showToast("Gagal mengirim email uji.", "error"); } };
+
+        window.exportPunishmentPDF = (singleId = 'ALL') => {
+            const { jsPDF } = window.jspdf; const doc = new jsPDF('p', 'mm', 'a4'); const isPIC = isPICRole(window.currentUser?.role);
+            let data = punishments.filter(p => isDeptAllowed(getEmpDept(p)));
+            if (singleId !== 'ALL') data = data.filter(p => p.id === singleId);
+            else if (isPIC) return showToast("PIC hanya dapat export PDF per individu.", "error");
+            if (!data.length) return showToast("Tidak ada data SP untuk diekspor.", "error");
+            doc.setFillColor(15, 23, 42); doc.rect(0, 0, 210, 28, 'F'); doc.setTextColor(255, 255, 255); doc.setFontSize(14); doc.text('ARCO DSP — LAPORAN PUNISHMENT (SP) & KONSELING', 14, 13); doc.setFontSize(9); doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')} | Oleh: ${window.currentUser?.label || '-'}`, 14, 21);
+            doc.autoTable({ startY: 34, head: [['No', 'Nama Karyawan', 'Dept', 'Jenis', 'Periode Berlaku', 'Pelanggaran', 'Pemberi']], body: data.map((p, i) => [i + 1, getEmpName(p), getEmpDept(p), p.type || '-', `${formatDateID(getStartDate(p))} s/d ${formatDateID(getEndDate(p))}`, p.violation || p.reason || '-', p.issuer || '-']), styles: { fontSize: 8, cellPadding: 2.5 }, headStyles: { fillColor: [225, 29, 72] } });
+            const fname = singleId === 'ALL' ? 'ARCO_DSP_Semua_History_SP.pdf' : `ARCO_DSP_SP_${getEmpName(data[0]).replace(/\s+/g, '_')}.pdf`;
+            doc.save(fname); showToast("Laporan PDF berhasil diunduh!");
         };
 
-        // REAL-TIME FIRESTORE LISTENERS (SINKRONISASI ARCO_DSP & LAUNDRY_PUNISHMENTS)
-        if (db) {
-            let arcoPunishments = [];
-            let laundryPunishments = [];
-            const mergePunishments = () => {
-                const map = new Map();
-                [...arcoPunishments, ...laundryPunishments].forEach(p => {
-                    const key = `${String(getEmpName(p)).toLowerCase()}||${p.type || ''}||${getStartDate(p)}||${p.violation || ''}`;
-                    if (!map.has(key)) map.set(key, p);
-                });
-                punishments = Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                updateHRDDashboard();
-                renderHistoryPunishment();
-                if (window.currentUser?.role === 'QHSE') renderQhseCenter();
-            };
-
-            onSnapshot(collection(db, "arco_dsp_employees"), s => { employees = s.docs.map(d => ({ id: d.id, ...d.data() })); renderEmployeesUI(); updateHRDDashboard(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_punishments"), s => { arcoPunishments = s.docs.map(d => ({ id: d.id, ...d.data() })); mergePunishments(); }, () => {});
-            onSnapshot(collection(db, "laundry_punishments"), s => { laundryPunishments = s.docs.map(d => ({ id: d.id, dept: d.data().dept || 'LAUNDRY', ...d.data() })); mergePunishments(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_cuti"), s => { cutis = s.docs.map(d => ({ id: d.id, ...d.data() })); updateHRDDashboard(); renderHistoryCuti(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_notifications"), s => { notifications = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); renderInboxUI(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_presence"), s => { presenceList = s.docs.map(d => ({ id: d.id, ...d.data() })); if (window.currentUser?.role === 'DEV') renderDevPresence(); }, () => {});
-            onSnapshot(collection(db, "arco_dsp_cs_messages"), s => { csMessages = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (window.currentUser?.role === 'DEV') renderDevCsMessages(); }, () => {});
-            onSnapshot(doc(db, "arco_dsp_config", "keypasses"), s => { if (s.exists() && Array.isArray(s.data().list)) { window.keypasses = mergeWithDefaultKeypasses(s.data().list); window.saveLocalCore(); if (window.currentUser?.role === 'DEV') renderDevSection(); } }, () => {});
-            onSnapshot(doc(db, "arco_dsp_config", "settings"), s => {
-                if (s.exists()) {
-                    window.settings = { ...window.settings, ...s.data() };
-                    window.saveLocalCore();
-                    window.refreshAllUI();
-                }
-            }, () => {});
-            onSnapshot(collection(db, "arco_dsp_activity_logs"), s => { const list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 300); if (list.length) { window.accessLogs = list; if (window.currentUser?.role === 'DEV') renderDevSection(); } }, () => {});
+        function renderHistoryPunishment() {
+            const q = (document.getElementById('searchPunishment')?.value || '').toLowerCase();
+            const fType = document.getElementById('filterPunishmentType')?.value || 'ALL';
+            const list = punishments.filter(p => {
+                if (!isDeptAllowed(getEmpDept(p))) return false;
+                if (fType !== 'ALL' && String(p.type || '').toUpperCase() !== fType.toUpperCase()) return false;
+                if (q && !`${getEmpName(p)} ${getEmpDept(p)} ${p.type} ${p.violation || p.reason || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            document.getElementById('tablePunishmentBody').innerHTML = list.map(p => {
+                const isKonseling = p.type === 'Konseling';
+                const sitUrl = p.situationUrl || p.fotoSituasi || p.situationPhoto || '';
+                const docUrl = p.mediaUrl || p.buktiSurat || p.documentUrl || p.fileUrl || '';
+                const safeName = getEmpName(p).replace(/'/g, "\\'");
+                const sitBtn = sitUrl ? `<button onclick="openEvidencePreview('${sitUrl}','Foto Situasi - ${safeName}')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold flex items-center gap-1"><i class="ph-bold ph-image"></i>Foto Situasi</button>` : `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-400 text-[10px]">Foto Situasi (-)</span>`;
+                const docBtn = docUrl ? `<button onclick="openEvidencePreview('${docUrl}','Bukti Surat - ${safeName}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-text"></i>Bukti Surat</button>` : `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-400 text-[10px]">Bukti Surat (-)</span>`;
+                const syncBadge = p._source === 'laundry' ? `<span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 text-[9px] font-mono font-bold">LAUNDRY SYNC</span>` : '';
+                return `<div class="history-3d-card ${isKonseling ? 'is-konseling' : 'is-sp'} rounded-2xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2"><div><div class="flex flex-wrap items-center gap-1.5"><h4 class="font-bold text-sm text-slate-900">${getEmpName(p)}</h4>${syncBadge}</div><p class="text-[11px] font-semibold text-slate-500">${getEmpDept(p)}</p></div><span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold shrink-0 ${isKonseling ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700'}">${p.type}</span></div>
+                    <p class="text-xs text-slate-700 leading-relaxed">${p.violation || p.reason || '-'}</p>
+                    <p class="text-[11px] font-mono text-slate-500"><i class="ph-bold ph-calendar-blank mr-1"></i>${formatDateID(getStartDate(p))} s/d ${formatDateID(getEndDate(p))}</p>
+                    <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t">${sitBtn}${docBtn}<div class="ml-auto flex items-center gap-1.5"><button onclick="exportPunishmentPDF('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-pdf"></i>PDF</button><button onclick="confirmDelete('${p.id}','${p._source === 'laundry' ? 'laundry_punishment' : 'punishment'}','${safeName}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Hapus</button></div></div>
+                </div>`;
+            }).join('') || `<p class="text-center text-xs text-slate-400 col-span-2 py-8">Belum ada data punishment.</p>`;
         }
 
-        // PWA & BOOT
-        window.addEventListener('appinstalled', () => { localStorage.setItem("arco_dsp_installed", "1"); syncUserPresence(); });
-        let deferredPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('btnInstallPWA')?.classList.remove('hidden'); });
-        window.installPWA = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; };
-        window.addEventListener('DOMContentLoaded', () => {
-            if (window.lucide) lucide.createIcons();
-            window.refreshAllUI();
-            syncUserPresence();
-            setInterval(syncUserPresence, 45000);
-            setTimeout(() => {
-                const s = document.getElementById('appSplashScreen'); if (s) { s.classList.add('splash-hide'); setTimeout(() => s.remove(), 450); }
-                if (!localStorage.getItem(PERM_PROMPT_KEY)) document.getElementById('permissionModal')?.classList.remove('hidden');
-            }, 1400);
-        });
+        function renderHistoryCuti() {
+            const q = (document.getElementById('searchCuti')?.value || '').toLowerCase();
+            const list = cutis.filter(c => isDeptAllowed(getEmpDept(c)) && `${getEmpName(c)} ${getEmpDept(c)} ${c.type}`.toLowerCase().includes(q));
+            document.getElementById('tableCutiBody').innerHTML = list.map(c => {
+                const docUrl = c.mediaUrl || c.fileUrl || ''; const safeName = getEmpName(c).replace(/'/g, "\\'");
+                const docBtn = docUrl ? `<button onclick="openEvidencePreview('${docUrl}','Dokumen Cuti - ${safeName}')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-1"><i class="ph-bold ph-file-text"></i>Lihat Dokumen</button>` : '';
+                return `<div class="history-3d-card is-cuti rounded-2xl p-4 space-y-2.5"><div class="flex justify-between items-start"><div><h4 class="font-bold text-sm text-slate-900">${getEmpName(c)}</h4><p class="text-[11px] font-semibold text-slate-500">${getEmpDept(c)}</p></div><span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-100 text-emerald-700">${c.type}</span></div><p class="text-xs text-slate-700">${c.reason || '-'}</p><div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t text-[11px] text-slate-500"><span>${formatDateID(getStartDate(c))} s/d ${formatDateID(getEndDate(c))}</span><div class="flex items-center gap-1.5">${docBtn}<button onclick="confirmDelete('${c.id}','cuti','${safeName}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold text-[10px]">Hapus</button></div></div></div>`;
+            }).join('') || `<p class="text-center text-xs text-slate-400 col-span-2 py-8">Belum ada data cuti.</p>`;
+        }
+
+        function renderEmployeesUI() {
+            const canManage = isCoreKeypass(window.currentUser?.role);
+            const allVis = window.getAllEmployees().filter(e => isDeptAllowed(e.dept));
+            const allowedDepts = DEPARTMENTS.filter(d => isDeptAllowed(d.name));
+            const bar = document.getElementById('empDeptFilterBar');
+            if (bar) {
+                const counts = { ALL: allVis.length }; allVis.forEach(e => { counts[e.dept] = (counts[e.dept] || 0) + 1; });
+                bar.innerHTML = [`<button onclick="setEmpDeptFilter('ALL')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${window.activeEmpDeptFilter === 'ALL' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 hover:bg-slate-50'}">Semua (${counts.ALL})</button>`]
+                    .concat(allowedDepts.map(d => `<button onclick="setEmpDeptFilter('${d.name}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${window.activeEmpDeptFilter === d.name ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-slate-600 hover:bg-slate-50'}">${d.name} (${counts[d.name] || 0})</button>`)).join('');
+            }
+            const filtered = window.activeEmpDeptFilter === 'ALL' ? allVis : allVis.filter(e => e.dept === window.activeEmpDeptFilter);
+            document.getElementById('employeeGrid').innerHTML = filtered.map(e => {
+                const safeName = String(e.name || '').replace(/'/g, "\\'"), safeDept = String(e.dept || '').replace(/'/g, "\\'"), safePos = String(e.position || '').replace(/'/g, "\\'"), safeOrig = String(e._origKey || '').replace(/'/g, "\\'");
+                const actions = canManage ? `<div class="flex items-center gap-1 shrink-0"><button onclick="openEditEmployeeModal('${e.id || ''}','${safeName}','${safeDept}','${safePos}','${safeOrig}')" class="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 text-[10px] font-bold hover:bg-sky-100">Edit</button><button onclick="confirmDelete('${e.id || ''}','employee','${safeName}','${safeOrig}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold hover:bg-rose-100">Hapus</button></div>` : '';
+                return `<div class="p-3.5 rounded-2xl border bg-white flex justify-between items-center gap-2 shadow-sm"><div class="min-w-0"><p class="font-bold text-sm text-slate-900 truncate">${e.name}</p><p class="text-[11px] font-semibold text-brand-600 truncate">${e.dept}</p>${e.position ? `<p class="text-[10px] font-mono text-slate-500 mt-0.5 truncate">${e.position}</p>` : ''}</div>${actions}</div>`;
+            }).join('') || `<p class="text-xs text-slate-400 col-span-3 py-6 text-center">Belum ada karyawan pada departemen ini.</p>`;
+        }
+        window.setEmpDeptFilter = (dept) => { window.activeEmpDeptFilter = dept; renderEmployeesUI(); };
+        window.handleAddEmployee = async (e) => {
+            e.preventDefault(); if (!isCoreKeypass(window.currentUser?.role)) return showToast("Akses hanya untuk Admin, Dev, dan PJO!", "error");
+            const n = document.getElementById('newEmployeeName').value.trim(), d = document.getElementById('newEmployeeDept').value;
+            if (!n) return; if (db) await addDoc(collection(db, "arco_dsp_employees"), { name: n, dept: d, position: 'STAFF', createdAt: Date.now() });
+            e.target.reset(); recordActivityLog(`Menambah karyawan: ${n} (${d})`); showToast("Karyawan berhasil ditambahkan!");
+        };
+        window.openEditEmployeeModal = (id, name, dept, pos, origKey) => {
+            if (!isCoreKeypass(window.currentUser?.role)) return showToast("Akses ditolak!", "error");
+            document.getElementById('editEmpId').value = id || ''; document.getElementById('editEmpOldName').value = origKey || '';
+            document.getElementById('editEmpName').value = name || ''; document.getElementById('editEmpDept').value = dept || 'SITE GENERAL SUPPORT';
+            document.getElementById('editEmpPosition').value = pos || '';
+            const m = document.getElementById('editEmployeeModal'); m.classList.remove('hidden'); m.classList.add('flex');
+        };
+        window.saveEditedEmployee = async () => {
+            const id = document.getElementById('editEmpId').value, origKey = document.getElementById('editEmpOldName').value;
+            const name = document.getElementById('editEmpName').value.trim(), dept = document.getElementById('editEmpDept').value, position = document.getElementById('editEmpPosition').value.trim();
+            if (!name) return showToast("Nama karyawan wajib diisi!", "error");
+            if (id && db) await updateDoc(doc(db, "arco_dsp_employees", id), { name, dept, position }).catch(() => {});
+            else if (origKey) { editedDefaultEmployees[origKey] = { name, dept, position }; window.saveLocalCore(); if (db) setDoc(doc(db, "arco_dsp_config", "employees_meta"), { deletedDefaultEmployees, editedDefaultEmployees }, { merge: true }).catch(() => {}); }
+            closeModal('editEmployeeModal'); renderEmployeesUI(); updateHRDDashboard(); showToast("Data karyawan diperbarui!");
+        };
+        window.confirmDelete = (id, type, label, origKey = '') => { deleteTarget = { id, type, label, origKey }; document.getElementById('deleteEmpText').textContent = `Hapus permanen: ${label}?`; const m = document.getElementById('confirmDeleteModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+        window.executeDeleteTarget = async () => {
+            if (deleteTarget.type === 'employee') {
+                if (deleteTarget.id && db) await deleteDoc(doc(db, "arco_dsp_employees", deleteTarget.id)).catch(() => {});
+                if (deleteTarget.origKey && !deletedDefaultEmployees.includes(deleteTarget.origKey)) {
+                    deletedDefaultEmployees.push(deleteTarget.origKey); window.saveLocalCore();
+                    if (db) setDoc(doc(db, "arco_dsp_config", "employees_meta"), { deletedDefaultEmployees, editedDefaultEmployees }, { merge: true }).catch(() => {});
+                }
+            } else if (db && deleteTarget.id) {
+                const col = deleteTarget.type === 'punishment' ? "arco_dsp_punishments" : deleteTarget.type === 'laundry_punishment' ? "laundry_punishments" : "arco_dsp_cutis";
+                await deleteDoc(doc(db, col, deleteTarget.id)).catch(() => {});
+            }
+            closeModal('confirmDeleteModal'); renderEmployeesUI(); updateHRDDashboard(); showToast("Data berhasil dihapus.");
+        };
+
+        if (db) {
+            let mainPunishments = [], laundryPunishments = [];
+            const mergeAndRenderPunishments = () => {
+                const seen = new Set(), merged = [];
+                [...mainPunishments, ...laundryPunishments].forEach(p => {
+                    const key = `${String(getEmpName(p)).toLowerCase()}|${p.type}|${getStartDate(p)}|${String(p.violation || p.reason || '').slice(0, 20).toLowerCase()}`;
+                    if (!seen.has(key)) { seen.add(key); merged.push(p); }
+                });
+                merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                punishments = merged; updateHRDDashboard(); renderHistoryPunishment();
+                if (window.currentUser?.role === 'QHSE') renderQhseCenter();
+            };
+            onSnapshot(collection(db, "arco_dsp_employees"), s => { employees = []; s.forEach(d => employees.push({ id: d.id, ...d.data() })); renderEmployeesUI(); updateHRDDashboard(); });
+            onSnapshot(doc(db, "arco_dsp_config", "settings"), s => { if (s.exists()) { window.settings = { ...window.settings, ...s.data() }; window.saveLocalCore(); renderSettingsSection(); renderDashboard(); } });
+            onSnapshot(doc(db, "arco_dsp_config", "employees_meta"), s => {
+                if (s.exists()) {
+                    const data = s.data();
+                    if (Array.isArray(data.deletedDefaultEmployees)) deletedDefaultEmployees = data.deletedDefaultEmployees;
+                    if (data.editedDefaultEmployees && typeof data.editedDefaultEmployees === 'object') editedDefaultEmployees = data.editedDefaultEmployees;
+                    window.saveLocalCore(); renderEmployeesUI(); updateHRDDashboard();
+                }
+            });
+            onSnapshot(collection(db, "arco_dsp_punishments"), s => { mainPunishments = []; s.forEach(d => mainPunishments.push({ id: d.id, _source: 'arco', ...d.data() })); mergeAndRenderPunishments(); });
+            onSnapshot(collection(db, "laundry_punishments"), s => { laundryPunishments = []; s.forEach(d => { const data = d.data(); laundryPunishments.push({ id: d.id, _source: 'laundry', dept: data.dept || data.department || 'LAUNDRY', ...data }); }); mergeAndRenderPunishments(); });
+            onSnapshot(collection(db, "arco_dsp_cutis"), s => { cutis = []; s.forEach(d => cutis.push({ id: d.id, ...d.data() })); updateHRDDashboard(); renderHistoryCuti(); });
+            onSnapshot(collection(db, "arco_dsp_notifications"), s => { notifications = []; s.forEach(d => notifications.push({ id: d.id, ...d.data() })); notifications.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); renderInboxUI(); });
+            onSnapshot(collection(db, "arco_dsp_presence"), s => { presenceList = []; s.forEach(d => presenceList.push(d.data())); renderDevPresence(); });
+            onSnapshot(collection(db, "arco_dsp_cs_messages"), s => { csMessages = []; s.forEach(d => csMessages.push({ id: d.id, ...d.data() })); csMessages.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); window.saveLocalCore(); if (window.currentUser?.role === 'DEV') renderDevCsMessages(); });
+        }
+
+        function hideSplashAndPromptPermission() {
+            const splash = document.getElementById('appSplashScreen'); if (!splash) return;
+            splash.classList.add('splash-hide'); setTimeout(() => splash.remove(), 500);
+            if (!localStorage.getItem(PERM_PROMPT_KEY)) { setTimeout(() => { updatePermBadges(); document.getElementById('permissionModal')?.classList.remove('hidden'); }, 600); }
+            else if ('geolocation' in navigator) { navigator.geolocation.getCurrentPosition(pos => { currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude }; syncUserPresence(); }, () => {}); }
+        }
+        setTimeout(hideSplashAndPromptPermission, 1100);
+        syncUserPresence(); setInterval(syncUserPresence, 60000);
+        populatePeriodSelect(); renderDashboard();
+        if (window.lucide) lucide.createIcons();
     </script>
 </body>
 </html>
